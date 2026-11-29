@@ -1,0 +1,113 @@
+{
+  "symbol": "MNQ (Micro E-mini Nasdaq-100)",
+  "period": "2026-10-01 to 2026-11-19",
+  "trading_hours_sgt": "09:00 SGT to 24:00 SGT (01:00 UTC to 16:00 UTC)",
+  "point_value_usd": 2.0,
+  "timeframe_5m": {
+    "total_bars": 9693,
+    "baseline_arrow_only": {
+      "trades": 201,
+      "win_rate_pct": 57.2,
+      "total_pts": -1267.7,
+      "pnl_usd": -2535,
+      "profit_factor": 0.88,
+      "max_dd_usd": 6541
+    },
+    "enhanced_14sma_n0": {
+      "trades": 197,
+      "win_rate_pct": 51.8,
+      "total_pts": -3703.0,
+      "pnl_usd": -7406,
+      "profit_factor": 0.68,
+      "max_dd_usd": 8235
+    },
+    "enhanced_14sma_n1": {
+      "trades": 197,
+      "win_rate_pct": 51.8,
+      "total_pts": -3703.0,
+      "pnl_usd": -7406,
+      "profit_factor": 0.68,
+      "max_dd_usd": 8235
+    },
+    "enhanced_14sma_n2": {
+      "trades": 196,
+      "win_rate_pct": 51.0,
+      "total_pts": -4330.0,
+      "pnl_usd": -8660,
+      "profit_factor": 0.64,
+      "max_dd_usd": 9556
+    },
+    "enhanced_14sma_n3": {
+      "trades": 193,
+      "win_rate_pct": 50.3,
+      "total_pts": -4350.0,
+      "pnl_usd": -8700,
+      "profit_factor": 0.63,
+      "max_dd_usd": 9522
+    },
+    "enhanced_14sma_n4": {
+      "trades": 190,
+      "win_rate_pct": 55.3,
+      "total_pts": -3673.5,
+      "pnl_usd": -7347,
+      "profit_factor": 0.67,
+      "max_dd_usd": 8657
+    },
+    "fast_sma_sweep": {
+      "sma3_n0": { "trades": 204, "win_rate": 57.8, "total_pts": -1782.5, "pnl_usd": -3565, "pf": 0.84 },
+      "sma5_n0": { "trades": 201, "win_rate": 56.7, "total_pts": -1975.0, "pnl_usd": -3950, "pf": 0.82 },
+      "sma7_n0": { "trades": 199, "win_rate": 52.8, "total_pts": -2511.7, "pnl_usd": -5023, "pf": 0.77 },
+      "sma9_n0": { "trades": 199, "win_rate": 52.3, "total_pts": -3480.5, "pnl_usd": -6961, "pf": 0.69 },
+      "sma14_n0": { "trades": 195, "win_rate": 52.3, "total_pts": -3520.0, "pnl_usd": -7040, "pf": 0.69 }
+    }
+  },
+  "timeframe_2m": {
+    "total_bars": 12560,
+    "baseline_arrow_only": {
+      "trades": 235,
+      "win_rate_pct": 60.9,
+      "total_pts": 1444.3,
+      "pnl_usd": 2889,
+      "profit_factor": 1.16,
+      "max_dd_usd": 3257
+    },
+    "enhanced_14sma_n0": {
+      "trades": 236,
+      "win_rate_pct": 49.6,
+      "total_pts": -220.2,
+      "pnl_usd": -440,
+      "profit_factor": 0.98,
+      "max_dd_usd": 2735
+    },
+    "enhanced_14sma_n1": {
+      "trades": 236,
+      "win_rate_pct": 49.6,
+      "total_pts": -220.2,
+      "pnl_usd": -440,
+      "profit_factor": 0.98,
+      "max_dd_usd": 2735
+    },
+    "enhanced_14sma_n2": {
+      "trades": 234,
+      "win_rate_pct": 47.9,
+      "total_pts": -416.7,
+      "pnl_usd": -833,
+      "profit_factor": 0.95,
+      "max_dd_usd": 2771
+    },
+    "enhanced_14sma_n3": {
+      "trades": 233,
+      "win_rate_pct": 48.9,
+      "total_pts": -176.0,
+      "pnl_usd": -352,
+      "profit_factor": 0.98,
+      "max_dd_usd": 3093
+    }
+  },
+  "candle_analysis": {
+    "5m_bars_to_peak_mfe": 11.6,
+    "2m_bars_to_peak_mfe": 11.0,
+    "mfe_20pt_reach_rate_5m": 79.4,
+    "mfe_10pt_reach_rate_2m": 86.5
+  }
+}
