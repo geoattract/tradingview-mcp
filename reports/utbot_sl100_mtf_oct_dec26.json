@@ -1,0 +1,359 @@
+{
+  "window": "2026-10-10 00:00 SGT -> 2026-12-15 21:55 SGT",
+  "hard_sl_usd": 100.0,
+  "comm_rt": 5.0,
+  "results": {
+    "MGC1!": {
+      "5m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 12879,
+          "trades": 806,
+          "wins_net": 264,
+          "wr_net": 32.8,
+          "gross_pnl": -688.0,
+          "net_pnl": -4718.0,
+          "pf_net": 0.88,
+          "max_dd_net": 5433.0,
+          "sl_hits": 198,
+          "sl_pct": 24.6,
+          "avg_win_net": 129.12,
+          "avg_loss_net": -71.6,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 207,
+              "net": 34.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 266,
+              "net": -1132.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 333,
+              "net": -3620.0
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 12879,
+          "trades": 642,
+          "wins_net": 205,
+          "wr_net": 31.9,
+          "gross_pnl": 1258.0,
+          "net_pnl": -1952.0,
+          "pf_net": 0.94,
+          "max_dd_net": 5123.0,
+          "sl_hits": 197,
+          "sl_pct": 30.7,
+          "avg_win_net": 151.01,
+          "avg_loss_net": -75.31,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 171,
+              "net": 144.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 218,
+              "net": 410.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 253,
+              "net": -2506.0
+            }
+          }
+        }
+      },
+      "15m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 4293,
+          "trades": 248,
+          "wins_net": 75,
+          "wr_net": 30.2,
+          "gross_pnl": 5671.0,
+          "net_pnl": 4431.0,
+          "pf_net": 1.28,
+          "max_dd_net": 2074.0,
+          "sl_hits": 134,
+          "sl_pct": 54.0,
+          "avg_win_net": 272.29,
+          "avg_loss_net": -92.43,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 74,
+              "net": 2121.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 78,
+              "net": 3371.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 96,
+              "net": -1061.0
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 4293,
+          "trades": 208,
+          "wins_net": 55,
+          "wr_net": 26.4,
+          "gross_pnl": 4071.0,
+          "net_pnl": 3031.0,
+          "pf_net": 1.21,
+          "max_dd_net": 2086.0,
+          "sl_hits": 122,
+          "sl_pct": 58.7,
+          "avg_win_net": 312.44,
+          "avg_loss_net": -92.5,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 58,
+              "net": 1780.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 67,
+              "net": 2492.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 83,
+              "net": -1241.0
+            }
+          }
+        }
+      },
+      "30m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 2147,
+          "trades": 145,
+          "wins_net": 30,
+          "wr_net": 20.7,
+          "gross_pnl": 877.0,
+          "net_pnl": 152.0,
+          "pf_net": 1.01,
+          "max_dd_net": 2204.0,
+          "sl_hits": 105,
+          "sl_pct": 72.4,
+          "avg_win_net": 386.23,
+          "avg_loss_net": -99.43,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 41,
+              "net": -1016.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 44,
+              "net": 1354.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 60,
+              "net": -186.0
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 2147,
+          "trades": 129,
+          "wins_net": 23,
+          "wr_net": 17.8,
+          "gross_pnl": -679.0,
+          "net_pnl": -1324.0,
+          "pf_net": 0.88,
+          "max_dd_net": 2316.0,
+          "sl_hits": 101,
+          "sl_pct": 78.3,
+          "avg_win_net": 413.83,
+          "avg_loss_net": -102.28,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 38,
+              "net": -1139.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 37,
+              "net": -543.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 54,
+              "net": 358.0
+            }
+          }
+        }
+      }
+    },
+    "MNQ1!": {
+      "5m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 12843,
+          "trades": 808,
+          "wins_net": 233,
+          "wr_net": 28.8,
+          "gross_pnl": 7236.0,
+          "net_pnl": 3196.0,
+          "pf_net": 1.06,
+          "max_dd_net": 6196.5,
+          "sl_hits": 391,
+          "sl_pct": 48.4,
+          "avg_win_net": 228.91,
+          "avg_loss_net": -87.2,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 175,
+              "net": 1340.5
+            },
+            "London (15-22 SGT)": {
+              "trades": 291,
+              "net": -452.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 342,
+              "net": 2307.5
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 12843,
+          "trades": 652,
+          "wins_net": 183,
+          "wr_net": 28.1,
+          "gross_pnl": 6474.0,
+          "net_pnl": 3214.0,
+          "pf_net": 1.07,
+          "max_dd_net": 6143.0,
+          "sl_hits": 353,
+          "sl_pct": 54.1,
+          "avg_win_net": 253.0,
+          "avg_loss_net": -91.87,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 132,
+              "net": 1467.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 245,
+              "net": -1918.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 275,
+              "net": 3665.0
+            }
+          }
+        }
+      },
+      "15m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 4281,
+          "trades": 263,
+          "wins_net": 51,
+          "wr_net": 19.4,
+          "gross_pnl": 2643.0,
+          "net_pnl": 1328.0,
+          "pf_net": 1.06,
+          "max_dd_net": 3282.5,
+          "sl_hits": 186,
+          "sl_pct": 70.7,
+          "avg_win_net": 439.03,
+          "avg_loss_net": -99.35,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 50,
+              "net": 839.5
+            },
+            "London (15-22 SGT)": {
+              "trades": 107,
+              "net": -4311.5
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 106,
+              "net": 4800.0
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 4281,
+          "trades": 219,
+          "wins_net": 38,
+          "wr_net": 17.4,
+          "gross_pnl": 2363.0,
+          "net_pnl": 1268.0,
+          "pf_net": 1.07,
+          "max_dd_net": 3699.0,
+          "sl_hits": 171,
+          "sl_pct": 78.1,
+          "avg_win_net": 519.42,
+          "avg_loss_net": -102.04,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 45,
+              "net": 259.5
+            },
+            "London (15-22 SGT)": {
+              "trades": 82,
+              "net": -2323.5
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 92,
+              "net": 3332.0
+            }
+          }
+        }
+      },
+      "30m": {
+        "Preset 1 (a=1.7, c=14)": {
+          "bars_in_window": 2141,
+          "trades": 135,
+          "wins_net": 25,
+          "wr_net": 18.5,
+          "gross_pnl": 4618.0,
+          "net_pnl": 3943.0,
+          "pf_net": 1.35,
+          "max_dd_net": 2211.5,
+          "sl_hits": 106,
+          "sl_pct": 78.5,
+          "avg_win_net": 610.48,
+          "avg_loss_net": -102.9,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 19,
+              "net": 276.0
+            },
+            "London (15-22 SGT)": {
+              "trades": 50,
+              "net": -189.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 66,
+              "net": 3856.0
+            }
+          }
+        },
+        "Preset 2 (a=2.0, c=14)": {
+          "bars_in_window": 2141,
+          "trades": 105,
+          "wins_net": 20,
+          "wr_net": 19.0,
+          "gross_pnl": 5955.5,
+          "net_pnl": 5430.5,
+          "pf_net": 1.61,
+          "max_dd_net": 2454.5,
+          "sl_hits": 84,
+          "sl_pct": 80.0,
+          "avg_win_net": 717.5,
+          "avg_loss_net": -104.94,
+          "sessions": {
+            "Asia (09-15 SGT)": {
+              "trades": 16,
+              "net": -141.5
+            },
+            "London (15-22 SGT)": {
+              "trades": 35,
+              "net": 1979.0
+            },
+            "US/Other (22-09 SGT)": {
+              "trades": 54,
+              "net": 3593.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4092 @@
+{
+  "MNQ1!": {
+    "symbol": "MNQ1!",
+    "timeframe": "15m",
+    "preset": "Preset 2",
+    "eff_entry_a": 2.0,
+    "eff_atr_len": 14,
+    "mult": 2.0,
+    "fee_round_trip": 1.33,
+    "bar_count": 300,
+    "start_time_utc": "2026-12-10T17:00:00+00:00",
+    "end_time_utc": "2026-12-15T23:45:00+00:00",
+    "signal_counts": {
+      "raw_buy": 6,
+      "raw_sell": 7,
+      "total": 13
+    },
+    "no_sl": {
+      "sl_usd": 0.0,
+      "net_pnl": 197.04,
+      "trades": 12,
+      "wins": 7,
+      "losses": 5,
+      "sl_hits": 0,
+      "win_rate_pct": 58.33,
+      "profit_factor": 1.205,
+      "max_drawdown": 527.32,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 262,
+        "entry_time": 1797341400,
+        "entry_price": 26448.75,
+        "last_close": 25970.0,
+        "unrealized_gross_pnl": 957.5,
+        "unrealized_net_est": 956.17
+      }
+    },
+    "best_sl": {
+      "sl_usd": 230.0,
+      "net_pnl": 402.04,
+      "trades": 12,
+      "wins": 7,
+      "losses": 5,
+      "sl_hits": 2,
+      "win_rate_pct": 58.33,
+      "profit_factor": 1.531,
+      "max_drawdown": 322.32,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 262,
+        "entry_time": 1797341400,
+        "entry_price": 26448.75,
+        "last_close": 25970.0,
+        "unrealized_gross_pnl": 957.5,
+        "unrealized_net_est": 956.17
+      }
+    },
+    "best_overall": {
+      "sl_usd": 230.0,
+      "net_pnl": 402.04,
+      "trades": 12,
+      "wins": 7,
+      "losses": 5,
+      "sl_hits": 2,
+      "win_rate_pct": 58.33,
+      "profit_factor": 1.531,
+      "max_drawdown": 322.32,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 262,
+        "entry_time": 1797341400,
+        "entry_price": 26448.75,
+        "last_close": 25970.0,
+        "unrealized_gross_pnl": 957.5,
+        "unrealized_net_est": 956.17
+      }
+    },
+    "top_3_sl": [
+      {
+        "sl_usd": 230.0,
+        "net_pnl": 402.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.531,
+        "max_drawdown": 322.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 240.0,
+        "net_pnl": 382.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.492,
+        "max_drawdown": 342.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 250.0,
+        "net_pnl": 362.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.454,
+        "max_drawdown": 362.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      }
+    ],
+    "sweep": [
+      {
+        "sl_usd": 0.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 20.0,
+        "net_pnl": -74.79,
+        "trades": 13,
+        "wins": 1,
+        "losses": 12,
+        "sl_hits": 12,
+        "win_rate_pct": 7.69,
+        "profit_factor": 0.708,
+        "max_drawdown": 191.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 30.0,
+        "net_pnl": 90.21,
+        "trades": 13,
+        "wins": 2,
+        "losses": 11,
+        "sl_hits": 11,
+        "win_rate_pct": 15.38,
+        "profit_factor": 1.262,
+        "max_drawdown": 125.32,
+        "open_position": null
+      },
+      {
+        "sl_usd": 40.0,
+        "net_pnl": -19.79,
+        "trades": 13,
+        "wins": 2,
+        "losses": 11,
+        "sl_hits": 11,
+        "win_rate_pct": 15.38,
+        "profit_factor": 0.956,
+        "max_drawdown": 165.32,
+        "open_position": null
+      },
+      {
+        "sl_usd": 50.0,
+        "net_pnl": 195.21,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 1.38,
+        "max_drawdown": 205.32,
+        "open_position": null
+      },
+      {
+        "sl_usd": 60.0,
+        "net_pnl": 95.21,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 1.155,
+        "max_drawdown": 245.32,
+        "open_position": null
+      },
+      {
+        "sl_usd": 70.0,
+        "net_pnl": -4.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.993,
+        "max_drawdown": 316.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 80.0,
+        "net_pnl": -104.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.871,
+        "max_drawdown": 396.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 90.0,
+        "net_pnl": -204.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.776,
+        "max_drawdown": 476.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 100.0,
+        "net_pnl": -304.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.699,
+        "max_drawdown": 556.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 110.0,
+        "net_pnl": -404.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.636,
+        "max_drawdown": 636.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 120.0,
+        "net_pnl": -504.79,
+        "trades": 13,
+        "wins": 3,
+        "losses": 10,
+        "sl_hits": 10,
+        "win_rate_pct": 23.08,
+        "profit_factor": 0.584,
+        "max_drawdown": 716.97,
+        "open_position": null
+      },
+      {
+        "sl_usd": 130.0,
+        "net_pnl": -78.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.92,
+        "max_drawdown": 542.47,
+        "open_position": null
+      },
+      {
+        "sl_usd": 140.0,
+        "net_pnl": -148.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.859,
+        "max_drawdown": 602.47,
+        "open_position": null
+      },
+      {
+        "sl_usd": 150.0,
+        "net_pnl": -218.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.806,
+        "max_drawdown": 662.47,
+        "open_position": null
+      },
+      {
+        "sl_usd": 160.0,
+        "net_pnl": -288.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.759,
+        "max_drawdown": 722.47,
+        "open_position": null
+      },
+      {
+        "sl_usd": 170.0,
+        "net_pnl": -358.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.717,
+        "max_drawdown": 782.47,
+        "open_position": null
+      },
+      {
+        "sl_usd": 180.0,
+        "net_pnl": -428.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.679,
+        "max_drawdown": 842.63,
+        "open_position": null
+      },
+      {
+        "sl_usd": 190.0,
+        "net_pnl": -498.79,
+        "trades": 13,
+        "wins": 5,
+        "losses": 8,
+        "sl_hits": 7,
+        "win_rate_pct": 38.46,
+        "profit_factor": 0.646,
+        "max_drawdown": 912.63,
+        "open_position": null
+      },
+      {
+        "sl_usd": 200.0,
+        "net_pnl": 36.04,
+        "trades": 12,
+        "wins": 6,
+        "losses": 6,
+        "sl_hits": 4,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.034,
+        "max_drawdown": 454.49,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 210.0,
+        "net_pnl": -3.96,
+        "trades": 12,
+        "wins": 6,
+        "losses": 6,
+        "sl_hits": 4,
+        "win_rate_pct": 50.0,
+        "profit_factor": 0.996,
+        "max_drawdown": 464.49,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 220.0,
+        "net_pnl": -43.96,
+        "trades": 12,
+        "wins": 6,
+        "losses": 6,
+        "sl_hits": 4,
+        "win_rate_pct": 50.0,
+        "profit_factor": 0.961,
+        "max_drawdown": 482.82,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 230.0,
+        "net_pnl": 402.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.531,
+        "max_drawdown": 322.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 240.0,
+        "net_pnl": 382.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.492,
+        "max_drawdown": 342.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 250.0,
+        "net_pnl": 362.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.454,
+        "max_drawdown": 362.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 260.0,
+        "net_pnl": 342.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.419,
+        "max_drawdown": 382.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 270.0,
+        "net_pnl": 322.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.385,
+        "max_drawdown": 402.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 280.0,
+        "net_pnl": 302.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.353,
+        "max_drawdown": 422.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 290.0,
+        "net_pnl": 282.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.322,
+        "max_drawdown": 442.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 300.0,
+        "net_pnl": 262.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.292,
+        "max_drawdown": 462.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 310.0,
+        "net_pnl": 242.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.264,
+        "max_drawdown": 482.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 320.0,
+        "net_pnl": 222.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.237,
+        "max_drawdown": 502.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 330.0,
+        "net_pnl": 202.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.211,
+        "max_drawdown": 522.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 340.0,
+        "net_pnl": 182.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.186,
+        "max_drawdown": 542.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 350.0,
+        "net_pnl": 162.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.163,
+        "max_drawdown": 562.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 360.0,
+        "net_pnl": 142.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.14,
+        "max_drawdown": 582.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 370.0,
+        "net_pnl": 122.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.118,
+        "max_drawdown": 602.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 380.0,
+        "net_pnl": 102.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.097,
+        "max_drawdown": 622.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 390.0,
+        "net_pnl": 82.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 2,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.076,
+        "max_drawdown": 642.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 400.0,
+        "net_pnl": 134.54,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 1,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.131,
+        "max_drawdown": 589.82,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 410.0,
+        "net_pnl": 124.54,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 1,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.12,
+        "max_drawdown": 599.82,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 420.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 430.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 440.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 450.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 460.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 470.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 480.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 490.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 500.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 510.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 520.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 530.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 540.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 550.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 560.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 570.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 580.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 590.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 600.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 610.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 620.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 630.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 640.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 650.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 660.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 670.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 680.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 690.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 700.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 710.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 720.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 730.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 740.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 750.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 760.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 770.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 780.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 790.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 800.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 810.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 820.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 830.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 840.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 850.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 860.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 870.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 880.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 890.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 900.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 910.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 920.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 930.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 940.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 950.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 960.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 970.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 980.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 990.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      },
+      {
+        "sl_usd": 1000.0,
+        "net_pnl": 197.04,
+        "trades": 12,
+        "wins": 7,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 58.33,
+        "profit_factor": 1.205,
+        "max_drawdown": 527.32,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 262,
+          "entry_time": 1797341400,
+          "entry_price": 26448.75,
+          "last_close": 25970.0,
+          "unrealized_gross_pnl": 957.5,
+          "unrealized_net_est": 956.17
+        }
+      }
+    ]
+  },
+  "MGC1!": {
+    "symbol": "MGC1!",
+    "timeframe": "15m",
+    "preset": "Preset 1",
+    "eff_entry_a": 1.7,
+    "eff_atr_len": 14,
+    "mult": 10.0,
+    "fee_round_trip": 2.09,
+    "bar_count": 300,
+    "start_time_utc": "2026-12-10T17:00:00+00:00",
+    "end_time_utc": "2026-12-15T23:45:00+00:00",
+    "signal_counts": {
+      "raw_buy": 7,
+      "raw_sell": 8,
+      "total": 15
+    },
+    "no_sl": {
+      "sl_usd": 0.0,
+      "net_pnl": 1138.74,
+      "trades": 14,
+      "wins": 9,
+      "losses": 5,
+      "sl_hits": 0,
+      "win_rate_pct": 64.29,
+      "profit_factor": 3.385,
+      "max_drawdown": 326.27,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 291,
+        "entry_time": 1797367500,
+        "entry_price": 3724.3,
+        "last_close": 3718.5,
+        "unrealized_gross_pnl": 58.0,
+        "unrealized_net_est": 55.91
+      }
+    },
+    "best_sl": {
+      "sl_usd": 170.0,
+      "net_pnl": 1138.74,
+      "trades": 14,
+      "wins": 9,
+      "losses": 5,
+      "sl_hits": 0,
+      "win_rate_pct": 64.29,
+      "profit_factor": 3.385,
+      "max_drawdown": 326.27,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 291,
+        "entry_time": 1797367500,
+        "entry_price": 3724.3,
+        "last_close": 3718.5,
+        "unrealized_gross_pnl": 58.0,
+        "unrealized_net_est": 55.91
+      }
+    },
+    "best_overall": {
+      "sl_usd": 0.0,
+      "net_pnl": 1138.74,
+      "trades": 14,
+      "wins": 9,
+      "losses": 5,
+      "sl_hits": 0,
+      "win_rate_pct": 64.29,
+      "profit_factor": 3.385,
+      "max_drawdown": 326.27,
+      "open_position": {
+        "dir": "short",
+        "entry_bar": 291,
+        "entry_time": 1797367500,
+        "entry_price": 3724.3,
+        "last_close": 3718.5,
+        "unrealized_gross_pnl": 58.0,
+        "unrealized_net_est": 55.91
+      }
+    },
+    "top_3_sl": [
+      {
+        "sl_usd": 170.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 180.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 190.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      }
+    ],
+    "sweep": [
+      {
+        "sl_usd": 0.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 20.0,
+        "net_pnl": -175.35,
+        "trades": 15,
+        "wins": 1,
+        "losses": 14,
+        "sl_hits": 14,
+        "win_rate_pct": 6.67,
+        "profit_factor": 0.433,
+        "max_drawdown": 220.9,
+        "open_position": null
+      },
+      {
+        "sl_usd": 30.0,
+        "net_pnl": -315.35,
+        "trades": 15,
+        "wins": 1,
+        "losses": 14,
+        "sl_hits": 14,
+        "win_rate_pct": 6.67,
+        "profit_factor": 0.298,
+        "max_drawdown": 320.9,
+        "open_position": null
+      },
+      {
+        "sl_usd": 40.0,
+        "net_pnl": -97.35,
+        "trades": 15,
+        "wins": 3,
+        "losses": 12,
+        "sl_hits": 12,
+        "win_rate_pct": 20.0,
+        "profit_factor": 0.807,
+        "max_drawdown": 210.45,
+        "open_position": null
+      },
+      {
+        "sl_usd": 50.0,
+        "net_pnl": 640.65,
+        "trades": 15,
+        "wins": 5,
+        "losses": 10,
+        "sl_hits": 9,
+        "win_rate_pct": 33.33,
+        "profit_factor": 2.338,
+        "max_drawdown": 260.45,
+        "open_position": null
+      },
+      {
+        "sl_usd": 60.0,
+        "net_pnl": 550.65,
+        "trades": 15,
+        "wins": 5,
+        "losses": 10,
+        "sl_hits": 9,
+        "win_rate_pct": 33.33,
+        "profit_factor": 1.968,
+        "max_drawdown": 310.45,
+        "open_position": null
+      },
+      {
+        "sl_usd": 70.0,
+        "net_pnl": 460.65,
+        "trades": 15,
+        "wins": 5,
+        "losses": 10,
+        "sl_hits": 9,
+        "win_rate_pct": 33.33,
+        "profit_factor": 1.699,
+        "max_drawdown": 360.45,
+        "open_position": null
+      },
+      {
+        "sl_usd": 80.0,
+        "net_pnl": 452.74,
+        "trades": 14,
+        "wins": 5,
+        "losses": 9,
+        "sl_hits": 8,
+        "win_rate_pct": 35.71,
+        "profit_factor": 1.679,
+        "max_drawdown": 328.36,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 90.0,
+        "net_pnl": 372.74,
+        "trades": 14,
+        "wins": 5,
+        "losses": 9,
+        "sl_hits": 8,
+        "win_rate_pct": 35.71,
+        "profit_factor": 1.499,
+        "max_drawdown": 368.36,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 100.0,
+        "net_pnl": 292.74,
+        "trades": 14,
+        "wins": 5,
+        "losses": 9,
+        "sl_hits": 8,
+        "win_rate_pct": 35.71,
+        "profit_factor": 1.354,
+        "max_drawdown": 408.36,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 110.0,
+        "net_pnl": 212.74,
+        "trades": 14,
+        "wins": 5,
+        "losses": 9,
+        "sl_hits": 8,
+        "win_rate_pct": 35.71,
+        "profit_factor": 1.235,
+        "max_drawdown": 448.36,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 120.0,
+        "net_pnl": 511.74,
+        "trades": 14,
+        "wins": 7,
+        "losses": 7,
+        "sl_hits": 6,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.689,
+        "max_drawdown": 366.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 130.0,
+        "net_pnl": 451.74,
+        "trades": 14,
+        "wins": 7,
+        "losses": 7,
+        "sl_hits": 6,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.563,
+        "max_drawdown": 396.72,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 140.0,
+        "net_pnl": 625.74,
+        "trades": 14,
+        "wins": 8,
+        "losses": 6,
+        "sl_hits": 5,
+        "win_rate_pct": 57.14,
+        "profit_factor": 1.868,
+        "max_drawdown": 446.72,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 150.0,
+        "net_pnl": 692.74,
+        "trades": 14,
+        "wins": 8,
+        "losses": 6,
+        "sl_hits": 3,
+        "win_rate_pct": 57.14,
+        "profit_factor": 2.06,
+        "max_drawdown": 379.72,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 160.0,
+        "net_pnl": 662.74,
+        "trades": 14,
+        "wins": 8,
+        "losses": 6,
+        "sl_hits": 3,
+        "win_rate_pct": 57.14,
+        "profit_factor": 1.97,
+        "max_drawdown": 409.72,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 170.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 180.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 190.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 200.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 210.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 220.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 230.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 240.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 250.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 260.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 270.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 280.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 290.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 300.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 310.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 320.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 330.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 340.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 350.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 360.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 370.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 380.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 390.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 400.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 410.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 420.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 430.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 440.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 450.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 460.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 470.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 480.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 490.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 500.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 510.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 520.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 530.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 540.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 550.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 560.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 570.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 580.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 590.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 600.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 610.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 620.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 630.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 640.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 650.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 660.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 670.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 680.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 690.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 700.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 710.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 720.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 730.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 740.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 750.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 760.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 770.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 780.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 790.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 800.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 810.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 820.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 830.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 840.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 850.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 860.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 870.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 880.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 890.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 900.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 910.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 920.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 930.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 940.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 950.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 960.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 970.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 980.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 990.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      },
+      {
+        "sl_usd": 1000.0,
+        "net_pnl": 1138.74,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "sl_hits": 0,
+        "win_rate_pct": 64.29,
+        "profit_factor": 3.385,
+        "max_drawdown": 326.27,
+        "open_position": {
+          "dir": "short",
+          "entry_bar": 291,
+          "entry_time": 1797367500,
+          "entry_price": 3724.3,
+          "last_close": 3718.5,
+          "unrealized_gross_pnl": 58.0,
+          "unrealized_net_est": 55.91
+        }
+      }
+    ]
+  }
+}
