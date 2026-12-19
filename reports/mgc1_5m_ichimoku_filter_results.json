@@ -1,0 +1,3146 @@
+{
+ "P3_Asia|SL150 flip|none|asia=False": {
+  "n": 518,
+  "w": 189,
+  "l": 329,
+  "wr": 36.5,
+  "net": 2881.76,
+  "pf": 1.1,
+  "aw": 172.93,
+  "al": 90.58,
+  "rr": 1.91,
+  "mdd": 3800.7,
+  "exp": 5.56,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 433,
+   "HARD_SL": 85
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2118.48,
+    "wr": 38.4
+   },
+   "London": {
+    "n": 147,
+    "net": -124.46,
+    "wr": 32.0
+   },
+   "NY/ETH": {
+    "n": 207,
+    "net": 887.74,
+    "wr": 38.2
+   }
+  },
+  "months": {
+   "10": -2769,
+   "11": 4809,
+   "12": 842
+  },
+  "worst_day": -1023.7,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 6
+ },
+ "P3_Asia|SL150 flip|none|asia=True": {
+  "n": 164,
+  "w": 63,
+  "l": 101,
+  "wr": 38.4,
+  "net": 2118.48,
+  "pf": 1.23,
+  "aw": 179.82,
+  "al": 91.19,
+  "rr": 1.97,
+  "mdd": 2357.38,
+  "exp": 12.92,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 136,
+   "HARD_SL": 28
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2118.48,
+    "wr": 38.4
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -1379,
+   "11": 1570,
+   "12": 1928
+  },
+  "worst_day": -897.6,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|SL150 flip|price_vs_cloud|asia=False": {
+  "n": 198,
+  "w": 71,
+  "l": 127,
+  "wr": 35.9,
+  "net": 1090.36,
+  "pf": 1.09,
+  "aw": 184.36,
+  "al": 94.48,
+  "rr": 1.95,
+  "mdd": 2942.42,
+  "exp": 5.51,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 161,
+   "HARD_SL": 37
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 2010.74,
+    "wr": 43.9
+   },
+   "London": {
+    "n": 63,
+    "net": -523.34,
+    "wr": 33.3
+   },
+   "NY/ETH": {
+    "n": 78,
+    "net": -397.04,
+    "wr": 32.1
+   }
+  },
+  "months": {
+   "10": -1145,
+   "11": 2314,
+   "12": -78
+  },
+  "worst_day": -551.3,
+  "worst_day_date": "2026-10-13",
+  "days_lt_neg500": 4
+ },
+ "P3_Asia|SL150 flip|price_vs_cloud|asia=True": {
+  "n": 57,
+  "w": 25,
+  "l": 32,
+  "wr": 43.9,
+  "net": 2010.74,
+  "pf": 1.7,
+  "aw": 196.06,
+  "al": 90.34,
+  "rr": 2.17,
+  "mdd": 1340.88,
+  "exp": 35.28,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 48,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 2010.74,
+    "wr": 43.9
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -525,
+   "11": 1600,
+   "12": 936
+  },
+  "worst_day": -664.1,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 1
+ },
+ "P3_Asia|SL150 flip|cloud_color|asia=False": {
+  "n": 238,
+  "w": 89,
+  "l": 149,
+  "wr": 37.4,
+  "net": 2803.16,
+  "pf": 1.21,
+  "aw": 179.18,
+  "al": 88.21,
+  "rr": 2.03,
+  "mdd": 2584.18,
+  "exp": 11.78,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 200,
+   "HARD_SL": 38
+  },
+  "sessions": {
+   "Asia": {
+    "n": 74,
+    "net": 2145.68,
+    "wr": 41.9
+   },
+   "London": {
+    "n": 73,
+    "net": 233.86,
+    "wr": 31.5
+   },
+   "NY/ETH": {
+    "n": 91,
+    "net": 423.62,
+    "wr": 38.5
+   }
+  },
+  "months": {
+   "10": -2401,
+   "11": 3726,
+   "12": 1478
+  },
+  "worst_day": -584.4,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 1
+ },
+ "P3_Asia|SL150 flip|price_cloud_color|asia=False": {
+  "n": 144,
+  "w": 51,
+  "l": 93,
+  "wr": 35.4,
+  "net": 1263.08,
+  "pf": 1.15,
+  "aw": 192.53,
+  "al": 92.0,
+  "rr": 2.09,
+  "mdd": 2057.72,
+  "exp": 8.77,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 118,
+   "HARD_SL": 26
+  },
+  "sessions": {
+   "Asia": {
+    "n": 46,
+    "net": 1869.72,
+    "wr": 43.5
+   },
+   "London": {
+    "n": 51,
+    "net": -939.18,
+    "wr": 31.4
+   },
+   "NY/ETH": {
+    "n": 47,
+    "net": 332.54,
+    "wr": 31.9
+   }
+  },
+  "months": {
+   "10": -1481,
+   "11": 2439,
+   "12": 305
+  },
+  "worst_day": -425.1,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|SL150 flip|tenkan_kijun|asia=False": {
+  "n": 178,
+  "w": 69,
+  "l": 109,
+  "wr": 38.8,
+  "net": 4859.96,
+  "pf": 1.54,
+  "aw": 200.07,
+  "al": 82.06,
+  "rr": 2.44,
+  "mdd": 1335.84,
+  "exp": 27.3,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 161,
+   "HARD_SL": 17
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1735.54,
+    "wr": 42.6
+   },
+   "London": {
+    "n": 49,
+    "net": 375.18,
+    "wr": 32.7
+   },
+   "NY/ETH": {
+    "n": 82,
+    "net": 2749.24,
+    "wr": 40.2
+   }
+  },
+  "months": {
+   "10": 17,
+   "11": 4081,
+   "12": 762
+  },
+  "worst_day": -309.7,
+  "worst_day_date": "2026-10-23",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|SL150 flip|tenkan_kijun|asia=True": {
+  "n": 47,
+  "w": 20,
+  "l": 27,
+  "wr": 42.6,
+  "net": 1735.54,
+  "pf": 1.87,
+  "aw": 186.52,
+  "al": 73.88,
+  "rr": 2.52,
+  "mdd": 694.16,
+  "exp": 36.93,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 44,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1735.54,
+    "wr": 42.6
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -392,
+   "11": 1272,
+   "12": 856
+  },
+  "worst_day": -197.4,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|SL150 flip|price_vs_kijun|asia=False": {
+  "n": 484,
+  "w": 177,
+  "l": 307,
+  "wr": 36.6,
+  "net": 2666.88,
+  "pf": 1.1,
+  "aw": 173.33,
+  "al": 91.25,
+  "rr": 1.9,
+  "mdd": 3731.36,
+  "exp": 5.51,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 404,
+   "HARD_SL": 80
+  },
+  "sessions": {
+   "Asia": {
+    "n": 153,
+    "net": 2493.46,
+    "wr": 39.9
+   },
+   "London": {
+    "n": 140,
+    "net": -414.2,
+    "wr": 32.1
+   },
+   "NY/ETH": {
+    "n": 191,
+    "net": 587.62,
+    "wr": 37.2
+   }
+  },
+  "months": {
+   "10": -2619,
+   "11": 4280,
+   "12": 1006
+  },
+  "worst_day": -1010.5,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 5
+ },
+ "P3_Asia|SL150 flip|cloud_and_tk|asia=False": {
+  "n": 88,
+  "w": 34,
+  "l": 54,
+  "wr": 38.6,
+  "net": 2002.16,
+  "pf": 1.41,
+  "aw": 202.5,
+  "al": 90.42,
+  "rr": 2.24,
+  "mdd": 1118.14,
+  "exp": 22.75,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 75,
+   "HARD_SL": 13
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 954.22,
+    "wr": 47.6
+   },
+   "London": {
+    "n": 27,
+    "net": 559.14,
+    "wr": 37.0
+   },
+   "NY/ETH": {
+    "n": 40,
+    "net": 488.8,
+    "wr": 35.0
+   }
+  },
+  "months": {
+   "10": 305,
+   "11": 2081,
+   "12": -384
+  },
+  "worst_day": -270.5,
+  "worst_day_date": "2026-12-01",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|SL150 flip|cloud_and_tk|asia=True": {
+  "n": 21,
+  "w": 10,
+  "l": 11,
+  "wr": 47.6,
+  "net": 954.22,
+  "pf": 1.94,
+  "aw": 196.92,
+  "al": 92.27,
+  "rr": 2.13,
+  "mdd": 523.26,
+  "exp": 45.44,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 18,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 954.22,
+    "wr": 47.6
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -231,
+   "11": 1207,
+   "12": -22
+  },
+  "worst_day": -154.2,
+  "worst_day_date": "2026-12-01",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|SL150 flip|full_bull|asia=False": {
+  "n": 61,
+  "w": 26,
+  "l": 35,
+  "wr": 42.6,
+  "net": 2237.02,
+  "pf": 1.73,
+  "aw": 204.7,
+  "al": 88.15,
+  "rr": 2.32,
+  "mdd": 903.16,
+  "exp": 36.67,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 52,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 18,
+    "net": 983.76,
+    "wr": 50.0
+   },
+   "London": {
+    "n": 18,
+    "net": 547.76,
+    "wr": 44.4
+   },
+   "NY/ETH": {
+    "n": 25,
+    "net": 705.5,
+    "wr": 36.0
+   }
+  },
+  "months": {
+   "10": -118,
+   "11": 2462,
+   "12": -107
+  },
+  "worst_day": -270.5,
+  "worst_day_date": "2026-12-01",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|none|asia=False": {
+  "n": 518,
+  "w": 236,
+  "l": 282,
+  "wr": 45.6,
+  "net": 3046.76,
+  "pf": 1.11,
+  "aw": 130.69,
+  "al": 98.57,
+  "rr": 1.33,
+  "mdd": 2339.04,
+  "exp": 5.88,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 226,
+   "FLIP": 209,
+   "HARD_SL": 83
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2755.48,
+    "wr": 50.0
+   },
+   "London": {
+    "n": 147,
+    "net": -710.46,
+    "wr": 42.2
+   },
+   "NY/ETH": {
+    "n": 207,
+    "net": 1001.74,
+    "wr": 44.4
+   }
+  },
+  "months": {
+   "10": -1668,
+   "11": 3170,
+   "12": 1546
+  },
+  "worst_day": -833.7,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 5
+ },
+ "P3_Asia|TSL 125/50/25|none|asia=True": {
+  "n": 164,
+  "w": 82,
+  "l": 82,
+  "wr": 50.0,
+  "net": 2755.48,
+  "pf": 1.32,
+  "aw": 137.94,
+  "al": 104.34,
+  "rr": 1.32,
+  "mdd": 1505.22,
+  "exp": 16.8,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 81,
+   "FLIP": 55,
+   "HARD_SL": 28
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2755.48,
+    "wr": 50.0
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -341,
+   "11": 1649,
+   "12": 1448
+  },
+  "worst_day": -776.6,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|TSL 125/50/25|price_vs_cloud|asia=False": {
+  "n": 198,
+  "w": 88,
+  "l": 110,
+  "wr": 44.4,
+  "net": 722.36,
+  "pf": 1.06,
+  "aw": 136.93,
+  "al": 102.98,
+  "rr": 1.33,
+  "mdd": 2317.68,
+  "exp": 3.65,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 77,
+   "TRAILING_SL": 84,
+   "HARD_SL": 37
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 1702.74,
+    "wr": 56.1
+   },
+   "London": {
+    "n": 63,
+    "net": -346.34,
+    "wr": 41.3
+   },
+   "NY/ETH": {
+    "n": 78,
+    "net": -634.04,
+    "wr": 38.5
+   }
+  },
+  "months": {
+   "10": -1146,
+   "11": 2037,
+   "12": -168
+  },
+  "worst_day": -526.9,
+  "worst_day_date": "2026-11-13",
+  "days_lt_neg500": 1
+ },
+ "P3_Asia|TSL 125/50/25|price_vs_cloud|asia=True": {
+  "n": 57,
+  "w": 32,
+  "l": 25,
+  "wr": 56.1,
+  "net": 1702.74,
+  "pf": 1.65,
+  "aw": 135.51,
+  "al": 105.34,
+  "rr": 1.29,
+  "mdd": 1191.52,
+  "exp": 29.87,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 17,
+   "TRAILING_SL": 31,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 1702.74,
+    "wr": 56.1
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -137,
+   "11": 1542,
+   "12": 298
+  },
+  "worst_day": -664.1,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 1
+ },
+ "P3_Asia|TSL 125/50/25|cloud_color|asia=False": {
+  "n": 238,
+  "w": 113,
+  "l": 125,
+  "wr": 47.5,
+  "net": 3233.16,
+  "pf": 1.26,
+  "aw": 136.98,
+  "al": 97.96,
+  "rr": 1.4,
+  "mdd": 1533.16,
+  "exp": 13.58,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 91,
+   "TRAILING_SL": 110,
+   "HARD_SL": 37
+  },
+  "sessions": {
+   "Asia": {
+    "n": 74,
+    "net": 2450.68,
+    "wr": 56.8
+   },
+   "London": {
+    "n": 73,
+    "net": -44.14,
+    "wr": 39.7
+   },
+   "NY/ETH": {
+    "n": 91,
+    "net": 826.62,
+    "wr": 46.2
+   }
+  },
+  "months": {
+   "10": -953,
+   "11": 2181,
+   "12": 2005
+  },
+  "worst_day": -606.1,
+  "worst_day_date": "2026-11-06",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|TSL 125/50/25|price_cloud_color|asia=False": {
+  "n": 144,
+  "w": 67,
+  "l": 77,
+  "wr": 46.5,
+  "net": 1297.08,
+  "pf": 1.16,
+  "aw": 138.25,
+  "al": 103.45,
+  "rr": 1.34,
+  "mdd": 1423.62,
+  "exp": 9.01,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 53,
+   "TRAILING_SL": 65,
+   "HARD_SL": 26
+  },
+  "sessions": {
+   "Asia": {
+    "n": 46,
+    "net": 1697.72,
+    "wr": 58.7
+   },
+   "London": {
+    "n": 51,
+    "net": -468.18,
+    "wr": 39.2
+   },
+   "NY/ETH": {
+    "n": 47,
+    "net": 67.54,
+    "wr": 42.6
+   }
+  },
+  "months": {
+   "10": -779,
+   "11": 1743,
+   "12": 333
+  },
+  "worst_day": -451.9,
+  "worst_day_date": "2026-11-06",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|tenkan_kijun|asia=False": {
+  "n": 178,
+  "w": 83,
+  "l": 95,
+  "wr": 46.6,
+  "net": 3150.96,
+  "pf": 1.38,
+  "aw": 138.77,
+  "al": 88.07,
+  "rr": 1.58,
+  "mdd": 1091.42,
+  "exp": 17.7,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 81,
+   "TRAILING_SL": 80,
+   "HARD_SL": 17
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1676.54,
+    "wr": 51.1
+   },
+   "London": {
+    "n": 49,
+    "net": -472.82,
+    "wr": 42.9
+   },
+   "NY/ETH": {
+    "n": 82,
+    "net": 1947.24,
+    "wr": 46.3
+   }
+  },
+  "months": {
+   "10": -274,
+   "11": 2494,
+   "12": 931
+  },
+  "worst_day": -378.1,
+  "worst_day_date": "2026-12-15",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|tenkan_kijun|asia=True": {
+  "n": 47,
+  "w": 24,
+  "l": 23,
+  "wr": 51.1,
+  "net": 1676.54,
+  "pf": 1.9,
+  "aw": 147.69,
+  "al": 81.22,
+  "rr": 1.82,
+  "mdd": 422.9,
+  "exp": 35.67,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 20,
+   "TRAILING_SL": 24,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1676.54,
+    "wr": 51.1
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -18,
+   "11": 1309,
+   "12": 386
+  },
+  "worst_day": -197.4,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|price_vs_kijun|asia=False": {
+  "n": 484,
+  "w": 218,
+  "l": 266,
+  "wr": 45.0,
+  "net": 2397.88,
+  "pf": 1.09,
+  "aw": 131.15,
+  "al": 98.47,
+  "rr": 1.33,
+  "mdd": 2898.24,
+  "exp": 4.95,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 209,
+   "FLIP": 197,
+   "HARD_SL": 78
+  },
+  "sessions": {
+   "Asia": {
+    "n": 153,
+    "net": 2397.46,
+    "wr": 49.7
+   },
+   "London": {
+    "n": 140,
+    "net": -641.2,
+    "wr": 42.1
+   },
+   "NY/ETH": {
+    "n": 191,
+    "net": 641.62,
+    "wr": 43.5
+   }
+  },
+  "months": {
+   "10": -2171,
+   "11": 3051,
+   "12": 1518
+  },
+  "worst_day": -886.5,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 5
+ },
+ "P3_Asia|TSL 125/50/25|cloud_and_tk|asia=False": {
+  "n": 88,
+  "w": 41,
+  "l": 47,
+  "wr": 46.6,
+  "net": 1131.16,
+  "pf": 1.25,
+  "aw": 139.16,
+  "al": 97.33,
+  "rr": 1.43,
+  "mdd": 695.14,
+  "exp": 12.85,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 40,
+   "FLIP": 35,
+   "HARD_SL": 13
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 852.22,
+    "wr": 57.1
+   },
+   "London": {
+    "n": 27,
+    "net": 154.14,
+    "wr": 48.1
+   },
+   "NY/ETH": {
+    "n": 40,
+    "net": 124.8,
+    "wr": 40.0
+   }
+  },
+  "months": {
+   "10": -58,
+   "11": 1122,
+   "12": 67
+  },
+  "worst_day": -260.9,
+  "worst_day_date": "2026-12-15",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|cloud_and_tk|asia=True": {
+  "n": 21,
+  "w": 12,
+  "l": 9,
+  "wr": 57.1,
+  "net": 852.22,
+  "pf": 1.93,
+  "aw": 147.57,
+  "al": 102.07,
+  "rr": 1.45,
+  "mdd": 398.54,
+  "exp": 40.58,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 6,
+   "TRAILING_SL": 12,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 852.22,
+    "wr": 57.1
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 15,
+   "11": 915,
+   "12": -78
+  },
+  "worst_day": -154.2,
+  "worst_day_date": "2026-12-01",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TSL 125/50/25|full_bull|asia=False": {
+  "n": 61,
+  "w": 32,
+  "l": 29,
+  "wr": 52.5,
+  "net": 1750.02,
+  "pf": 1.61,
+  "aw": 144.01,
+  "al": 98.56,
+  "rr": 1.46,
+  "mdd": 593.08,
+  "exp": 28.69,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 21,
+   "TRAILING_SL": 31,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 18,
+    "net": 854.76,
+    "wr": 61.1
+   },
+   "London": {
+    "n": 18,
+    "net": 530.76,
+    "wr": 55.6
+   },
+   "NY/ETH": {
+    "n": 25,
+    "net": 364.5,
+    "wr": 44.0
+   }
+  },
+  "months": {
+   "10": 105,
+   "11": 1183,
+   "12": 462
+  },
+  "worst_day": -194.5,
+  "worst_day_date": "2026-11-06",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|none|asia=False": {
+  "n": 518,
+  "w": 225,
+  "l": 293,
+  "wr": 43.4,
+  "net": 2372.76,
+  "pf": 1.08,
+  "aw": 136.13,
+  "al": 96.44,
+  "rr": 1.41,
+  "mdd": 2173.16,
+  "exp": 4.58,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 208,
+   "FLIP": 227,
+   "HARD_SL": 83
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2046.48,
+    "wr": 47.6
+   },
+   "London": {
+    "n": 147,
+    "net": -1064.46,
+    "wr": 39.5
+   },
+   "NY/ETH": {
+    "n": 207,
+    "net": 1390.74,
+    "wr": 43.0
+   }
+  },
+  "months": {
+   "10": -1161,
+   "11": 795,
+   "12": 2740
+  },
+  "worst_day": -958.5,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 4
+ },
+ "P3_Asia|TP/SL 150/150|none|asia=True": {
+  "n": 164,
+  "w": 78,
+  "l": 86,
+  "wr": 47.6,
+  "net": 2046.48,
+  "pf": 1.23,
+  "aw": 139.06,
+  "al": 102.33,
+  "rr": 1.36,
+  "mdd": 1851.38,
+  "exp": 12.48,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 74,
+   "FLIP": 62,
+   "HARD_SL": 28
+  },
+  "sessions": {
+   "Asia": {
+    "n": 164,
+    "net": 2046.48,
+    "wr": 47.6
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -595,
+   "11": 1205,
+   "12": 1437
+  },
+  "worst_day": -897.6,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|TP/SL 150/150|price_vs_cloud|asia=False": {
+  "n": 198,
+  "w": 84,
+  "l": 114,
+  "wr": 42.4,
+  "net": 43.36,
+  "pf": 1.0,
+  "aw": 136.47,
+  "al": 100.18,
+  "rr": 1.36,
+  "mdd": 2486.82,
+  "exp": 0.22,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 84,
+   "HARD_TP": 78,
+   "HARD_SL": 36
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 1230.74,
+    "wr": 52.6
+   },
+   "London": {
+    "n": 63,
+    "net": -973.34,
+    "wr": 36.5
+   },
+   "NY/ETH": {
+    "n": 78,
+    "net": -214.04,
+    "wr": 39.7
+   }
+  },
+  "months": {
+   "10": -1186,
+   "11": 760,
+   "12": 470
+  },
+  "worst_day": -526.9,
+  "worst_day_date": "2026-11-13",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|TP/SL 150/150|price_vs_cloud|asia=True": {
+  "n": 57,
+  "w": 30,
+  "l": 27,
+  "wr": 52.6,
+  "net": 1230.74,
+  "pf": 1.45,
+  "aw": 132.42,
+  "al": 101.55,
+  "rr": 1.3,
+  "mdd": 1157.52,
+  "exp": 21.59,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 21,
+   "HARD_TP": 27,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 57,
+    "net": 1230.74,
+    "wr": 52.6
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -451,
+   "11": 1308,
+   "12": 374
+  },
+  "worst_day": -664.1,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 1
+ },
+ "P3_Asia|TP/SL 150/150|cloud_color|asia=False": {
+  "n": 238,
+  "w": 110,
+  "l": 128,
+  "wr": 46.2,
+  "net": 2774.16,
+  "pf": 1.23,
+  "aw": 136.6,
+  "al": 95.72,
+  "rr": 1.43,
+  "mdd": 2255.6,
+  "exp": 11.66,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 99,
+   "HARD_TP": 102,
+   "HARD_SL": 37
+  },
+  "sessions": {
+   "Asia": {
+    "n": 74,
+    "net": 2125.68,
+    "wr": 55.4
+   },
+   "London": {
+    "n": 73,
+    "net": -157.14,
+    "wr": 38.4
+   },
+   "NY/ETH": {
+    "n": 91,
+    "net": 805.62,
+    "wr": 45.1
+   }
+  },
+  "months": {
+   "10": -1570,
+   "11": 1380,
+   "12": 2964
+  },
+  "worst_day": -584.4,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 2
+ },
+ "P3_Asia|TP/SL 150/150|price_cloud_color|asia=False": {
+  "n": 144,
+  "w": 63,
+  "l": 81,
+  "wr": 43.8,
+  "net": 538.08,
+  "pf": 1.07,
+  "aw": 137.61,
+  "al": 100.39,
+  "rr": 1.37,
+  "mdd": 2013.78,
+  "exp": 3.74,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 59,
+   "HARD_TP": 59,
+   "HARD_SL": 26
+  },
+  "sessions": {
+   "Asia": {
+    "n": 46,
+    "net": 1064.72,
+    "wr": 54.3
+   },
+   "London": {
+    "n": 51,
+    "net": -607.18,
+    "wr": 35.3
+   },
+   "NY/ETH": {
+    "n": 47,
+    "net": 80.54,
+    "wr": 42.6
+   }
+  },
+  "months": {
+   "10": -1290,
+   "11": 901,
+   "12": 927
+  },
+  "worst_day": -451.1,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|tenkan_kijun|asia=False": {
+  "n": 178,
+  "w": 80,
+  "l": 98,
+  "wr": 44.9,
+  "net": 2457.96,
+  "pf": 1.29,
+  "aw": 137.71,
+  "al": 87.33,
+  "rr": 1.58,
+  "mdd": 980.42,
+  "exp": 13.81,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 86,
+   "HARD_TP": 75,
+   "HARD_SL": 17
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1666.54,
+    "wr": 53.2
+   },
+   "London": {
+    "n": 49,
+    "net": -647.82,
+    "wr": 36.7
+   },
+   "NY/ETH": {
+    "n": 82,
+    "net": 1439.24,
+    "wr": 45.1
+   }
+  },
+  "months": {
+   "10": 149,
+   "11": 913,
+   "12": 1396
+  },
+  "worst_day": -384.9,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|tenkan_kijun|asia=True": {
+  "n": 47,
+  "w": 25,
+  "l": 22,
+  "wr": 53.2,
+  "net": 1666.54,
+  "pf": 1.9,
+  "aw": 140.86,
+  "al": 84.32,
+  "rr": 1.67,
+  "mdd": 422.9,
+  "exp": 35.46,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 20,
+   "HARD_TP": 24,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 47,
+    "net": 1666.54,
+    "wr": 53.2
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 220,
+   "11": 1124,
+   "12": 323
+  },
+  "worst_day": -197.4,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|price_vs_kijun|asia=False": {
+  "n": 484,
+  "w": 209,
+  "l": 275,
+  "wr": 43.2,
+  "net": 1840.88,
+  "pf": 1.07,
+  "aw": 136.07,
+  "al": 96.72,
+  "rr": 1.41,
+  "mdd": 2617.2,
+  "exp": 3.8,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 193,
+   "FLIP": 213,
+   "HARD_SL": 78
+  },
+  "sessions": {
+   "Asia": {
+    "n": 153,
+    "net": 1984.46,
+    "wr": 47.7
+   },
+   "London": {
+    "n": 140,
+    "net": -1069.2,
+    "wr": 39.3
+   },
+   "NY/ETH": {
+    "n": 191,
+    "net": 925.62,
+    "wr": 42.4
+   }
+  },
+  "months": {
+   "10": -1518,
+   "11": 821,
+   "12": 2538
+  },
+  "worst_day": -958.5,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 5
+ },
+ "P3_Asia|TP/SL 150/150|cloud_and_tk|asia=False": {
+  "n": 88,
+  "w": 40,
+  "l": 48,
+  "wr": 45.5,
+  "net": 922.16,
+  "pf": 1.2,
+  "aw": 139.45,
+  "al": 96.99,
+  "rr": 1.44,
+  "mdd": 609.02,
+  "exp": 10.48,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 38,
+   "FLIP": 37,
+   "HARD_SL": 13
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 707.22,
+    "wr": 57.1
+   },
+   "London": {
+    "n": 27,
+    "net": 86.14,
+    "wr": 44.4
+   },
+   "NY/ETH": {
+    "n": 40,
+    "net": 128.8,
+    "wr": 40.0
+   }
+  },
+  "months": {
+   "10": 146,
+   "11": 194,
+   "12": 582
+  },
+  "worst_day": -190.9,
+  "worst_day_date": "2026-12-15",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|cloud_and_tk|asia=True": {
+  "n": 21,
+  "w": 12,
+  "l": 9,
+  "wr": 57.1,
+  "net": 707.22,
+  "pf": 1.77,
+  "aw": 135.49,
+  "al": 102.07,
+  "rr": 1.33,
+  "mdd": 398.54,
+  "exp": 33.68,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 7,
+   "HARD_TP": 11,
+   "HARD_SL": 3
+  },
+  "sessions": {
+   "Asia": {
+    "n": 21,
+    "net": 707.22,
+    "wr": 57.1
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 93,
+   "11": 622,
+   "12": -8
+  },
+  "worst_day": -154.2,
+  "worst_day_date": "2026-12-01",
+  "days_lt_neg500": 0
+ },
+ "P3_Asia|TP/SL 150/150|full_bull|asia=False": {
+  "n": 61,
+  "w": 32,
+  "l": 29,
+  "wr": 52.5,
+  "net": 1684.02,
+  "pf": 1.59,
+  "aw": 141.95,
+  "al": 98.56,
+  "rr": 1.44,
+  "mdd": 726.16,
+  "exp": 27.61,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 21,
+   "HARD_TP": 31,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 18,
+    "net": 642.76,
+    "wr": 61.1
+   },
+   "London": {
+    "n": 18,
+    "net": 752.76,
+    "wr": 55.6
+   },
+   "NY/ETH": {
+    "n": 25,
+    "net": 288.5,
+    "wr": 44.0
+   }
+  },
+  "months": {
+   "10": 331,
+   "11": 420,
+   "12": 933
+  },
+  "worst_day": -162.5,
+  "worst_day_date": "2026-11-06",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|SL150 flip|none|asia=False": {
+  "n": 944,
+  "w": 327,
+  "l": 617,
+  "wr": 34.6,
+  "net": -1097.92,
+  "pf": 0.98,
+  "aw": 136.94,
+  "al": 74.36,
+  "rr": 1.84,
+  "mdd": 4407.92,
+  "exp": -1.16,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 878,
+   "HARD_SL": 66
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": 152.16,
+    "wr": 35.8
+   },
+   "London": {
+    "n": 260,
+    "net": -2363.8,
+    "wr": 29.6
+   },
+   "NY/ETH": {
+    "n": 396,
+    "net": 1113.72,
+    "wr": 37.1
+   }
+  },
+  "months": {
+   "10": -3672,
+   "11": 2139,
+   "12": 435
+  },
+  "worst_day": -1153.5,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 10
+ },
+ "P1_Fast|SL150 flip|none|asia=True": {
+  "n": 288,
+  "w": 103,
+  "l": 185,
+  "wr": 35.8,
+  "net": 152.16,
+  "pf": 1.01,
+  "aw": 144.83,
+  "al": 79.81,
+  "rr": 1.81,
+  "mdd": 1668.92,
+  "exp": 0.53,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 268,
+   "HARD_SL": 20
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": 152.16,
+    "wr": 35.8
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -666,
+   "11": 976,
+   "12": -158
+  },
+  "worst_day": -541.4,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 5
+ },
+ "P1_Fast|SL150 flip|price_vs_cloud|asia=False": {
+  "n": 397,
+  "w": 137,
+  "l": 260,
+  "wr": 34.5,
+  "net": -2185.46,
+  "pf": 0.89,
+  "aw": 133.21,
+  "al": 78.6,
+  "rr": 1.69,
+  "mdd": 3693.76,
+  "exp": -5.5,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 363,
+   "HARD_SL": 34
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -830.42,
+    "wr": 34.5
+   },
+   "London": {
+    "n": 112,
+    "net": -1287.16,
+    "wr": 29.5
+   },
+   "NY/ETH": {
+    "n": 166,
+    "net": -67.88,
+    "wr": 38.0
+   }
+  },
+  "months": {
+   "10": -2249,
+   "11": 1931,
+   "12": -1867
+  },
+  "worst_day": -939.3,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 6
+ },
+ "P1_Fast|SL150 flip|price_vs_cloud|asia=True": {
+  "n": 119,
+  "w": 41,
+  "l": 78,
+  "wr": 34.5,
+  "net": -830.42,
+  "pf": 0.87,
+  "aw": 136.5,
+  "al": 82.4,
+  "rr": 1.66,
+  "mdd": 2165.56,
+  "exp": -6.98,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 111,
+   "HARD_SL": 8
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -830.42,
+    "wr": 34.5
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -75,
+   "11": 899,
+   "12": -1654
+  },
+  "worst_day": -414.9,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|SL150 flip|cloud_color|asia=False": {
+  "n": 458,
+  "w": 157,
+  "l": 301,
+  "wr": 34.3,
+  "net": 197.56,
+  "pf": 1.01,
+  "aw": 143.5,
+  "al": 74.19,
+  "rr": 1.93,
+  "mdd": 2660.34,
+  "exp": 0.43,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 427,
+   "HARD_SL": 31
+  },
+  "sessions": {
+   "Asia": {
+    "n": 135,
+    "net": 559.7,
+    "wr": 37.0
+   },
+   "London": {
+    "n": 127,
+    "net": -527.86,
+    "wr": 28.3
+   },
+   "NY/ETH": {
+    "n": 196,
+    "net": 165.72,
+    "wr": 36.2
+   }
+  },
+  "months": {
+   "10": -1708,
+   "11": 489,
+   "12": 1417
+  },
+  "worst_day": -642.4,
+  "worst_day_date": "2026-11-16",
+  "days_lt_neg500": 4
+ },
+ "P1_Fast|SL150 flip|price_cloud_color|asia=False": {
+  "n": 270,
+  "w": 91,
+  "l": 179,
+  "wr": 33.7,
+  "net": -1045.6,
+  "pf": 0.92,
+  "aw": 139.63,
+  "al": 76.83,
+  "rr": 1.82,
+  "mdd": 2397.1,
+  "exp": -3.87,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 248,
+   "HARD_SL": 22
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": 93.14,
+    "wr": 39.0
+   },
+   "London": {
+    "n": 77,
+    "net": -76.86,
+    "wr": 29.9
+   },
+   "NY/ETH": {
+    "n": 116,
+    "net": -1061.88,
+    "wr": 32.8
+   }
+  },
+  "months": {
+   "10": -654,
+   "11": 873,
+   "12": -1265
+  },
+  "worst_day": -465.4,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|SL150 flip|tenkan_kijun|asia=False": {
+  "n": 250,
+  "w": 89,
+  "l": 161,
+  "wr": 35.6,
+  "net": -629.0,
+  "pf": 0.95,
+  "aw": 130.57,
+  "al": 76.09,
+  "rr": 1.72,
+  "mdd": 1430.18,
+  "exp": -2.52,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 232,
+   "HARD_SL": 18
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -160.86,
+    "wr": 36.4
+   },
+   "London": {
+    "n": 67,
+    "net": -831.06,
+    "wr": 25.4
+   },
+   "NY/ETH": {
+    "n": 106,
+    "net": 362.92,
+    "wr": 41.5
+   }
+  },
+  "months": {
+   "10": 38,
+   "11": 40,
+   "12": -707
+  },
+  "worst_day": -557.3,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|SL150 flip|tenkan_kijun|asia=True": {
+  "n": 77,
+  "w": 28,
+  "l": 49,
+  "wr": 36.4,
+  "net": -160.86,
+  "pf": 0.96,
+  "aw": 140.5,
+  "al": 83.57,
+  "rr": 1.68,
+  "mdd": 2132.66,
+  "exp": -2.09,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 72,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -160.86,
+    "wr": 36.4
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 590,
+   "11": 646,
+   "12": -1397
+  },
+  "worst_day": -345.5,
+  "worst_day_date": "2026-12-08",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|SL150 flip|price_vs_kijun|asia=False": {
+  "n": 683,
+  "w": 244,
+  "l": 439,
+  "wr": 35.7,
+  "net": 2373.06,
+  "pf": 1.07,
+  "aw": 142.33,
+  "al": 73.7,
+  "rr": 1.93,
+  "mdd": 3746.1,
+  "exp": 3.47,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 638,
+   "HARD_SL": 45
+  },
+  "sessions": {
+   "Asia": {
+    "n": 210,
+    "net": 1422.2,
+    "wr": 37.6
+   },
+   "London": {
+    "n": 189,
+    "net": -1073.02,
+    "wr": 28.6
+   },
+   "NY/ETH": {
+    "n": 284,
+    "net": 2023.88,
+    "wr": 39.1
+   }
+  },
+  "months": {
+   "10": -2300,
+   "11": 3501,
+   "12": 1172
+  },
+  "worst_day": -1247.8,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 10
+ },
+ "P1_Fast|SL150 flip|cloud_and_tk|asia=False": {
+  "n": 179,
+  "w": 64,
+  "l": 115,
+  "wr": 35.8,
+  "net": -815.22,
+  "pf": 0.91,
+  "aw": 134.37,
+  "al": 81.87,
+  "rr": 1.64,
+  "mdd": 1667.56,
+  "exp": -4.55,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 163,
+   "HARD_SL": 16
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -646.62,
+    "wr": 32.2
+   },
+   "London": {
+    "n": 52,
+    "net": -636.36,
+    "wr": 28.8
+   },
+   "NY/ETH": {
+    "n": 68,
+    "net": 467.76,
+    "wr": 44.1
+   }
+  },
+  "months": {
+   "10": -626,
+   "11": 386,
+   "12": -576
+  },
+  "worst_day": -570.1,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|SL150 flip|cloud_and_tk|asia=True": {
+  "n": 59,
+  "w": 19,
+  "l": 40,
+  "wr": 32.2,
+  "net": -646.62,
+  "pf": 0.81,
+  "aw": 147.87,
+  "al": 86.41,
+  "rr": 1.71,
+  "mdd": 1820.22,
+  "exp": -10.96,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 54,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -646.62,
+    "wr": 32.2
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 139,
+   "11": 436,
+   "12": -1222
+  },
+  "worst_day": -370.5,
+  "worst_day_date": "2026-12-03",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|SL150 flip|full_bull|asia=False": {
+  "n": 104,
+  "w": 37,
+  "l": 67,
+  "wr": 35.6,
+  "net": 368.28,
+  "pf": 1.07,
+  "aw": 151.68,
+  "al": 78.27,
+  "rr": 1.94,
+  "mdd": 1585.46,
+  "exp": 3.54,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 95,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 31,
+    "net": 380.42,
+    "wr": 38.7
+   },
+   "London": {
+    "n": 27,
+    "net": 390.14,
+    "wr": 33.3
+   },
+   "NY/ETH": {
+    "n": 46,
+    "net": -402.28,
+    "wr": 34.8
+   }
+  },
+  "months": {
+   "10": 682,
+   "11": -120,
+   "12": -194
+  },
+  "worst_day": -320.5,
+  "worst_day_date": "2026-11-30",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TSL 125/50/25|none|asia=False": {
+  "n": 944,
+  "w": 354,
+  "l": 590,
+  "wr": 37.5,
+  "net": -3598.92,
+  "pf": 0.92,
+  "aw": 116.72,
+  "al": 76.13,
+  "rr": 1.53,
+  "mdd": 4035.74,
+  "exp": -3.81,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 574,
+   "TRAILING_SL": 305,
+   "HARD_SL": 65
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": -1818.84,
+    "wr": 38.9
+   },
+   "London": {
+    "n": 260,
+    "net": -2594.8,
+    "wr": 30.8
+   },
+   "NY/ETH": {
+    "n": 396,
+    "net": 814.72,
+    "wr": 40.9
+   }
+  },
+  "months": {
+   "10": -2880,
+   "11": 405,
+   "12": -1124
+  },
+  "worst_day": -859.0,
+  "worst_day_date": "2026-11-13",
+  "days_lt_neg500": 7
+ },
+ "P1_Fast|TSL 125/50/25|none|asia=True": {
+  "n": 288,
+  "w": 112,
+  "l": 176,
+  "wr": 38.9,
+  "net": -1818.84,
+  "pf": 0.87,
+  "aw": 113.65,
+  "al": 82.66,
+  "rr": 1.37,
+  "mdd": 2560.82,
+  "exp": -6.32,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 168,
+   "TRAILING_SL": 100,
+   "HARD_SL": 20
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": -1818.84,
+    "wr": 38.9
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -504,
+   "11": 267,
+   "12": -1582
+  },
+  "worst_day": -541.4,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|TSL 125/50/25|price_vs_cloud|asia=False": {
+  "n": 397,
+  "w": 148,
+  "l": 249,
+  "wr": 37.3,
+  "net": -2318.46,
+  "pf": 0.88,
+  "aw": 119.62,
+  "al": 80.41,
+  "rr": 1.49,
+  "mdd": 3049.94,
+  "exp": -5.84,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 235,
+   "TRAILING_SL": 129,
+   "HARD_SL": 33
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -956.42,
+    "wr": 37.0
+   },
+   "London": {
+    "n": 112,
+    "net": -985.16,
+    "wr": 31.2
+   },
+   "NY/ETH": {
+    "n": 166,
+    "net": -376.88,
+    "wr": 41.6
+   }
+  },
+  "months": {
+   "10": -1624,
+   "11": 752,
+   "12": -1446
+  },
+  "worst_day": -652.3,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 5
+ },
+ "P1_Fast|TSL 125/50/25|price_vs_cloud|asia=True": {
+  "n": 119,
+  "w": 44,
+  "l": 75,
+  "wr": 37.0,
+  "net": -956.42,
+  "pf": 0.85,
+  "aw": 123.89,
+  "al": 85.43,
+  "rr": 1.45,
+  "mdd": 1858.44,
+  "exp": -8.04,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 71,
+   "TRAILING_SL": 40,
+   "HARD_SL": 8
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -956.42,
+    "wr": 37.0
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -11,
+   "11": 705,
+   "12": -1650
+  },
+  "worst_day": -414.9,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TSL 125/50/25|cloud_color|asia=False": {
+  "n": 458,
+  "w": 171,
+  "l": 287,
+  "wr": 37.3,
+  "net": -1016.44,
+  "pf": 0.95,
+  "aw": 121.55,
+  "al": 75.96,
+  "rr": 1.6,
+  "mdd": 2359.96,
+  "exp": -2.22,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 274,
+   "TRAILING_SL": 154,
+   "HARD_SL": 30
+  },
+  "sessions": {
+   "Asia": {
+    "n": 135,
+    "net": -419.3,
+    "wr": 40.0
+   },
+   "London": {
+    "n": 127,
+    "net": -920.86,
+    "wr": 29.1
+   },
+   "NY/ETH": {
+    "n": 196,
+    "net": 323.72,
+    "wr": 40.8
+   }
+  },
+  "months": {
+   "10": -1138,
+   "11": -562,
+   "12": 684
+  },
+  "worst_day": -545.4,
+  "worst_day_date": "2026-11-16",
+  "days_lt_neg500": 2
+ },
+ "P1_Fast|TSL 125/50/25|price_cloud_color|asia=False": {
+  "n": 270,
+  "w": 100,
+  "l": 170,
+  "wr": 37.0,
+  "net": -1005.6,
+  "pf": 0.92,
+  "aw": 123.49,
+  "al": 78.56,
+  "rr": 1.57,
+  "mdd": 1665.92,
+  "exp": -3.72,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 157,
+   "TRAILING_SL": 92,
+   "HARD_SL": 21
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": 178.14,
+    "wr": 42.9
+   },
+   "London": {
+    "n": 77,
+    "net": -107.86,
+    "wr": 31.2
+   },
+   "NY/ETH": {
+    "n": 116,
+    "net": -1075.88,
+    "wr": 37.1
+   }
+  },
+  "months": {
+   "10": -390,
+   "11": 128,
+   "12": -744
+  },
+  "worst_day": -448.7,
+  "worst_day_date": "2026-11-09",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TSL 125/50/25|tenkan_kijun|asia=False": {
+  "n": 250,
+  "w": 99,
+  "l": 151,
+  "wr": 39.6,
+  "net": -674.0,
+  "pf": 0.94,
+  "aw": 113.81,
+  "al": 79.08,
+  "rr": 1.44,
+  "mdd": 1405.36,
+  "exp": -2.7,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 87,
+   "FLIP": 145,
+   "HARD_SL": 18
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -332.86,
+    "wr": 40.3
+   },
+   "London": {
+    "n": 67,
+    "net": -991.06,
+    "wr": 28.4
+   },
+   "NY/ETH": {
+    "n": 106,
+    "net": 649.92,
+    "wr": 46.2
+   }
+  },
+  "months": {
+   "10": -353,
+   "11": 160,
+   "12": -481
+  },
+  "worst_day": -557.3,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|TSL 125/50/25|tenkan_kijun|asia=True": {
+  "n": 77,
+  "w": 31,
+  "l": 46,
+  "wr": 40.3,
+  "net": -332.86,
+  "pf": 0.92,
+  "aw": 120.72,
+  "al": 88.59,
+  "rr": 1.36,
+  "mdd": 2030.66,
+  "exp": -4.32,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 30,
+   "FLIP": 42,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -332.86,
+    "wr": 40.3
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 671,
+   "11": 393,
+   "12": -1397
+  },
+  "worst_day": -345.5,
+  "worst_day_date": "2026-12-08",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TSL 125/50/25|price_vs_kijun|asia=False": {
+  "n": 683,
+  "w": 262,
+  "l": 421,
+  "wr": 38.4,
+  "net": -879.94,
+  "pf": 0.97,
+  "aw": 118.1,
+  "al": 75.59,
+  "rr": 1.56,
+  "mdd": 3242.1,
+  "exp": -1.29,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 415,
+   "TRAILING_SL": 224,
+   "HARD_SL": 44
+  },
+  "sessions": {
+   "Asia": {
+    "n": 210,
+    "net": -240.8,
+    "wr": 41.0
+   },
+   "London": {
+    "n": 189,
+    "net": -1693.02,
+    "wr": 30.2
+   },
+   "NY/ETH": {
+    "n": 284,
+    "net": 1053.88,
+    "wr": 41.9
+   }
+  },
+  "months": {
+   "10": -1786,
+   "11": 1351,
+   "12": -445
+  },
+  "worst_day": -941.8,
+  "worst_day_date": "2026-10-29",
+  "days_lt_neg500": 6
+ },
+ "P1_Fast|TSL 125/50/25|cloud_and_tk|asia=False": {
+  "n": 179,
+  "w": 72,
+  "l": 107,
+  "wr": 40.2,
+  "net": -780.22,
+  "pf": 0.91,
+  "aw": 116.35,
+  "al": 85.58,
+  "rr": 1.36,
+  "mdd": 1425.56,
+  "exp": -4.36,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 65,
+   "FLIP": 98,
+   "HARD_SL": 16
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -650.62,
+    "wr": 37.3
+   },
+   "London": {
+    "n": 52,
+    "net": -319.36,
+    "wr": 32.7
+   },
+   "NY/ETH": {
+    "n": 68,
+    "net": 189.76,
+    "wr": 48.5
+   }
+  },
+  "months": {
+   "10": -495,
+   "11": 374,
+   "12": -660
+  },
+  "worst_day": -570.1,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|TSL 125/50/25|cloud_and_tk|asia=True": {
+  "n": 59,
+  "w": 22,
+  "l": 37,
+  "wr": 37.3,
+  "net": -650.62,
+  "pf": 0.81,
+  "aw": 126.64,
+  "al": 92.88,
+  "rr": 1.36,
+  "mdd": 1764.22,
+  "exp": -11.03,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "TRAILING_SL": 21,
+   "FLIP": 33,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -650.62,
+    "wr": 37.3
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 340,
+   "11": 277,
+   "12": -1268
+  },
+  "worst_day": -370.5,
+  "worst_day_date": "2026-12-03",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TSL 125/50/25|full_bull|asia=False": {
+  "n": 104,
+  "w": 44,
+  "l": 60,
+  "wr": 42.3,
+  "net": 678.28,
+  "pf": 1.14,
+  "aw": 129.07,
+  "al": 83.35,
+  "rr": 1.55,
+  "mdd": 1014.28,
+  "exp": 6.52,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 52,
+   "TRAILING_SL": 43,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 31,
+    "net": 398.42,
+    "wr": 48.4
+   },
+   "London": {
+    "n": 27,
+    "net": 436.14,
+    "wr": 37.0
+   },
+   "NY/ETH": {
+    "n": 46,
+    "net": -156.28,
+    "wr": 41.3
+   }
+  },
+  "months": {
+   "10": 618,
+   "11": 157,
+   "12": -97
+  },
+  "worst_day": -262.5,
+  "worst_day_date": "2026-10-22",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|none|asia=False": {
+  "n": 944,
+  "w": 347,
+  "l": 597,
+  "wr": 36.8,
+  "net": -3464.92,
+  "pf": 0.92,
+  "aw": 119.83,
+  "al": 75.45,
+  "rr": 1.59,
+  "mdd": 4276.04,
+  "exp": -3.67,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 605,
+   "HARD_TP": 274,
+   "HARD_SL": 65
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": -1040.84,
+    "wr": 37.8
+   },
+   "London": {
+    "n": 260,
+    "net": -2472.8,
+    "wr": 31.2
+   },
+   "NY/ETH": {
+    "n": 396,
+    "net": 48.72,
+    "wr": 39.6
+   }
+  },
+  "months": {
+   "10": -2149,
+   "11": -795,
+   "12": -521
+  },
+  "worst_day": -840.4,
+  "worst_day_date": "2026-10-14",
+  "days_lt_neg500": 5
+ },
+ "P1_Fast|TP/SL 150/150|none|asia=True": {
+  "n": 288,
+  "w": 109,
+  "l": 179,
+  "wr": 37.8,
+  "net": -1040.84,
+  "pf": 0.93,
+  "aw": 124.21,
+  "al": 81.45,
+  "rr": 1.52,
+  "mdd": 1841.12,
+  "exp": -3.61,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 178,
+   "HARD_TP": 90,
+   "HARD_SL": 20
+  },
+  "sessions": {
+   "Asia": {
+    "n": 288,
+    "net": -1040.84,
+    "wr": 37.8
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": -197,
+   "11": 101,
+   "12": -945
+  },
+  "worst_day": -541.4,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 2
+ },
+ "P1_Fast|TP/SL 150/150|price_vs_cloud|asia=False": {
+  "n": 397,
+  "w": 147,
+  "l": 250,
+  "wr": 37.0,
+  "net": -2017.46,
+  "pf": 0.9,
+  "aw": 122.19,
+  "al": 79.92,
+  "rr": 1.53,
+  "mdd": 3043.9,
+  "exp": -5.08,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 244,
+   "HARD_TP": 120,
+   "HARD_SL": 33
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -664.42,
+    "wr": 37.8
+   },
+   "London": {
+    "n": 112,
+    "net": -928.16,
+    "wr": 31.2
+   },
+   "NY/ETH": {
+    "n": 166,
+    "net": -424.88,
+    "wr": 40.4
+   }
+  },
+  "months": {
+   "10": -1650,
+   "11": 370,
+   "12": -737
+  },
+  "worst_day": -687.0,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 4
+ },
+ "P1_Fast|TP/SL 150/150|price_vs_cloud|asia=True": {
+  "n": 119,
+  "w": 45,
+  "l": 74,
+  "wr": 37.8,
+  "net": -664.42,
+  "pf": 0.89,
+  "aw": 124.62,
+  "al": 84.76,
+  "rr": 1.47,
+  "mdd": 1661.04,
+  "exp": -5.58,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 74,
+   "HARD_TP": 37,
+   "HARD_SL": 8
+  },
+  "sessions": {
+   "Asia": {
+    "n": 119,
+    "net": -664.42,
+    "wr": 37.8
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 82,
+   "11": 766,
+   "12": -1512
+  },
+  "worst_day": -414.9,
+  "worst_day_date": "2026-10-21",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|cloud_color|asia=False": {
+  "n": 458,
+  "w": 169,
+  "l": 289,
+  "wr": 36.9,
+  "net": -1115.44,
+  "pf": 0.95,
+  "aw": 122.54,
+  "al": 75.52,
+  "rr": 1.62,
+  "mdd": 2266.54,
+  "exp": -2.44,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 291,
+   "HARD_TP": 137,
+   "HARD_SL": 30
+  },
+  "sessions": {
+   "Asia": {
+    "n": 135,
+    "net": 166.7,
+    "wr": 40.7
+   },
+   "London": {
+    "n": 127,
+    "net": -1200.86,
+    "wr": 29.9
+   },
+   "NY/ETH": {
+    "n": 196,
+    "net": -81.28,
+    "wr": 38.8
+   }
+  },
+  "months": {
+   "10": -1386,
+   "11": -299,
+   "12": 570
+  },
+  "worst_day": -496.4,
+  "worst_day_date": "2026-11-16",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|price_cloud_color|asia=False": {
+  "n": 270,
+  "w": 100,
+  "l": 170,
+  "wr": 37.0,
+  "net": -764.6,
+  "pf": 0.94,
+  "aw": 125.45,
+  "al": 78.29,
+  "rr": 1.6,
+  "mdd": 1684.74,
+  "exp": -2.83,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 165,
+   "HARD_TP": 84,
+   "HARD_SL": 21
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": 477.14,
+    "wr": 44.2
+   },
+   "London": {
+    "n": 77,
+    "net": -253.86,
+    "wr": 31.2
+   },
+   "NY/ETH": {
+    "n": 116,
+    "net": -987.88,
+    "wr": 36.2
+   }
+  },
+  "months": {
+   "10": -694,
+   "11": 253,
+   "12": -324
+  },
+  "worst_day": -448.7,
+  "worst_day_date": "2026-11-09",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|tenkan_kijun|asia=False": {
+  "n": 250,
+  "w": 97,
+  "l": 153,
+  "wr": 38.8,
+  "net": -92.0,
+  "pf": 0.99,
+  "aw": 123.8,
+  "al": 79.09,
+  "rr": 1.57,
+  "mdd": 1484.36,
+  "exp": -0.37,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 80,
+   "FLIP": 152,
+   "HARD_SL": 18
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -36.86,
+    "wr": 40.3
+   },
+   "London": {
+    "n": 67,
+    "net": -551.06,
+    "wr": 28.4
+   },
+   "NY/ETH": {
+    "n": 106,
+    "net": 495.92,
+    "wr": 44.3
+   }
+  },
+  "months": {
+   "10": -30,
+   "11": 126,
+   "12": -188
+  },
+  "worst_day": -557.3,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|TP/SL 150/150|tenkan_kijun|asia=True": {
+  "n": 77,
+  "w": 31,
+  "l": 46,
+  "wr": 40.3,
+  "net": -36.86,
+  "pf": 0.99,
+  "aw": 130.27,
+  "al": 88.59,
+  "rr": 1.47,
+  "mdd": 1695.66,
+  "exp": -0.48,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 27,
+   "FLIP": 45,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 77,
+    "net": -36.86,
+    "wr": 40.3
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 970,
+   "11": 268,
+   "12": -1275
+  },
+  "worst_day": -345.5,
+  "worst_day_date": "2026-12-08",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|price_vs_kijun|asia=False": {
+  "n": 683,
+  "w": 260,
+  "l": 423,
+  "wr": 38.1,
+  "net": -585.94,
+  "pf": 0.98,
+  "aw": 119.79,
+  "al": 75.02,
+  "rr": 1.6,
+  "mdd": 3385.28,
+  "exp": -0.86,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 434,
+   "HARD_TP": 205,
+   "HARD_SL": 44
+  },
+  "sessions": {
+   "Asia": {
+    "n": 210,
+    "net": 1.2,
+    "wr": 40.0
+   },
+   "London": {
+    "n": 189,
+    "net": -1570.02,
+    "wr": 30.7
+   },
+   "NY/ETH": {
+    "n": 284,
+    "net": 982.88,
+    "wr": 41.5
+   }
+  },
+  "months": {
+   "10": -1356,
+   "11": 302,
+   "12": 468
+  },
+  "worst_day": -699.9,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 7
+ },
+ "P1_Fast|TP/SL 150/150|cloud_and_tk|asia=False": {
+  "n": 179,
+  "w": 70,
+  "l": 109,
+  "wr": 39.1,
+  "net": -411.22,
+  "pf": 0.96,
+  "aw": 127.22,
+  "al": 85.47,
+  "rr": 1.49,
+  "mdd": 1525.42,
+  "exp": -2.3,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 60,
+   "FLIP": 103,
+   "HARD_SL": 16
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -596.62,
+    "wr": 37.3
+   },
+   "London": {
+    "n": 52,
+    "net": 78.64,
+    "wr": 32.7
+   },
+   "NY/ETH": {
+    "n": 68,
+    "net": 106.76,
+    "wr": 45.6
+   }
+  },
+  "months": {
+   "10": -258,
+   "11": 59,
+   "12": -213
+  },
+  "worst_day": -570.1,
+  "worst_day_date": "2026-10-15",
+  "days_lt_neg500": 1
+ },
+ "P1_Fast|TP/SL 150/150|cloud_and_tk|asia=True": {
+  "n": 59,
+  "w": 22,
+  "l": 37,
+  "wr": 37.3,
+  "net": -596.62,
+  "pf": 0.83,
+  "aw": 129.09,
+  "al": 92.88,
+  "rr": 1.39,
+  "mdd": 1493.22,
+  "exp": -10.11,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "HARD_TP": 19,
+   "FLIP": 35,
+   "HARD_SL": 5
+  },
+  "sessions": {
+   "Asia": {
+    "n": 59,
+    "net": -596.62,
+    "wr": 37.3
+   },
+   "London": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   },
+   "NY/ETH": {
+    "n": 0,
+    "net": 0,
+    "wr": 0.0
+   }
+  },
+  "months": {
+   "10": 525,
+   "11": 88,
+   "12": -1210
+  },
+  "worst_day": -370.5,
+  "worst_day_date": "2026-12-03",
+  "days_lt_neg500": 0
+ },
+ "P1_Fast|TP/SL 150/150|full_bull|asia=False": {
+  "n": 104,
+  "w": 42,
+  "l": 62,
+  "wr": 40.4,
+  "net": 347.28,
+  "pf": 1.07,
+  "aw": 131.13,
+  "al": 83.23,
+  "rr": 1.58,
+  "mdd": 1052.28,
+  "exp": 3.34,
+  "tp1_rate": 0.0,
+  "reasons": {
+   "FLIP": 58,
+   "HARD_TP": 37,
+   "HARD_SL": 9
+  },
+  "sessions": {
+   "Asia": {
+    "n": 31,
+    "net": 268.42,
+    "wr": 48.4
+   },
+   "London": {
+    "n": 27,
+    "net": 618.14,
+    "wr": 37.0
+   },
+   "NY/ETH": {
+    "n": 46,
+    "net": -539.28,
+    "wr": 37.0
+   }
+  },
+  "months": {
+   "10": 647,
+   "11": -339,
+   "12": 39
+  },
+  "worst_day": -262.5,
+  "worst_day_date": "2026-10-22",
+  "days_lt_neg500": 0
+ }
+}

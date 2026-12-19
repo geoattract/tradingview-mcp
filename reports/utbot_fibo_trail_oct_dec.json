@@ -1,0 +1,1267 @@
+[
+  {
+    "tf": "5m",
+    "sym": "MGC1!",
+    "preset": "P1",
+    "ftmoSL": 40,
+    "overallSL": 245,
+    "baseFtmo": {
+      "slUsd": 40,
+      "useFiboTrail": false,
+      "netPnl": 903,
+      "oct": 335,
+      "nov": 768,
+      "dec": -200,
+      "trades": 628,
+      "wr": 24.36,
+      "pf": 1.05,
+      "maxDD": 1696,
+      "monthlyDD": 1696,
+      "dailyDD": 716,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 434,
+        "sig": 194
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 40,
+      "useFiboTrail": true,
+      "netPnl": -2145.95,
+      "oct": 192.31,
+      "nov": -1917.16,
+      "dec": -421.09,
+      "trades": 628,
+      "wr": 29.46,
+      "pf": 0.86,
+      "maxDD": 2870.6,
+      "monthlyDD": 2526.91,
+      "dailyDD": 423.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 276,
+        "sl": 336,
+        "sig": 16
+      }
+    },
+    "baseOverall": {
+      "slUsd": 245,
+      "useFiboTrail": false,
+      "netPnl": 5744,
+      "oct": 159,
+      "nov": 3628,
+      "dec": 1957,
+      "trades": 627,
+      "wr": 38.28,
+      "pf": 1.19,
+      "maxDD": 2013,
+      "monthlyDD": 2013,
+      "dailyDD": 1182,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 7,
+        "sig": 620
+      }
+    },
+    "trailOverall": {
+      "slUsd": 245,
+      "useFiboTrail": true,
+      "netPnl": 1308.12,
+      "oct": 316.39,
+      "nov": 1045.31,
+      "dec": -53.57,
+      "trades": 628,
+      "wr": 43.31,
+      "pf": 1.06,
+      "maxDD": 2847.72,
+      "monthlyDD": 2847.72,
+      "dailyDD": 951.17,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 415,
+        "sl": 6,
+        "sig": 207
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 200,
+      "useFiboTrail": true,
+      "netPnl": 1373.93,
+      "oct": 302.39,
+      "nov": 1141.31,
+      "dec": -69.77,
+      "trades": 628,
+      "wr": 43.31,
+      "pf": 1.06,
+      "maxDD": 2712.72,
+      "monthlyDD": 2712.72,
+      "dailyDD": 951.17,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 414,
+        "sl": 11,
+        "sig": 203
+      }
+    }
+  },
+  {
+    "tf": "5m",
+    "sym": "MGC1!",
+    "preset": "P2",
+    "ftmoSL": 75,
+    "overallSL": 130,
+    "baseFtmo": {
+      "slUsd": 75,
+      "useFiboTrail": false,
+      "netPnl": 1693,
+      "oct": -191,
+      "nov": 1439,
+      "dec": 445,
+      "trades": 492,
+      "wr": 31.5,
+      "pf": 1.08,
+      "maxDD": 1958,
+      "monthlyDD": 1958,
+      "dailyDD": 989,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 242,
+        "sig": 250
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 75,
+      "useFiboTrail": true,
+      "netPnl": -2639.77,
+      "oct": 92.29,
+      "nov": -2199.63,
+      "dec": -532.43,
+      "trades": 492,
+      "wr": 37.8,
+      "pf": 0.84,
+      "maxDD": 3331.32,
+      "monthlyDD": 2834.3,
+      "dailyDD": 624.21,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 293,
+        "sl": 181,
+        "sig": 18
+      }
+    },
+    "baseOverall": {
+      "slUsd": 130,
+      "useFiboTrail": false,
+      "netPnl": 7223,
+      "oct": -864,
+      "nov": 5359,
+      "dec": 2728,
+      "trades": 491,
+      "wr": 37.07,
+      "pf": 1.28,
+      "maxDD": 2191,
+      "monthlyDD": 2191,
+      "dailyDD": 1322,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 103,
+        "sig": 388
+      }
+    },
+    "trailOverall": {
+      "slUsd": 130,
+      "useFiboTrail": true,
+      "netPnl": 1473.44,
+      "oct": -209.33,
+      "nov": 1447.92,
+      "dec": 234.85,
+      "trades": 491,
+      "wr": 42.57,
+      "pf": 1.08,
+      "maxDD": 2029.48,
+      "monthlyDD": 2029.48,
+      "dailyDD": 782.13,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 324,
+        "sl": 83,
+        "sig": 84
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 200,
+      "useFiboTrail": true,
+      "netPnl": 1497.34,
+      "oct": -239.43,
+      "nov": 643.11,
+      "dec": 1093.66,
+      "trades": 491,
+      "wr": 44.2,
+      "pf": 1.07,
+      "maxDD": 2484,
+      "monthlyDD": 2484,
+      "dailyDD": 888.73,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 332,
+        "sl": 14,
+        "sig": 145
+      }
+    }
+  },
+  {
+    "tf": "5m",
+    "sym": "MNQ1!",
+    "preset": "P1",
+    "ftmoSL": 10,
+    "overallSL": 100,
+    "baseFtmo": {
+      "slUsd": 10,
+      "useFiboTrail": false,
+      "netPnl": -817.5,
+      "oct": 333,
+      "nov": -454.5,
+      "dec": -696,
+      "trades": 637,
+      "wr": 3.45,
+      "pf": 0.89,
+      "maxDD": 1691,
+      "monthlyDD": 1691,
+      "dailyDD": 336,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 614,
+        "sig": 23
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 10,
+      "useFiboTrail": true,
+      "netPnl": -1836.94,
+      "oct": 425.66,
+      "nov": -568.14,
+      "dec": -1694.46,
+      "trades": 637,
+      "wr": 5.65,
+      "pf": 0.74,
+      "maxDD": 2274.6,
+      "monthlyDD": 1694.46,
+      "dailyDD": 269.25,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 41,
+        "sl": 590,
+        "sig": 6
+      }
+    },
+    "baseOverall": {
+      "slUsd": 100,
+      "useFiboTrail": false,
+      "netPnl": 7176.5,
+      "oct": -2431.5,
+      "nov": 8240,
+      "dec": 1368,
+      "trades": 636,
+      "wr": 28.77,
+      "pf": 1.18,
+      "maxDD": 3146,
+      "monthlyDD": 3146,
+      "dailyDD": 1791.5,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 342,
+        "sig": 294
+      }
+    },
+    "trailOverall": {
+      "slUsd": 100,
+      "useFiboTrail": true,
+      "netPnl": 1278.71,
+      "oct": -1018.11,
+      "nov": 921.41,
+      "dec": 1375.41,
+      "trades": 637,
+      "wr": 34.22,
+      "pf": 1.04,
+      "maxDD": 4828.89,
+      "monthlyDD": 4828.89,
+      "dailyDD": 1611.9,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 353,
+        "sl": 250,
+        "sig": 34
+      }
+    },
+    "bestFiboFtmo": null
+  },
+  {
+    "tf": "5m",
+    "sym": "MNQ1!",
+    "preset": "P2",
+    "ftmoSL": 45,
+    "overallSL": 115,
+    "baseFtmo": {
+      "slUsd": 45,
+      "useFiboTrail": false,
+      "netPnl": 2052.5,
+      "oct": -1320,
+      "nov": 4551.5,
+      "dec": -1179,
+      "trades": 510,
+      "wr": 13.53,
+      "pf": 1.1,
+      "maxDD": 2698.5,
+      "monthlyDD": 2698.5,
+      "dailyDD": 858,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 427,
+        "sig": 83
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 45,
+      "useFiboTrail": true,
+      "netPnl": -1186.34,
+      "oct": -464.89,
+      "nov": 491.75,
+      "dec": -1213.2,
+      "trades": 511,
+      "wr": 22.5,
+      "pf": 0.93,
+      "maxDD": 2209.08,
+      "monthlyDD": 1968.69,
+      "dailyDD": 635.15,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 181,
+        "sl": 322,
+        "sig": 8
+      }
+    },
+    "baseOverall": {
+      "slUsd": 115,
+      "useFiboTrail": false,
+      "netPnl": 8622,
+      "oct": -2757.5,
+      "nov": 9646.5,
+      "dec": 1733,
+      "trades": 510,
+      "wr": 29.02,
+      "pf": 1.24,
+      "maxDD": 3539,
+      "monthlyDD": 3539,
+      "dailyDD": 1986.5,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 265,
+        "sig": 245
+      }
+    },
+    "trailOverall": {
+      "slUsd": 115,
+      "useFiboTrail": true,
+      "netPnl": 2627.59,
+      "oct": -1377.85,
+      "nov": 1191.36,
+      "dec": 2814.08,
+      "trades": 511,
+      "wr": 36.2,
+      "pf": 1.1,
+      "maxDD": 3412.48,
+      "monthlyDD": 3412.48,
+      "dailyDD": 1598.35,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 311,
+        "sl": 176,
+        "sig": 24
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 50,
+      "useFiboTrail": true,
+      "netPnl": -678.6,
+      "oct": -339.8,
+      "nov": -150.79,
+      "dec": -188.01,
+      "trades": 511,
+      "wr": 24.27,
+      "pf": 0.96,
+      "maxDD": 2765.55,
+      "monthlyDD": 2395.44,
+      "dailyDD": 698.15,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 195,
+        "sl": 308,
+        "sig": 8
+      }
+    }
+  },
+  {
+    "tf": "15m",
+    "sym": "MGC1!",
+    "preset": "P1",
+    "ftmoSL": 110,
+    "overallSL": 330,
+    "baseFtmo": {
+      "slUsd": 110,
+      "useFiboTrail": false,
+      "netPnl": 5478,
+      "oct": -756,
+      "nov": 6849,
+      "dec": -615,
+      "trades": 291,
+      "wr": 33.33,
+      "pf": 1.3,
+      "maxDD": 1923,
+      "monthlyDD": 1923,
+      "dailyDD": 965,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 140,
+        "sig": 151
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 110,
+      "useFiboTrail": true,
+      "netPnl": 3946.05,
+      "oct": 410.43,
+      "nov": 3385.37,
+      "dec": 150.25,
+      "trades": 291,
+      "wr": 41.58,
+      "pf": 1.29,
+      "maxDD": 1386.98,
+      "monthlyDD": 1386.98,
+      "dailyDD": 784,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 177,
+        "sl": 101,
+        "sig": 13
+      }
+    },
+    "baseOverall": {
+      "slUsd": 330,
+      "useFiboTrail": false,
+      "netPnl": 10780,
+      "oct": -1507,
+      "nov": 10413,
+      "dec": 1874,
+      "trades": 291,
+      "wr": 42.61,
+      "pf": 1.55,
+      "maxDD": 2917,
+      "monthlyDD": 2917,
+      "dailyDD": 1297,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 5,
+        "sig": 286
+      }
+    },
+    "trailOverall": {
+      "slUsd": 330,
+      "useFiboTrail": true,
+      "netPnl": 8208.53,
+      "oct": 288.22,
+      "nov": 6193.3,
+      "dec": 1727.01,
+      "trades": 291,
+      "wr": 50.86,
+      "pf": 1.59,
+      "maxDD": 1756.37,
+      "monthlyDD": 1756.37,
+      "dailyDD": 1007,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 208,
+        "sl": 3,
+        "sig": 80
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 150,
+      "useFiboTrail": true,
+      "netPnl": 7166.25,
+      "oct": 789.22,
+      "nov": 5187.3,
+      "dec": 1189.73,
+      "trades": 291,
+      "wr": 48.11,
+      "pf": 1.54,
+      "maxDD": 1284.37,
+      "monthlyDD": 1284.37,
+      "dailyDD": 912,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 199,
+        "sl": 63,
+        "sig": 29
+      }
+    }
+  },
+  {
+    "tf": "15m",
+    "sym": "MGC1!",
+    "preset": "P2",
+    "ftmoSL": 80,
+    "overallSL": 320,
+    "baseFtmo": {
+      "slUsd": 80,
+      "useFiboTrail": false,
+      "netPnl": 2188,
+      "oct": -1654,
+      "nov": 3949,
+      "dec": -107,
+      "trades": 241,
+      "wr": 24.48,
+      "pf": 1.16,
+      "maxDD": 1966,
+      "monthlyDD": 1966,
+      "dailyDD": 820,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 166,
+        "sig": 75
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 80,
+      "useFiboTrail": true,
+      "netPnl": 2842.62,
+      "oct": -626.15,
+      "nov": 3321.51,
+      "dec": 147.26,
+      "trades": 241,
+      "wr": 32.78,
+      "pf": 1.27,
+      "maxDD": 2109.14,
+      "monthlyDD": 2109.14,
+      "dailyDD": 735.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 124,
+        "sl": 109,
+        "sig": 8
+      }
+    },
+    "baseOverall": {
+      "slUsd": 320,
+      "useFiboTrail": false,
+      "netPnl": 7587,
+      "oct": -2716,
+      "nov": 8601,
+      "dec": 1702,
+      "trades": 240,
+      "wr": 36.67,
+      "pf": 1.4,
+      "maxDD": 3845,
+      "monthlyDD": 3845,
+      "dailyDD": 1518,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 5,
+        "sig": 235
+      }
+    },
+    "trailOverall": {
+      "slUsd": 320,
+      "useFiboTrail": true,
+      "netPnl": 7441.83,
+      "oct": -1029.23,
+      "nov": 7017.13,
+      "dec": 1453.94,
+      "trades": 240,
+      "wr": 47.5,
+      "pf": 1.61,
+      "maxDD": 3286.29,
+      "monthlyDD": 3286.29,
+      "dailyDD": 1368.09,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 178,
+        "sl": 4,
+        "sig": 58
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 100,
+      "useFiboTrail": true,
+      "netPnl": 4190.81,
+      "oct": -30.15,
+      "nov": 4213.97,
+      "dec": 6.99,
+      "trades": 241,
+      "wr": 37.34,
+      "pf": 1.38,
+      "maxDD": 2085.23,
+      "monthlyDD": 2085.23,
+      "dailyDD": 915.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 143,
+        "sl": 89,
+        "sig": 9
+      }
+    }
+  },
+  {
+    "tf": "15m",
+    "sym": "MNQ1!",
+    "preset": "P1",
+    "ftmoSL": 40,
+    "overallSL": 220,
+    "baseFtmo": {
+      "slUsd": 40,
+      "useFiboTrail": false,
+      "netPnl": 4318.5,
+      "oct": -1901,
+      "nov": 4845.5,
+      "dec": 1374,
+      "trades": 292,
+      "wr": 9.59,
+      "pf": 1.39,
+      "maxDD": 2285.5,
+      "monthlyDD": 2130.5,
+      "dailyDD": 378,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 263,
+        "sig": 29
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 40,
+      "useFiboTrail": true,
+      "netPnl": 5299.36,
+      "oct": -1816.25,
+      "nov": 5484.36,
+      "dec": 1631.26,
+      "trades": 292,
+      "wr": 16.1,
+      "pf": 1.53,
+      "maxDD": 1977.14,
+      "monthlyDD": 1859.88,
+      "dailyDD": 359.68,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 52,
+        "sl": 229,
+        "sig": 11
+      }
+    },
+    "baseOverall": {
+      "slUsd": 220,
+      "useFiboTrail": false,
+      "netPnl": 9779.5,
+      "oct": 1794,
+      "nov": 7729,
+      "dec": 256.5,
+      "trades": 292,
+      "wr": 33.56,
+      "pf": 1.3,
+      "maxDD": 3894,
+      "monthlyDD": 3680,
+      "dailyDD": 1281,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 107,
+        "sig": 185
+      }
+    },
+    "trailOverall": {
+      "slUsd": 220,
+      "useFiboTrail": true,
+      "netPnl": 8916.59,
+      "oct": -1700.61,
+      "nov": 9071.93,
+      "dec": 1545.27,
+      "trades": 292,
+      "wr": 39.38,
+      "pf": 1.37,
+      "maxDD": 3521.02,
+      "monthlyDD": 2593.77,
+      "dailyDD": 1027.16,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 175,
+        "sl": 79,
+        "sig": 38
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 120,
+      "useFiboTrail": true,
+      "netPnl": 7219.82,
+      "oct": -2349.08,
+      "nov": 7930.49,
+      "dec": 1638.42,
+      "trades": 292,
+      "wr": 32.19,
+      "pf": 1.38,
+      "maxDD": 2828.2,
+      "monthlyDD": 2544.95,
+      "dailyDD": 739.91,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 137,
+        "sl": 135,
+        "sig": 20
+      }
+    }
+  },
+  {
+    "tf": "15m",
+    "sym": "MNQ1!",
+    "preset": "P2",
+    "ftmoSL": 10,
+    "overallSL": 230,
+    "baseFtmo": {
+      "slUsd": 10,
+      "useFiboTrail": false,
+      "netPnl": 3560.5,
+      "oct": -475,
+      "nov": 2151.5,
+      "dec": 1884,
+      "trades": 243,
+      "wr": 2.88,
+      "pf": 2.26,
+      "maxDD": 1351.5,
+      "monthlyDD": 840,
+      "dailyDD": 96,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 236,
+        "sig": 7
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 10,
+      "useFiboTrail": true,
+      "netPnl": 2244.42,
+      "oct": -373.78,
+      "nov": 694.75,
+      "dec": 1923.44,
+      "trades": 243,
+      "wr": 4.94,
+      "pf": 1.81,
+      "maxDD": 815.53,
+      "monthlyDD": 678.78,
+      "dailyDD": 96,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 10,
+        "sl": 230,
+        "sig": 3
+      }
+    },
+    "baseOverall": {
+      "slUsd": 230,
+      "useFiboTrail": false,
+      "netPnl": 10390,
+      "oct": 3534.5,
+      "nov": 6016,
+      "dec": 839.5,
+      "trades": 242,
+      "wr": 34.3,
+      "pf": 1.36,
+      "maxDD": 4834,
+      "monthlyDD": 4834,
+      "dailyDD": 1575.5,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 93,
+        "sig": 149
+      }
+    },
+    "trailOverall": {
+      "slUsd": 230,
+      "useFiboTrail": true,
+      "netPnl": 6704.32,
+      "oct": -1785.9,
+      "nov": 6660.1,
+      "dec": 1830.12,
+      "trades": 242,
+      "wr": 36.36,
+      "pf": 1.32,
+      "maxDD": 2712.63,
+      "monthlyDD": 2712.63,
+      "dailyDD": 994.35,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 151,
+        "sl": 63,
+        "sig": 28
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 130,
+      "useFiboTrail": true,
+      "netPnl": 5067.45,
+      "oct": -2656,
+      "nov": 6070.58,
+      "dec": 1652.86,
+      "trades": 242,
+      "wr": 28.1,
+      "pf": 1.29,
+      "maxDD": 2905.11,
+      "monthlyDD": 2841.87,
+      "dailyDD": 792,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 113,
+        "sl": 113,
+        "sig": 16
+      }
+    }
+  },
+  {
+    "tf": "30m",
+    "sym": "MGC1!",
+    "preset": "P1",
+    "ftmoSL": 90,
+    "overallSL": 90,
+    "baseFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": false,
+      "netPnl": 1076,
+      "oct": -866,
+      "nov": 2798,
+      "dec": -856,
+      "trades": 167,
+      "wr": 20.36,
+      "pf": 1.09,
+      "maxDD": 1948,
+      "monthlyDD": 1948,
+      "dailyDD": 552,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 124,
+        "sig": 43
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 49.71,
+      "oct": -727.33,
+      "nov": 1533.19,
+      "dec": -756.15,
+      "trades": 168,
+      "wr": 28.57,
+      "pf": 1.01,
+      "maxDD": 1658.42,
+      "monthlyDD": 1658.42,
+      "dailyDD": 404.55,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 76,
+        "sl": 89,
+        "sig": 3
+      }
+    },
+    "baseOverall": {
+      "slUsd": 90,
+      "useFiboTrail": false,
+      "netPnl": 1076,
+      "oct": -866,
+      "nov": 2798,
+      "dec": -856,
+      "trades": 167,
+      "wr": 20.36,
+      "pf": 1.09,
+      "maxDD": 1948,
+      "monthlyDD": 1948,
+      "dailyDD": 552,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 124,
+        "sig": 43
+      }
+    },
+    "trailOverall": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 49.71,
+      "oct": -727.33,
+      "nov": 1533.19,
+      "dec": -756.15,
+      "trades": 168,
+      "wr": 28.57,
+      "pf": 1.01,
+      "maxDD": 1658.42,
+      "monthlyDD": 1658.42,
+      "dailyDD": 404.55,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 76,
+        "sl": 89,
+        "sig": 3
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 49.71,
+      "oct": -727.33,
+      "nov": 1533.19,
+      "dec": -756.15,
+      "trades": 168,
+      "wr": 28.57,
+      "pf": 1.01,
+      "maxDD": 1658.42,
+      "monthlyDD": 1658.42,
+      "dailyDD": 404.55,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 76,
+        "sl": 89,
+        "sig": 3
+      }
+    }
+  },
+  {
+    "tf": "30m",
+    "sym": "MGC1!",
+    "preset": "P2",
+    "ftmoSL": 90,
+    "overallSL": 90,
+    "baseFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": false,
+      "netPnl": -182,
+      "oct": -656,
+      "nov": 2100,
+      "dec": -1626,
+      "trades": 147,
+      "wr": 18.37,
+      "pf": 0.98,
+      "maxDD": 2300,
+      "monthlyDD": 2300,
+      "dailyDD": 552,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 116,
+        "sig": 31
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 88.47,
+      "oct": 224.03,
+      "nov": 338.27,
+      "dec": -473.83,
+      "trades": 148,
+      "wr": 26.35,
+      "pf": 1.01,
+      "maxDD": 1697.12,
+      "monthlyDD": 1199.45,
+      "dailyDD": 537.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 65,
+        "sl": 79,
+        "sig": 4
+      }
+    },
+    "baseOverall": {
+      "slUsd": 90,
+      "useFiboTrail": false,
+      "netPnl": -182,
+      "oct": -656,
+      "nov": 2100,
+      "dec": -1626,
+      "trades": 147,
+      "wr": 18.37,
+      "pf": 0.98,
+      "maxDD": 2300,
+      "monthlyDD": 2300,
+      "dailyDD": 552,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 116,
+        "sig": 31
+      }
+    },
+    "trailOverall": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 88.47,
+      "oct": 224.03,
+      "nov": 338.27,
+      "dec": -473.83,
+      "trades": 148,
+      "wr": 26.35,
+      "pf": 1.01,
+      "maxDD": 1697.12,
+      "monthlyDD": 1199.45,
+      "dailyDD": 537.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 65,
+        "sl": 79,
+        "sig": 4
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 88.47,
+      "oct": 224.03,
+      "nov": 338.27,
+      "dec": -473.83,
+      "trades": 148,
+      "wr": 26.35,
+      "pf": 1.01,
+      "maxDD": 1697.12,
+      "monthlyDD": 1199.45,
+      "dailyDD": 537.79,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 65,
+        "sl": 79,
+        "sig": 4
+      }
+    }
+  },
+  {
+    "tf": "30m",
+    "sym": "MNQ1!",
+    "preset": "P1",
+    "ftmoSL": 90,
+    "overallSL": 210,
+    "baseFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": false,
+      "netPnl": 5318.5,
+      "oct": 691.5,
+      "nov": 6046.5,
+      "dec": -1419.5,
+      "trades": 152,
+      "wr": 19.08,
+      "pf": 1.48,
+      "maxDD": 1812,
+      "monthlyDD": 1720,
+      "dailyDD": 552,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 120,
+        "sig": 32
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 6119.15,
+      "oct": -362.91,
+      "nov": 7145.56,
+      "dec": -663.5,
+      "trades": 152,
+      "wr": 25.66,
+      "pf": 1.63,
+      "maxDD": 1513.36,
+      "monthlyDD": 1513.36,
+      "dailyDD": 539.7,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 43,
+        "sl": 98,
+        "sig": 11
+      }
+    },
+    "baseOverall": {
+      "slUsd": 210,
+      "useFiboTrail": false,
+      "netPnl": 7042.5,
+      "oct": 2504,
+      "nov": 7141.5,
+      "dec": -2603,
+      "trades": 152,
+      "wr": 29.61,
+      "pf": 1.35,
+      "maxDD": 4363,
+      "monthlyDD": 4151,
+      "dailyDD": 1290.5,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 86,
+        "sig": 66
+      }
+    },
+    "trailOverall": {
+      "slUsd": 210,
+      "useFiboTrail": true,
+      "netPnl": 8767.2,
+      "oct": 1890.71,
+      "nov": 7824.5,
+      "dec": -948.01,
+      "trades": 152,
+      "wr": 39.47,
+      "pf": 1.55,
+      "maxDD": 2330.52,
+      "monthlyDD": 2118.52,
+      "dailyDD": 954.63,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 68,
+        "sl": 68,
+        "sig": 16
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 90,
+      "useFiboTrail": true,
+      "netPnl": 6119.15,
+      "oct": -362.91,
+      "nov": 7145.56,
+      "dec": -663.5,
+      "trades": 152,
+      "wr": 25.66,
+      "pf": 1.63,
+      "maxDD": 1513.36,
+      "monthlyDD": 1513.36,
+      "dailyDD": 539.7,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 43,
+        "sl": 98,
+        "sig": 11
+      }
+    }
+  },
+  {
+    "tf": "30m",
+    "sym": "MNQ1!",
+    "preset": "P2",
+    "ftmoSL": 60,
+    "overallSL": 210,
+    "baseFtmo": {
+      "slUsd": 60,
+      "useFiboTrail": false,
+      "netPnl": 6487.5,
+      "oct": 345.5,
+      "nov": 7306,
+      "dec": -1164,
+      "trades": 120,
+      "wr": 14.17,
+      "pf": 2.02,
+      "maxDD": 1350,
+      "monthlyDD": 1240,
+      "dailyDD": 310,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 0,
+        "sl": 103,
+        "sig": 17
+      }
+    },
+    "trailFtmo": {
+      "slUsd": 60,
+      "useFiboTrail": true,
+      "netPnl": 5475.1,
+      "oct": -1006.37,
+      "nov": 6962.77,
+      "dec": -481.29,
+      "trades": 120,
+      "wr": 23.33,
+      "pf": 1.99,
+      "maxDD": 1466.39,
+      "monthlyDD": 1466.39,
+      "dailyDD": 310,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 31,
+        "sl": 86,
+        "sig": 3
+      }
+    },
+    "baseOverall": {
+      "slUsd": 210,
+      "useFiboTrail": false,
+      "netPnl": 8603,
+      "oct": 712,
+      "nov": 10116,
+      "dec": -2225,
+      "trades": 120,
+      "wr": 29.17,
+      "pf": 1.52,
+      "maxDD": 3385,
+      "monthlyDD": 3173,
+      "dailyDD": 848,
+      "ftmoPass": false,
+      "exits": {
+        "trail": 0,
+        "sl": 72,
+        "sig": 48
+      }
+    },
+    "trailOverall": {
+      "slUsd": 210,
+      "useFiboTrail": true,
+      "netPnl": 8486.24,
+      "oct": -478.81,
+      "nov": 9586.03,
+      "dec": -620.99,
+      "trades": 120,
+      "wr": 40.83,
+      "pf": 1.7,
+      "maxDD": 1880.86,
+      "monthlyDD": 1880.86,
+      "dailyDD": 848,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 61,
+        "sl": 52,
+        "sig": 7
+      }
+    },
+    "bestFiboFtmo": {
+      "slUsd": 120,
+      "useFiboTrail": true,
+      "netPnl": 5923.08,
+      "oct": -1402.48,
+      "nov": 8706.28,
+      "dec": -1380.71,
+      "trades": 120,
+      "wr": 31.67,
+      "pf": 1.66,
+      "maxDD": 2140.31,
+      "monthlyDD": 2140.31,
+      "dailyDD": 610,
+      "ftmoPass": true,
+      "exits": {
+        "trail": 48,
+        "sl": 67,
+        "sig": 5
+      }
+    }
+  }
+]

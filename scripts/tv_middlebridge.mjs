@@ -405,8 +405,14 @@ async function executeEnterPosition({
       }
 
       // 3-step universal order placement helper
-      async function placeBrokerOrder(specObj) {
+      async function placeBrokerOrder(specObj, preferDirectPlaceOrder = false) {
         let lastErr = null;
+        if (preferDirectPlaceOrder && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.placeOrder(specObj);
+            return { placed: true, method: "placeOrder" };
+          } catch (e) { lastErr = e; }
+        }
         if (typeof broker.createPlaceOrderContext === 'function') {
           try {
             const ctx = await broker.createPlaceOrderContext({ order: specObj, source: "instant", isDisposable: true });
@@ -416,7 +422,7 @@ async function executeEnterPosition({
             }
           } catch (e) { lastErr = e; }
         }
-        if (typeof broker.placeOrder === 'function') {
+        if (!preferDirectPlaceOrder && typeof broker.placeOrder === 'function') {
           try {
             await broker.placeOrder(specObj);
             return { placed: true, method: "placeOrder" };
@@ -443,15 +449,24 @@ async function executeEnterPosition({
       }
 
       // 4. Layer 1: Place Market Entry Order (with native bracket stopLoss if requested)
+      // On Interactive Brokers:
+      // - outsideRTH is ONLY supported on Stop (3) / StopLimit (4), NOT on Market (2).
+      // - Bracket Stop Loss uses 'stopLoss.outsideRTH': true (supportModify: false).
+      // - Use direct broker.placeOrder() first so createPlaceOrderContext does not overwrite
+      //   customFields with an unchecked saved Order Ticket default.
+      const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
       const orderSpec = {
         symbol: execSymbol,
         type: 2, // 2 = Market
         side: side,
         qty: qty,
-        ...(stopPrice !== null ? { stopLoss: stopPrice } : {})
+        ...(stopPrice !== null ? { stopLoss: stopPrice } : {}),
+        ...(isIbkr && stopPrice !== null ? {
+          customFields: { 'stopLoss.outsideRTH': true }
+        } : {})
       };
 
-      const entryRes = await placeBrokerOrder(orderSpec);
+      const entryRes = await placeBrokerOrder(orderSpec, isIbkr && stopPrice !== null);
       if (!entryRes.placed) {
         return {
           success: false,
@@ -469,23 +484,23 @@ async function executeEnterPosition({
 
       if (stopPrice !== null) {
         await new Promise(r => setTimeout(r, 500));
-        let hasWorkingStop = false;
+        let foundStopOrder = null;
         try {
           if (typeof broker.orders === 'function') {
             const orders = await broker.orders();
-            hasWorkingStop = (orders || []).some(o => {
+            foundStopOrder = (orders || []).find(o => {
               const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
               const isStop = o.type === 3 || o.type === 4 || (o.stopPrice !== undefined && o.stopPrice !== null && Number(o.stopPrice) > 0);
               const isOppSide = Number(o.side) === -side;
               const isSameRoot = !execRoot || extractRoot(o.symbol) === execRoot;
               return isWorking && isStop && isOppSide && isSameRoot;
-            });
+            }) || null;
           }
         } catch (e) {
-          hasWorkingStop = false;
+          foundStopOrder = null;
         }
 
-        if (hasWorkingStop) {
+        if (foundStopOrder) {
           slAttached = true;
           slMethod = "bracket";
         } else {
@@ -494,9 +509,10 @@ async function executeEnterPosition({
             type: 3, // 3 = Stop
             side: -side,
             qty: qty,
-            stopPrice: stopPrice
+            stopPrice: stopPrice,
+            ...(isIbkr ? { customFields: { outsideRTH: true } } : {})
           };
-          const slRes = await placeBrokerOrder(slOrderSpec);
+          const slRes = await placeBrokerOrder(slOrderSpec, isIbkr);
           if (slRes.placed) {
             await autoClickEntryConfirm();
             slAttached = true;
@@ -1109,12 +1125,19 @@ async function getTradingStatus() {
           MGC: 10, GC: 100, MNQ: 2, NQ: 20, MES: 5, ES: 50, MYM: 0.5, YM: 5, M2K: 5, MCL: 100
         };
 
+        let chartSym = "";
+        let chartFrontSym = "";
         let chartRoot = "";
         let chartLastPrice = null;
         try {
           const api = window.TradingViewApi && window.TradingViewApi._activeChartWidgetWV && window.TradingViewApi._activeChartWidgetWV.value();
           if (api) {
-            chartRoot = extractRoot(api.symbol() || "");
+            chartSym = api.symbol() || "";
+            chartRoot = extractRoot(chartSym);
+            try {
+              const info = api._chartWidget && api._chartWidget.model && api._chartWidget.model().mainSeries().symbolInfo();
+              if (info && info.front_contract) chartFrontSym = String(info.front_contract);
+            } catch (e) {}
             const bars = api._chartWidget && api._chartWidget.model && api._chartWidget.model().mainSeries().bars();
             const lastBar = bars && bars.last();
             if (lastBar && lastBar.value && Number.isFinite(Number(lastBar.value[4]))) {
@@ -1140,24 +1163,53 @@ async function getTradingStatus() {
         let recentClosedOrders = [];
         try {
           let rawHistory = [];
-          // Prefer broker.executions() (Trade history tab — works across IBKR, Tradovate, Paper Trading with exact fill price & timestamp)
+          const seenExecIds = new Set();
+          const pushExec = (ex) => {
+            if (!ex || typeof ex !== 'object') return;
+            const key = ex.id != null ? String(ex.id) : (String(ex.symbol || '') + ':' + String(ex.side || '') + ':' + String(ex.price ?? ex.avgPrice ?? '') + ':' + String(ex.time ?? ex.updateTime ?? ''));
+            if (seenExecIds.has(key)) return;
+            seenExecIds.add(key);
+            rawHistory.push({
+              id: ex.id ?? null,
+              symbol: ex.symbol ?? null,
+              side: ex.side ?? null,
+              type: ex.type ?? null,
+              qty: ex.qty ?? null,
+              avgPrice: ex.avgPrice ?? ex.price ?? null,
+              stopPrice: ex.stopPrice ?? null,
+              status: ex.status ?? 2,
+              updateTime: ex.time ?? ex.updateTime ?? ex.executionTime ?? ex.timestamp ?? null,
+              source: 'execution'
+            });
+          };
+
+          // Prefer broker.executions() (Trade history tab — works across IBKR, Tradovate, Paper Trading)
+          // Note: Some brokers (IBKR / Tradovate) require a symbol arg for broker.executions(symbol),
+          // while others accept no-arg broker.executions() or expose executions on trading service t.
           if (typeof broker.executions === 'function') {
             try {
-              const execs = await broker.executions();
-              if (Array.isArray(execs) && execs.length > 0) {
-                rawHistory = execs.map(ex => ({
-                  id: ex.id ?? null,
-                  symbol: ex.symbol ?? null,
-                  side: ex.side ?? null,
-                  type: ex.type ?? null,
-                  qty: ex.qty ?? null,
-                  avgPrice: ex.avgPrice ?? ex.price ?? null,
-                  stopPrice: ex.stopPrice ?? null,
-                  status: ex.status ?? 2,
-                  updateTime: ex.time ?? ex.updateTime ?? ex.executionTime ?? null,
-                  source: 'execution'
-                }));
+              const noArgExecs = await broker.executions();
+              if (Array.isArray(noArgExecs)) noArgExecs.forEach(pushExec);
+            } catch (e) {}
+
+            if (rawHistory.length === 0) {
+              const symCandidates = new Set();
+              if (chartFrontSym) symCandidates.add(chartFrontSym);
+              if (chartSym) symCandidates.add(chartSym);
+              for (const p of active) { if (p && p.symbol) symCandidates.add(p.symbol); }
+              for (const o of allOrders) { if (o && o.symbol) symCandidates.add(o.symbol); }
+              for (const sym of symCandidates) {
+                try {
+                  const symExecs = await broker.executions(sym);
+                  if (Array.isArray(symExecs)) symExecs.forEach(pushExec);
+                } catch (e) {}
               }
+            }
+          }
+          if (rawHistory.length === 0 && typeof t.executions === 'function') {
+            try {
+              const svcExecs = await t.executions();
+              if (Array.isArray(svcExecs)) svcExecs.forEach(pushExec);
             } catch (e) {}
           }
           // Fallback to broker.ordersHistory() if executions() returned empty
@@ -1269,6 +1321,345 @@ async function getTradingStatus() {
   } catch (err) {
     return { tvConnected: false, brokerConnected: false, openPositionsCount: 0, positions: [], workingOrdersCount: 0, orders: [], recentClosedOrders: [], error: err.message };
   }
+}
+
+// -------------------------------------------------------------
+// Read-Only Alert Sync Check (Active Alerts vs Open Chart Tabs)
+// -------------------------------------------------------------
+function parseUtBotEffectiveSettings(inp) {
+  if (!inp || typeof inp !== 'object') return null;
+  const rawPreset = String(inp.in_1 || '').trim();
+  const isCustom = rawPreset.toLowerCase().startsWith('custom');
+  const isP1 = rawPreset.startsWith('Preset 1');
+  const isP2 = rawPreset.startsWith('Preset 2');
+  const isP3 = rawPreset.startsWith('Preset 3');
+  const presetLabel = isCustom ? 'Custom' : (isP1 ? 'Preset 1' : (isP2 ? 'Preset 2' : (isP3 ? 'Preset 3' : (rawPreset || 'Unknown'))));
+  const presetShort = isCustom ? 'Custom' : (isP1 ? 'P1' : (isP2 ? 'P2' : (isP3 ? 'P3' : presetLabel)));
+
+  const a = isCustom ? Number(inp.in_2) : (isP1 ? 1.7 : (isP2 ? 2.0 : (isP3 ? 2.5 : Number(inp.in_2))));
+  const decoupled = isCustom ? Boolean(inp.in_3) : isP3;
+  const exitA = isCustom ? (decoupled ? Number(inp.in_4) : a) : (isP3 ? 3.0 : a);
+  const c = isCustom ? Number(inp.in_5) : (isP3 ? 10 : 14);
+  const trend = isCustom ? String(inp.in_6 || 'None') : 'None';
+  const adx = isCustom ? Number(inp.in_7 || 0) : (isP3 ? 0 : 20);
+  const ohlc4 = isCustom ? Boolean(inp.in_9) : false;
+  const confirmOnClose = inp.in_0 !== false;
+  const earlyOffset = inp.in_32 !== undefined ? Number(inp.in_32) : null;
+  const earlyProx = inp.in_33 !== undefined ? Number(inp.in_33) : null;
+  const earlyOneShot = inp.in_34 !== false;
+  const preCloseSec = inp.in_43 !== undefined ? Number(inp.in_43) : null;
+
+  const parts = [`a=${Number.isFinite(a) ? a : '?'}`, `c=${Number.isFinite(c) ? c : '?'}`];
+  if (decoupled && Number.isFinite(exitA) && exitA !== a) parts.push(`exit=${exitA}`);
+  if (ohlc4) parts.push('HA(ohlc4)');
+  if (trend && trend !== 'None') parts.push(trend);
+  if (adx > 0) parts.push(`ADX>=${adx}`);
+  const summary = `${presetShort} (${parts.join(', ')})`;
+
+  return {
+    presetLabel,
+    presetShort,
+    isCustom,
+    a,
+    decoupled,
+    exitA,
+    c,
+    trend,
+    adx,
+    ohlc4,
+    confirmOnClose,
+    earlyOffset,
+    earlyProx,
+    earlyOneShot,
+    preCloseSec,
+    summary,
+  };
+}
+
+async function executeCheckAlertSync() {
+  const listResp = await fetch(`http://${CDP_HOST}:${CDP_PORT}/json/list`);
+  const targets = await listResp.json();
+  const chartTargets = targets.filter(t => t.type === 'page' && /tradingview\.com\/chart/i.test(t.url));
+  if (!chartTargets.length) {
+    return { success: false, error: 'No TradingView chart window found on port 9222. Ensure TradingView Desktop is running.' };
+  }
+
+  // 1. Scan all open chart tabs for symbol, timeframe, and UT Bot study inputs (and fetch alerts from first tab)
+  let rawAlerts = null;
+  let alertsError = null;
+  const charts = [];
+
+  for (let i = 0; i < chartTargets.length; i++) {
+    const target = chartTargets[i];
+    const shouldFetchAlerts = rawAlerts === null;
+    let client = null;
+    try {
+      client = await CDP({ host: CDP_HOST, port: CDP_PORT, target: target.id });
+      await client.Runtime.enable();
+      const expr = `(async () => {
+        const api = window.TradingViewApi;
+        const chart = api && typeof api.activeChart === 'function' ? api.activeChart() : null;
+        let chartInfo = null;
+        if (chart) {
+          const symbol = typeof chart.symbol === 'function' ? chart.symbol() : '';
+          const resolution = typeof chart.resolution === 'function' ? String(chart.resolution()) : '';
+          const allStudies = typeof chart.getAllStudies === 'function' ? chart.getAllStudies() : [];
+          let utStudy = null;
+          for (const st of allStudies) {
+            if (/ut\\s*bot/i.test(String(st.name || ''))) {
+              const obj = typeof chart.getStudyById === 'function' ? chart.getStudyById(st.id) : null;
+              const vals = obj && typeof obj.getInputValues === 'function' ? obj.getInputValues() : [];
+              const inp = {};
+              let pineId = null;
+              for (const item of vals) {
+                if (item.id === 'text') continue;
+                if (item.id === 'pineId') pineId = item.value;
+                inp[item.id] = item.value;
+              }
+              utStudy = { id: st.id, name: st.name, pineId, inputs: inp };
+              break;
+            }
+          }
+          chartInfo = { symbol, resolution, utStudy };
+        }
+        let alertsResp = null;
+        if (${shouldFetchAlerts ? 'true' : 'false'}) {
+          try {
+            const r = await fetch('https://pricealerts.tradingview.com/list_alerts', { credentials: 'include' });
+            const d = await r.json();
+            if (d && d.s === 'ok' && Array.isArray(d.r)) {
+              alertsResp = {
+                ok: true,
+                alerts: d.r.map(a => {
+                  let sym = '';
+                  try { sym = JSON.parse(String(a.symbol || '').replace(/^=/, '')).symbol || a.symbol; } catch { sym = a.symbol; }
+                  const cond = a.condition || {};
+                  const series0 = Array.isArray(cond.series) ? cond.series[0] : null;
+                  const cleanInputs = {};
+                  if (series0 && series0.inputs && typeof series0.inputs === 'object') {
+                    for (const [k, v] of Object.entries(series0.inputs)) {
+                      if (k === 'text') continue;
+                      cleanInputs[k] = v;
+                    }
+                  }
+                  return {
+                    alertId: a.alert_id,
+                    name: a.name || '',
+                    symbol: sym,
+                    type: a.type,
+                    active: Boolean(a.active),
+                    resolution: String(a.resolution || cond.resolution || ''),
+                    frequency: String(cond.frequency || ''),
+                    condId: String(cond.alert_cond_id || ''),
+                    pineId: series0 ? (series0.pine_id || null) : null,
+                    seriesType: series0 ? (series0.type || null) : null,
+                    inputs: cleanInputs,
+                    message: String(a.message || ''),
+                    created: a.create_time || null,
+                    lastFired: a.last_fire_time || null,
+                  };
+                }),
+              };
+            } else {
+              alertsResp = { ok: false, error: (d && d.errmsg) || 'Unexpected response from TradingView alerts API' };
+            }
+          } catch (e) {
+            alertsResp = { ok: false, error: e.message };
+          }
+        }
+        return { chartInfo, alertsResp };
+      })()`;
+
+      const res = await client.Runtime.evaluate({ expression: expr, returnByValue: true, awaitPromise: true });
+      const val = res && res.result ? res.result.value : null;
+      if (val && val.alertsResp) {
+        if (val.alertsResp.ok) {
+          rawAlerts = val.alertsResp.alerts;
+          alertsError = null;
+        } else {
+          alertsError = val.alertsResp.error;
+        }
+      }
+      if (val && val.chartInfo && val.chartInfo.symbol) {
+        const eff = val.chartInfo.utStudy ? parseUtBotEffectiveSettings(val.chartInfo.utStudy.inputs) : null;
+        charts.push({
+          title: target.title || '',
+          symbol: val.chartInfo.symbol,
+          root: extractSymbolRootHost(val.chartInfo.symbol),
+          resolution: val.chartInfo.resolution,
+          pineId: val.chartInfo.utStudy ? val.chartInfo.utStudy.pineId : null,
+          studyName: val.chartInfo.utStudy ? val.chartInfo.utStudy.name : null,
+          ut: eff,
+          utSummary: eff ? eff.summary : null,
+        });
+      }
+    } catch {
+      // Skip unresponsive background tab and continue scanning
+    } finally {
+      if (client) {
+        try { await client.close(); } catch { /* ignore */ }
+      }
+    }
+  }
+
+  if (rawAlerts === null) {
+    return { success: false, error: alertsError || 'Could not fetch active alerts from TradingView.' };
+  }
+
+  const knownPineIds = new Set(charts.map(c => c.pineId).filter(Boolean));
+  const FUTURES_ROOTS = new Set(['MGC', 'GC', 'MNQ', 'NQ', 'MES', 'ES', 'MYM', 'YM', 'M2K', 'MCL', 'CL', 'SI', 'RTY']);
+  const COND_LABELS = {
+    plot_8: 'Any Buy',
+    plot_9: 'Any Sell',
+    plot_10: 'Any Flip',
+    plot_11: 'Pre-Close Green',
+    plot_12: 'Pre-Close Red',
+    plot_13: 'Pre-Close Flip',
+    plot_14: 'Early Buy',
+    plot_15: 'Early Sell',
+    plot_16: 'Early Flip',
+  };
+
+  const activeAlerts = rawAlerts.filter(a => a.active);
+  const items = [];
+  let syncedCount = 0;
+  let mismatchCount = 0;
+  let noChartCount = 0;
+
+  for (const a of activeAlerts) {
+    let msgJson = null;
+    try { msgJson = JSON.parse(a.message); } catch { /* plain text message */ }
+    const comment = (msgJson && typeof msgJson.comment === 'string') ? msgJson.comment : '';
+    const isUt = (a.pineId && knownPineIds.has(a.pineId))
+      || /ut\s*bot/i.test(comment)
+      || /ut\s*bot/i.test(a.message)
+      || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [123]|Custom)/i.test(a.inputs.in_1));
+    if (!isUt) continue;
+
+    const aRoot = extractSymbolRootHost(a.symbol);
+    const shortSym = String(a.symbol || '').includes(':') ? String(a.symbol).split(':')[1] : String(a.symbol || '');
+    const condLabel = COND_LABELS[a.condId] || comment || a.name || a.condId || 'Alert';
+    const isPreClose = a.condId === 'plot_11' || a.condId === 'plot_12' || a.condId === 'plot_13' || /pre-close/i.test(comment);
+    const isEarly = a.condId === 'plot_14' || a.condId === 'plot_15' || a.condId === 'plot_16' || /early/i.test(comment);
+    const isAnyLabel = a.condId === 'plot_8' || a.condId === 'plot_9' || a.condId === 'plot_10';
+    const aUt = parseUtBotEffectiveSettings(a.inputs);
+    const issues = [];
+
+    // Trigger mode checks (independent of open chart tab)
+    if (isPreClose && a.frequency === 'on_bar_close') {
+      issues.push('Trigger is "Once Per Bar Close" — Pre-Close alerts can NEVER fire. Change to "Once Per Bar".');
+    } else if ((isEarly || isAnyLabel) && a.frequency && a.frequency !== 'on_bar_close') {
+      issues.push(`Trigger is "${a.frequency}" — recommended "Once Per Bar Close" for zero-repaint.`);
+    }
+
+    // Fixed futures contract check
+    if (FUTURES_ROOTS.has(aRoot) && !shortSym.endsWith('!')) {
+      issues.push(`Locked to fixed contract ${shortSym} — recreate on ${aRoot}1! so it rolls automatically.`);
+    }
+
+    // Find matching open chart tab (prefer exact symbol, else root match with UT Bot)
+    const chartMatch = charts.find(c => c.symbol === a.symbol && c.ut)
+      || charts.find(c => c.root === aRoot && c.ut)
+      || null;
+
+    if (!chartMatch) {
+      noChartCount += 1;
+      items.push({
+        alertId: a.alertId,
+        label: a.name || comment || condLabel,
+        condLabel,
+        symbol: shortSym,
+        resolution: a.resolution,
+        frequency: a.frequency,
+        alertSummary: aUt ? aUt.summary : 'Unknown',
+        chartSummary: null,
+        chartResolution: null,
+        status: issues.length > 0 ? 'mismatch' : 'no_chart',
+        issues: issues.length > 0 ? issues : [`No open ${shortSym} chart tab with UT Bot found to compare.`],
+      });
+      if (issues.length > 0) mismatchCount += 1;
+      continue;
+    }
+
+    const cUt = chartMatch.ut;
+    if (a.resolution && chartMatch.resolution && String(a.resolution) !== String(chartMatch.resolution)) {
+      issues.push(`Timeframe: alert is ${a.resolution}m, chart is ${chartMatch.resolution}m.`);
+    }
+    if (aUt && cUt) {
+      if (aUt.presetLabel !== cUt.presetLabel) {
+        issues.push(`Preset: alert is frozen on ${aUt.presetLabel}, chart is on ${cUt.presetLabel}.`);
+      } else {
+        if (Number.isFinite(aUt.a) && Number.isFinite(cUt.a) && aUt.a !== cUt.a) {
+          issues.push(`ATR multiplier (a): alert=${aUt.a}, chart=${cUt.a}.`);
+        }
+        if (Number.isFinite(aUt.c) && Number.isFinite(cUt.c) && aUt.c !== cUt.c) {
+          issues.push(`ATR period (c): alert=${aUt.c}, chart=${cUt.c}.`);
+        }
+        if (aUt.ohlc4 !== cUt.ohlc4) {
+          issues.push(`Heikin Ashi (ohlc4): alert=${aUt.ohlc4 ? 'ON' : 'OFF'}, chart=${cUt.ohlc4 ? 'ON' : 'OFF'}.`);
+        }
+        if (aUt.trend !== cUt.trend) {
+          issues.push(`Trend Anchor: alert=${aUt.trend}, chart=${cUt.trend}.`);
+        }
+        if (aUt.adx !== cUt.adx) {
+          issues.push(`Min ADX: alert=${aUt.adx}, chart=${cUt.adx}.`);
+        }
+      }
+      if (aUt.confirmOnClose !== cUt.confirmOnClose) {
+        issues.push(`Confirm on Close: alert=${aUt.confirmOnClose ? 'ON' : 'OFF'}, chart=${cUt.confirmOnClose ? 'ON' : 'OFF'}.`);
+      }
+      if (isEarly) {
+        if (aUt.earlyOffset !== null && cUt.earlyOffset !== null && aUt.earlyOffset !== cUt.earlyOffset) {
+          issues.push(`Early Offset: alert=${aUt.earlyOffset}, chart=${cUt.earlyOffset}.`);
+        }
+        if (aUt.earlyProx !== null && cUt.earlyProx !== null && aUt.earlyProx !== cUt.earlyProx) {
+          issues.push(`Early Max Distance: alert=${aUt.earlyProx}, chart=${cUt.earlyProx}.`);
+        }
+        if (aUt.earlyOneShot !== cUt.earlyOneShot) {
+          issues.push(`Early One-Shot: alert=${aUt.earlyOneShot ? 'ON' : 'OFF'}, chart=${cUt.earlyOneShot ? 'ON' : 'OFF'}.`);
+        }
+      }
+      if (isPreClose && aUt.preCloseSec !== null && cUt.preCloseSec !== null && aUt.preCloseSec !== cUt.preCloseSec) {
+        issues.push(`Pre-Close Window: alert=${aUt.preCloseSec}s, chart=${cUt.preCloseSec}s.`);
+      }
+    }
+
+    const status = issues.length > 0 ? 'mismatch' : 'synced';
+    if (status === 'mismatch') mismatchCount += 1;
+    else syncedCount += 1;
+
+    items.push({
+      alertId: a.alertId,
+      label: a.name || comment || condLabel,
+      condLabel,
+      symbol: shortSym,
+      resolution: a.resolution,
+      frequency: a.frequency,
+      alertSummary: aUt ? aUt.summary : 'Unknown',
+      chartSummary: cUt ? cUt.summary : null,
+      chartResolution: chartMatch.resolution,
+      status,
+      issues,
+    });
+  }
+
+  return {
+    success: true,
+    checkedAt: new Date().toISOString(),
+    totalAlerts: rawAlerts.length,
+    activeAlerts: activeAlerts.length,
+    utAlertsChecked: items.length,
+    syncedCount,
+    mismatchCount,
+    noChartCount,
+    chartsScanned: charts.map(c => ({
+      symbol: c.symbol,
+      resolution: c.resolution,
+      hasUtBot: Boolean(c.utSummary),
+      utSummary: c.utSummary,
+    })),
+    items,
+  };
 }
 
 // -------------------------------------------------------------
@@ -1524,6 +1915,17 @@ const server = http.createServer(async (req, res) => {
           console.error('❌ Drawing error:', err.message);
           sendMacNotification('Antigravity Trading Bridge', 'Drawing Error', err.message);
           playSound('Basso');
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: err.message }));
+        }
+      } else if (action === 'check_alert_sync') {
+        try {
+          console.log('🔍 Checking TradingView alert sync against open chart tabs...');
+          const result = await executeCheckAlertSync();
+          res.writeHead(result.success ? 200 : 500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(result));
+        } catch (err) {
+          console.error('❌ Alert sync check error:', err.message);
           res.writeHead(500, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: err.message }));
         }
