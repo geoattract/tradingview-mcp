@@ -1349,11 +1349,15 @@ function parseUtBotEffectiveSettings(inp) {
   const ohlc4 = isCustom ? Boolean(isV21 ? inp.in_11 : inp.in_9) : false;
   const confirmOnClose = isV21 ? (inp.in_1 !== false) : (inp.in_0 !== false);
 
-  // V2.1 Fibo Early TP settings (in_16..in_19) vs Legacy V2 Early Warning (in_32..in_34)
-  const fiboTpLevel = isV21 && typeof inp.in_16 === 'string' ? inp.in_16 : null;
-  const fiboTpTiming = isV21 && typeof inp.in_17 === 'string' ? inp.in_17 : null;
-  const fiboTpOneShot = isV21 ? Boolean(inp.in_18) : null;
-  const fiboTpInProfit = isV21 ? (inp.in_19 !== false) : null;
+  // V2.1 Fibo Early TP settings (auto-detect slot shift when Fibo % Label Offset input is present)
+  // Older V2.1: in_16 = level, in_17 = timing, in_18 = oneShot, in_19 = inProfit
+  // Newer V2.1 (with Fibo % Label Offset at in_14): in_17 = level, in_18 = timing, in_19 = oneShot, in_20 = inProfit
+  const hasLabelOffsetSlot = isV21 && typeof inp.in_17 === 'string' && /%/.test(inp.in_17);
+  const fibBase = hasLabelOffsetSlot ? 17 : 16;
+  const fiboTpLevel = isV21 && typeof inp[`in_${fibBase}`] === 'string' ? inp[`in_${fibBase}`] : null;
+  const fiboTpTiming = isV21 && typeof inp[`in_${fibBase + 1}`] === 'string' ? inp[`in_${fibBase + 1}`] : null;
+  const fiboTpOneShot = isV21 && inp[`in_${fibBase + 2}`] !== undefined ? Boolean(inp[`in_${fibBase + 2}`]) : null;
+  const fiboTpInProfit = isV21 && inp[`in_${fibBase + 3}`] !== undefined ? Boolean(inp[`in_${fibBase + 3}`]) : null;
   const earlyOffset = !isV21 && inp.in_32 !== undefined ? Number(inp.in_32) : null;
   const earlyProx = !isV21 && inp.in_33 !== undefined ? Number(inp.in_33) : null;
   const earlyOneShot = !isV21 ? (inp.in_34 !== false) : null;
