@@ -1,0 +1,663 @@
+//@version=6
+// =========================================================================
+// INDICATOR: UT Bot Universal [V2.1 IchiTK] (Subpane + Pre-Signal + Timer)
+// =========================================================================
+// File: TradView_UTBot_V2_1_IchiTK_211226.pine
+// Date Created: 21 December 2026
+// Base: TradView_UTBot_V2_EarlySign_171226.md
+// Author: Leanalytics Media Pte Ltd (Upgraded Pine v6 Pure UT Bot)
+// Target Instruments: MGC1! (5m 24h), MNQ1! (5m Asian 08:00-14:30 SGT), MES1!
+// Pine Script Version: 6 (Zero-Repaint Guaranteed on barstate.isconfirmed)
+//
+// V2.1 ADDITIONS (ICHIMOKU TENKAN / KIJUN TREND ANCHOR):
+// • Added "Ichimoku Tenkan/Kijun (9/26)" option to Trend Anchor Filter.
+// • Added 1-Click Preset 4: Asia Core + Ichimoku TK (Entry 2.5 / Exit 3.0,
+//   ATR 10, ADX Off, Tenkan > Kijun for Buy / Tenkan < Kijun for Sell).
+// • Added 4 Filtered Mode A Webhook Alerts (1A Color Buy/Sell + 1B Exit-Only
+//   on Grey Opposite Flip / 3.0x Exit Trail) with zero same-bar race.
+// • Added Subpane Static Fibo Bands (auto-scaled to ±effEntryA on all presets)
+//   + Early Take-Profit Hollow Arrows (▽ on 78.6% turn down / △ on 23.6% turn
+//   up) with One-Shot Lock, In-Profit Only filter, and 2 dedicated alerts (1C).
+// • Added "Filtered Color Only (TK / Trend Anchor)" to Replay Practice Mode.
+// =========================================================================
+
+indicator(title="UT Bot Universal [V2.1 IchiTK] (Subpane + Pre-Signal)",
+          shorttitle="UT Bot [V2.1 IchiTK]",
+          overlay=false,
+          format=format.price,
+          precision=2,
+          max_labels_count=500,
+          max_lines_count=500)
+
+// =========================================================================
+// 0. 🛡️ ZERO-REPAINT SAFETY
+// =========================================================================
+GRP_0 = "0. 🛡️ Zero-Repaint Safety"
+
+confirmOnClose = input.bool(true, display = display.none, title="Confirm Signals on Bar Close (Zero-Repaint)", group=GRP_0,
+     tooltip="• Keeps all Buy/Sell labels, Early Warning markers, dotted lines, and confirmed alerts 100% non-repainting (locked permanently on candle close).\n• Note: '2. Pre-Close Subpane Color Flip' alerts intentionally fire intrabar during the final X seconds before close.\n• Recommended: ON.")
+
+bool confirmed = confirmOnClose ? barstate.isconfirmed : true
+
+// =========================================================================
+// 1. ⚙️ MODE, PRESETS & CORE UT BOT SETTINGS
+// =========================================================================
+GRP_1 = "1. ⚙️ Mode, Presets & Core UT Bot Settings"
+
+PRESET_ASIA_TK = "Preset 4: Asia Core + Ichimoku TK (2.5/3.0, c=10, TK)"
+PRESET_ASIA    = "Preset 3: Asia Core (Entry 2.5 / Exit 3.0, c=10)"
+PRESET_FAST    = "Preset 1: All-Hours / London Fast (a=1.7, c=14, ADX>20)"
+PRESET_ALL_LON = "Preset 2: All-Hours / London (a=2.0, c=14, ADX>20)"
+PRESET_CUSTOM  = "Custom (Manual Settings Below)"
+
+utPreset = input.string(PRESET_ASIA_TK, display = display.none, title="UT Bot Preset Mode",
+     options=[PRESET_ASIA_TK, PRESET_ASIA, PRESET_FAST, PRESET_ALL_LON, PRESET_CUSTOM], group=GRP_1,
+     tooltip="• Preset 4 [DEFAULT] — Asia Core + Ichimoku TK:\n  Entry a = 2.5 | Exit a = 3.0 | ATR = 10 | Trend = Ichimoku Tenkan/Kijun (9/26) | ADX = Off.\n  Best backtested FTMO setup for MGC1! 5m (24h) and MNQ1! 5m (Asian 08:00-14:30 SGT).\n\n• Preset 3 — Asia Core (Decoupled Trail):\n  Entry a = 2.5 | Exit a = 3.0 | ATR = 10 | Trend = None | ADX = Off.\n\n• Preset 1 — All-Hours / London Fast:\n  Entry/Exit a = 1.7 | ATR = 14 | Trend = None | ADX > 20.\n\n• Preset 2 — All-Hours / London:\n  Entry/Exit a = 2.0 | ATR = 14 | Trend = None | ADX > 20.\n\n• Custom: Uses manual controls below.")
+
+bool isCustom = utPreset == PRESET_CUSTOM
+
+TREND_NONE    = "None"
+TREND_ICHI_TK = "Ichimoku Tenkan/Kijun"
+TREND_EMA50   = "EMA 50"
+TREND_EMA100  = "EMA 100"
+TREND_EMA200  = "EMA 200"
+
+customEntryA    = input.float(2.5, minval=0.1, maxval=10.0, step=0.1, display = display.none, title="[Custom] Entry ATR Multiplier (Key Value a)", group=GRP_1, active = isCustom,
+     tooltip="• Controls how wide the UT Bot entry trailing stop is (in ATR multiples).")
+customDecouple  = input.bool(true, display = display.none, title="[Custom] Use Wider Decoupled Exit Trail", group=GRP_1, active = isCustom,
+     tooltip="• OFF: Uses the same ATR multiplier for both entry and exit.\n• ON: Keeps Entry a for Buy/Sell triggers, and uses a wider Exit a for trailing stop exits.")
+customExitA     = input.float(3.0, minval=0.1, maxval=15.0, step=0.1, display = display.none, title="[Custom] Wider Exit Trail Multiplier (a_exit)", group=GRP_1, active = isCustom and customDecouple,
+     tooltip="• Wider trailing stop multiplier used for exits when Decoupled Exit Trail is ON.")
+customAtrLen    = input.int(10, minval=1, maxval=100, display = display.none, title="[Custom] ATR Period (c)", group=GRP_1, active = isCustom,
+     tooltip="• Wilder ATR lookback period (10 for Asia Core, 14 for Preset 1/2).")
+customTrendMode = input.string(TREND_ICHI_TK, display = display.none, title="[Custom] Trend Anchor Filter", options=[TREND_NONE, TREND_ICHI_TK, TREND_EMA50, TREND_EMA100, TREND_EMA200], group=GRP_1, active = isCustom,
+     tooltip="• None: Takes both Long and Short UT flips.\n• Ichimoku Tenkan/Kijun: Allows Color Buy only when Tenkan > Kijun, and Color Sell only when Tenkan < Kijun (blocked opposite flips still print Grey Exit-Only).\n• EMA 50 / 100 / 200: Allows Buy only when Close > EMA, and Sell only when Close < EMA.")
+ichiTenkanLen   = input.int(9,  minval=1, maxval=100, display = display.none, title="Ichimoku TK Periods: Tenkan / Kijun", inline="ichi_tk", group=GRP_1, active = (utPreset == PRESET_ASIA_TK) or (isCustom and customTrendMode == TREND_ICHI_TK),
+     tooltip="• Standard Ichimoku Conversion (9) and Base (26) midpoint periods.")
+ichiKijunLen    = input.int(26, minval=1, maxval=200, display = display.none, title="", inline="ichi_tk", group=GRP_1, active = (utPreset == PRESET_ASIA_TK) or (isCustom and customTrendMode == TREND_ICHI_TK))
+customMinAdx    = input.float(0.0, minval=0.0, maxval=60.0, step=1.0, display = display.none, title="[Custom] Min ADX(14) Chop Filter (0 = Off)", group=GRP_1, active = isCustom,
+     tooltip="• Blocks new Buy/Sell entries during dead sideways chop when ADX(14) < threshold. Set 0 to disable.")
+customCooldown  = input.int(0, minval=0, maxval=20, display = display.none, title="[Custom] Post-Signal Cooldown (Bars; 0 = Off)", group=GRP_1, active = isCustom,
+     tooltip="• Minimum candles required between consecutive confirmed Buy/Sell signals.")
+customUseHA     = input.bool(false, display = display.none, title="[Custom] Signals from Heikin Ashi (ohlc4 — Warning: Synthetic)", group=GRP_1, active = isCustom,
+     tooltip="• OFF [DEFAULT — Recommended]: Uses real executable Close price.")
+
+// Resolve Active Preset vs Custom Parameters
+bool   isAsiaPreset  = utPreset == PRESET_ASIA or utPreset == PRESET_ASIA_TK
+float  effEntryA     = isCustom ? customEntryA    : utPreset == PRESET_FAST ? 1.7 : utPreset == PRESET_ALL_LON ? 2.0 : 2.5
+bool   effDecoupled  = isCustom ? customDecouple  : isAsiaPreset
+float  effExitA      = isCustom ? (customDecouple ? customExitA : customEntryA) : (isAsiaPreset ? 3.0 : effEntryA)
+int    effAtrLen     = isCustom ? customAtrLen    : isAsiaPreset ? 10 : 14
+string effTrendMode  = isCustom ? customTrendMode : utPreset == PRESET_ASIA_TK ? TREND_ICHI_TK : TREND_NONE
+float  effMinAdx     = isCustom ? customMinAdx    : isAsiaPreset ? 0.0 : 20.0
+int    effCooldown   = isCustom ? customCooldown  : 0
+bool   effUseHA      = isCustom ? customUseHA     : false
+
+// =========================================================================
+// CORE PURE UT BOT & ICHIMOKU TK CALCULATIONS (ZERO PINE v6 WARNINGS)
+// =========================================================================
+float src        = effUseHA ? ohlc4 : close
+float xATR       = ta.atr(effAtrLen)
+float nLossEntry = effEntryA * xATR
+float nLossExit  = effExitA  * xATR
+
+// Clean Entry ATR Trailing Stop Ratchet
+var float entryStop = na
+if not na(nLossEntry)
+    if na(entryStop[1])
+        entryStop := src - nLossEntry
+    else
+        float prevS = entryStop[1]
+        if src > prevS and src[1] > prevS
+            entryStop := math.max(prevS, src - nLossEntry)
+        else if src < prevS and src[1] < prevS
+            entryStop := math.min(prevS, src + nLossEntry)
+        else if src > prevS
+            entryStop := src - nLossEntry
+        else
+            entryStop := src + nLossEntry
+
+// Clean Exit ATR Trailing Stop Ratchet (identical to entryStop unless Decoupled is ON)
+var float exitStop = na
+if not na(nLossExit)
+    if na(exitStop[1])
+        exitStop := src - nLossExit
+    else
+        float prevE = exitStop[1]
+        if src > prevE and src[1] > prevE
+            exitStop := math.max(prevE, src - nLossExit)
+        else if src < prevE and src[1] < prevE
+            exitStop := math.min(prevE, src + nLossExit)
+        else if src > prevE
+            exitStop := src - nLossExit
+        else
+            exitStop := src + nLossExit
+
+// Top-Level Trend (Ichimoku Tenkan/Kijun + EMAs) & ADX Calculations
+f_donchian(int len) =>
+    math.avg(ta.lowest(len), ta.highest(len))
+
+float tenkanLine = f_donchian(ichiTenkanLen)
+float kijunLine  = f_donchian(ichiKijunLen)
+
+float ema50  = ta.ema(close, 50)
+float ema100 = ta.ema(close, 100)
+float ema200 = ta.ema(close, 200)
+float trendAnchor = switch effTrendMode
+    TREND_EMA50  => ema50
+    TREND_EMA100 => ema100
+    TREND_EMA200 => ema200
+    => na
+
+[_, _, adxVal] = ta.dmi(14, 14)
+
+bool trendBullOk = effTrendMode == TREND_NONE ? true :
+                   effTrendMode == TREND_ICHI_TK ? (not na(tenkanLine) and not na(kijunLine) and tenkanLine > kijunLine) :
+                   (not na(trendAnchor) and close > trendAnchor)
+
+bool trendBearOk = effTrendMode == TREND_NONE ? true :
+                   effTrendMode == TREND_ICHI_TK ? (not na(tenkanLine) and not na(kijunLine) and tenkanLine < kijunLine) :
+                   (not na(trendAnchor) and close < trendAnchor)
+
+bool adxOk = effMinAdx <= 0.0 or (not na(adxVal) and adxVal >= effMinAdx)
+
+// Top-Level Crossovers
+bool xUpEntry = ta.crossover(src, entryStop)
+bool xDnEntry = ta.crossunder(src, entryStop)
+bool xUpExit  = ta.crossover(src, exitStop)
+bool xDnExit  = ta.crossunder(src, exitStop)
+
+bool rawBuy    = not na(entryStop[1]) and xUpEntry
+bool rawSell   = not na(entryStop[1]) and xDnEntry
+bool exitLong  = confirmed and not na(exitStop[1]) and xDnExit
+bool exitShort = confirmed and not na(exitStop[1]) and xUpExit
+
+// Confirmed, Filtered, Cooldown-Safe Signals (Color Labels)
+var int lastSigBar = -999
+bool buySig  = false
+bool sellSig = false
+
+if confirmed
+    bool cdOk = effCooldown == 0 or (bar_index - lastSigBar) >= effCooldown
+    if rawBuy and trendBullOk and adxOk and cdOk
+        buySig     := true
+        lastSigBar := bar_index
+    else if rawSell and trendBearOk and adxOk and cdOk
+        sellSig    := true
+        lastSigBar := bar_index
+
+// =========================================================================
+// 2A. 🟢🔴 FULL COLOR BUY / SELL LABELS & DOTTED LINES
+// =========================================================================
+GRP_2A = "2A. 🟢🔴 Full Color Buy / Sell Labels & Dotted Lines"
+
+showColorMain   = input.bool(true, display = display.none, title="Show Color Buy/Sell: Main Chart / Subpane", inline="col_vis", group=GRP_2A)
+showColorSub    = input.bool(true, display = display.none, title="", inline="col_vis", group=GRP_2A)
+colorSizeInput  = input.string("Small", display = display.none, title="Color Label Font Size", options=["Tiny", "Small", "Normal", "Large"], group=GRP_2A, active = showColorMain or showColorSub)
+colBull         = input.color(#00E676, display = display.none, title="Color Label: Bull (Buy) / Bear (Sell)", inline="ut_col", group=GRP_2A)
+colBear         = input.color(#FF5252, display = display.none, title="", inline="ut_col", group=GRP_2A)
+showColorVLines = input.bool(true, display = display.none, title="Show Dotted Vertical Lines (Color Buy / Sell)", group=GRP_2A)
+colorVLineWidth = input.int(3, minval=1, maxval=4, display = display.none, title="Color Dotted Line Thickness", group=GRP_2A, active = showColorVLines)
+colVLineBull    = input.color(color.new(#00E676, 45), display = display.none, title="Color Dotted Line: Bull / Bear", inline="col_vl", group=GRP_2A, active = showColorVLines)
+colVLineBear    = input.color(color.new(#FF5252, 45), display = display.none, title="", inline="col_vl", group=GRP_2A, active = showColorVLines)
+
+// =========================================================================
+// 2B. ⚪ GREY BUY / SELL LABELS & DOTTED LINES (FILTERED / EXIT ONLY)
+// =========================================================================
+GRP_2B = "2B. ⚪ Grey Buy / Sell Labels & Dotted Lines (Filtered / Exit Only)"
+
+showGreyMain    = input.bool(true, display = display.none, title="Show Grey Buy/Sell: Main Chart / Subpane", inline="gry_vis", group=GRP_2B,
+     tooltip="• Shows muted Grey Buy / Grey Sell labels whenever the trailing stop flips against the Trend Anchor (e.g. Tenkan/Kijun) or ADX/Cooldown.\n• Bright Color labels are strictly Trend-Aligned Entry signals; Grey labels are Exit-Only.")
+showGreySub     = input.bool(true, display = display.none, title="", inline="gry_vis", group=GRP_2B)
+greySizeInput   = input.string("Small", display = display.none, title="Grey Label Font Size", options=["Tiny", "Small", "Normal", "Large"], group=GRP_2B, active = showGreyMain or showGreySub)
+colGreyLabel    = input.color(color.new(#787B86, 35), display = display.none, title="Grey Label Color", group=GRP_2B, active = showGreyMain or showGreySub)
+showGreyVLines  = input.bool(false, display = display.none, title="Show Dotted Vertical Lines (Grey Buy / Sell)", group=GRP_2B, active = showGreyMain or showGreySub)
+greyVLineWidth  = input.int(2, minval=1, maxval=4, display = display.none, title="Grey Dotted Line Thickness", group=GRP_2B, active = (showGreyMain or showGreySub) and showGreyVLines)
+colGreyVLine    = input.color(color.new(#787B86, 55), display = display.none, title="Grey Dotted Line Color", group=GRP_2B, active = (showGreyMain or showGreySub) and showGreyVLines)
+
+// =========================================================================
+// 2C. 🎨 TRAILING STOP, SUBPANE & CHART STYLE
+// =========================================================================
+GRP_2C = "2C. 🎨 Trailing Stop, Subpane & Chart Style"
+
+showMainTrail   = input.bool(true, display = display.none, title="Show ATR Trailing Stop Line on Main Chart", group=GRP_2C)
+showDecoupleEx  = input.bool(true, display = display.none, title="Show Wider Exit Trail Markers (Preset 3/4 / Decoupled)", group=GRP_2C)
+useBarColor     = input.bool(false, display = display.none, title="Color Price Candles by UT Bot Bias (Default OFF)", group=GRP_2C)
+showChopShade   = input.bool(true, display = display.none, title="Shade Subpane Background When ADX Chop Filter Blocks Entries", group=GRP_2C)
+
+// =========================================================================
+// 2D. ⚡ EARLY WARNING / PRE-SIGNAL LABELS (OPTIONAL — OFF BY DEFAULT IN V2.1)
+// =========================================================================
+GRP_2D = "2D. ⚡ Early Warning / Pre-Signal Labels (Optional)"
+
+showEarlyMain     = input.bool(false, display = display.none, title="Show Early Pre-Signal: Main Chart / Subpane", inline="erly_vis", group=GRP_2D)
+showEarlySub      = input.bool(false, display = display.none, title="", inline="erly_vis", group=GRP_2D)
+earlyTightenA     = input.float(1.0, minval=0.1, maxval=3.0, step=0.1, display = display.none, title="Early Sensitivity Offset", group=GRP_2D)
+earlyProxAtr      = input.float(1.0, minval=0.1, maxval=5.0, step=0.1, display = display.none, title="Max Distance to Main Flip (ATR)", group=GRP_2D)
+earlyOneShot      = input.bool(true, display = display.none, title="One-Shot Lock (Max 1 Early Warning per Trend)", group=GRP_2D)
+earlySizeInput    = input.string("Large", display = display.none, title="Early Marker Font Size", options=["Tiny", "Small", "Normal", "Large"], group=GRP_2D, active = showEarlyMain or showEarlySub)
+colEarlyBull      = input.color(#00E5FF, display = display.none, title="Early Marker Color: Bull (△) / Bear (▽)", inline="erly_col", group=GRP_2D, active = showEarlyMain or showEarlySub)
+colEarlyBear      = input.color(#FFAB40, display = display.none, title="", inline="erly_col", group=GRP_2D, active = showEarlyMain or showEarlySub)
+showEarlyVLines   = input.bool(false, display = display.none, title="Show Dashed Vertical Lines (Early Pre-Signal)", group=GRP_2D)
+earlyVLineWidth   = input.int(2, minval=1, maxval=4, display = display.none, title="Early Dashed Line Thickness", group=GRP_2D, active = showEarlyVLines)
+colEarlyVLineBull = input.color(color.new(#00E5FF, 45), display = display.none, title="Early Dashed Line: Bull / Bear", inline="erly_vl", group=GRP_2D, active = showEarlyVLines)
+colEarlyVLineBear = input.color(color.new(#FFAB40, 45), display = display.none, title="", inline="erly_vl", group=GRP_2D, active = showEarlyVLines)
+
+float earlyA     = math.max(0.3, effEntryA - earlyTightenA)
+float nLossEarly = earlyA * xATR
+var float earlyStop = na
+if not na(nLossEarly)
+    if na(earlyStop[1])
+        earlyStop := src - nLossEarly
+    else
+        float prevW = earlyStop[1]
+        if src > prevW and src[1] > prevW
+            earlyStop := math.max(prevW, src - nLossEarly)
+        else if src < prevW and src[1] < prevW
+            earlyStop := math.min(prevW, src + nLossEarly)
+        else if src > prevW
+            earlyStop := src - nLossEarly
+        else
+            earlyStop := src + nLossEarly
+
+float distAtr = (not na(xATR) and xATR > 0 and not na(entryStop)) ? (src - entryStop) / xATR : na
+
+bool mainIsBull    = not na(entryStop) and src >= entryStop
+bool earlyIsBull   = not na(earlyStop) and src > earlyStop
+bool earlyIsBear   = not na(earlyStop) and src < earlyStop
+bool earlyNearOk   = not na(distAtr) and math.abs(distAtr) <= earlyProxAtr
+bool earlyValid    = earlyA < effEntryA
+bool earlyZoneBuy  = earlyValid and earlyIsBull and earlyNearOk and not mainIsBull and not rawBuy and not rawSell
+bool earlyZoneSell = earlyValid and earlyIsBear and earlyNearOk and mainIsBull     and not rawBuy and not rawSell
+
+var int earlyFiredSide = 0
+if confirmed and (rawBuy or rawSell)
+    earlyFiredSide := 0
+
+bool earlyBuySig  = confirmed and earlyZoneBuy  and not earlyZoneBuy[1]  and (not earlyOneShot or earlyFiredSide != 1)
+bool earlySellSig = confirmed and earlyZoneSell and not earlyZoneSell[1] and (not earlyOneShot or earlyFiredSide != -1)
+
+if earlyBuySig
+    earlyFiredSide := 1
+else if earlySellSig
+    earlyFiredSide := -1
+
+f_labelSize(string s) =>
+    switch s
+        "Tiny"   => size.tiny
+        "Small"  => size.small
+        "Normal" => size.normal
+        => size.large
+
+colorLblSize = f_labelSize(colorSizeInput)
+greyLblSize  = f_labelSize(greySizeInput)
+earlyLblSize = f_labelSize(earlySizeInput)
+
+// Main Chart Overlay: Color-Coded ATR Trailing Stop Line
+float activeTrail = effDecoupled ? exitStop : entryStop
+bool  trailBull   = not na(activeTrail) and src >= activeTrail
+bool  trailFlip   = not na(activeTrail[1]) and ((src >= activeTrail and src[1] < activeTrail[1]) or (src < activeTrail and src[1] >= activeTrail[1]))
+color trailCol    = trailBull ? colBull : colBear
+plot(showMainTrail and not trailFlip ? activeTrail : na, title="UT Trailing Stop (Main Chart)", color=trailCol, linewidth=2, style=plot.style_linebr, force_overlay=true)
+
+barcolor(useBarColor and not na(entryStop) ? (src > entryStop ? colBull : src < entryStop ? colBear : na) : na)
+
+// Subpane Plot: Distance from Entry Trailing Stop (ATR Units)
+color distCol = not na(distAtr) ? (distAtr >= 0 ? colBull : colBear) : na
+distPlot      = plot(distAtr, title="Distance to UT Stop (ATR Units)", color=distCol, linewidth=2)
+zeroPlot      = plot(0.0, title="UT Flip Line (0.0)", color=color.new(#787B86, 35), linewidth=1)
+fill(distPlot, zeroPlot, color=not na(distAtr) ? (distAtr >= 0 ? color.new(colBull, 82) : color.new(colBear, 82)) : na, title="UT Regime Ribbon")
+
+bgcolor(showChopShade and effMinAdx > 0.0 and not adxOk ? color.new(#787B86, 88) : na, title="ADX Chop Zone")
+
+string presetTag = isCustom ? ("Custom (" + effTrendMode + ")") :
+                   utPreset == PRESET_ASIA_TK ? "Preset 4 (Asia Core + Ichimoku TK)" :
+                   utPreset == PRESET_ASIA    ? "Preset 3 (Asia Core)" :
+                   utPreset == PRESET_FAST    ? "Preset 1 (All-Hours/London Fast)" :
+                   "Preset 2 (All-Hours/London)"
+
+string tkInfo = effTrendMode == TREND_ICHI_TK ? ("\n• Ichimoku TK: Tenkan " + str.tostring(tenkanLine, format.mintick) + " vs Kijun " + str.tostring(kijunLine, format.mintick)) : ""
+
+// Render Color Buy & Sell Labels
+if buySig
+    string tip = "▲ UT BOT BUY — " + presetTag + "\n• Close: " + str.tostring(close, format.mintick) + "\n• Entry Stop (" + str.tostring(effEntryA, "#.#") + "x): " + str.tostring(entryStop, format.mintick) + (effDecoupled ? ("\n• Exit Trail (" + str.tostring(effExitA, "#.#") + "x): " + str.tostring(exitStop, format.mintick)) : "") + tkInfo + "\n• ATR(" + str.tostring(effAtrLen) + "): " + str.tostring(xATR, "#.##") + " | ADX(14): " + str.tostring(adxVal, "#.#")
+    if showColorMain
+        label.new(x=bar_index, y=low, yloc=yloc.belowbar, text="Buy", color=colBull, style=label.style_label_up, textcolor=color.black, size=colorLblSize, tooltip=tip, force_overlay=true)
+    if showColorSub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="▲", style=label.style_none, textcolor=colBull, size=colorLblSize, tooltip=tip, force_overlay=false)
+    if showColorVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colVLineBull, style=line.style_dotted, width=colorVLineWidth, force_overlay=true)
+        line.new(x1=bar_index, y1=-1.0, x2=bar_index, y2=1.0, extend=extend.both, color=colVLineBull, style=line.style_dotted, width=colorVLineWidth, force_overlay=false)
+
+if sellSig
+    string tip = "▼ UT BOT SELL — " + presetTag + "\n• Close: " + str.tostring(close, format.mintick) + "\n• Entry Stop (" + str.tostring(effEntryA, "#.#") + "x): " + str.tostring(entryStop, format.mintick) + (effDecoupled ? ("\n• Exit Trail (" + str.tostring(effExitA, "#.#") + "x): " + str.tostring(exitStop, format.mintick)) : "") + tkInfo + "\n• ATR(" + str.tostring(effAtrLen) + "): " + str.tostring(xATR, "#.##") + " | ADX(14): " + str.tostring(adxVal, "#.#")
+    if showColorMain
+        label.new(x=bar_index, y=high, yloc=yloc.abovebar, text="Sell", color=colBear, style=label.style_label_down, textcolor=color.white, size=colorLblSize, tooltip=tip, force_overlay=true)
+    if showColorSub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="▼", style=label.style_none, textcolor=colBear, size=colorLblSize, tooltip=tip, force_overlay=false)
+    if showColorVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colVLineBear, style=line.style_dotted, width=colorVLineWidth, force_overlay=true)
+        line.new(x1=bar_index, y1=-1.0, x2=bar_index, y2=1.0, extend=extend.both, color=colVLineBear, style=line.style_dotted, width=colorVLineWidth, force_overlay=false)
+
+// Grey (Filtered / Exit-Only) Flip Flags & Exit-Only Conditions
+bool greyBuy       = confirmed and rawBuy  and not buySig
+bool greySell      = confirmed and rawSell and not sellSig
+bool exitLongOnly  = greySell or (effDecoupled and exitLong  and not sellSig)
+bool exitShortOnly = greyBuy  or (effDecoupled and exitShort and not buySig)
+
+if greyBuy and (showGreyMain or showGreySub)
+    string tip = "▲ GREY BUY (EXIT ONLY) — " + presetTag + "\n• Blocked for new Long by " + effTrendMode + " / ADX / Cooldown." + tkInfo + "\n• Exits any open Short @ " + str.tostring(close, format.mintick)
+    if showGreyMain
+        label.new(x=bar_index, y=low, yloc=yloc.belowbar, text="Buy", color=colGreyLabel, style=label.style_label_up, textcolor=color.white, size=greyLblSize, tooltip=tip, force_overlay=true)
+    if showGreySub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="▲", style=label.style_none, textcolor=colGreyLabel, size=greyLblSize, tooltip=tip, force_overlay=false)
+    if showGreyVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colGreyVLine, style=line.style_dotted, width=greyVLineWidth, force_overlay=true)
+        line.new(x1=bar_index, y1=-1.0, x2=bar_index, y2=1.0, extend=extend.both, color=colGreyVLine, style=line.style_dotted, width=greyVLineWidth, force_overlay=false)
+
+if greySell and (showGreyMain or showGreySub)
+    string tip = "▼ GREY SELL (EXIT ONLY) — " + presetTag + "\n• Blocked for new Short by " + effTrendMode + " / ADX / Cooldown." + tkInfo + "\n• Exits any open Long @ " + str.tostring(close, format.mintick)
+    if showGreyMain
+        label.new(x=bar_index, y=high, yloc=yloc.abovebar, text="Sell", color=colGreyLabel, style=label.style_label_down, textcolor=color.white, size=greyLblSize, tooltip=tip, force_overlay=true)
+    if showGreySub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="▼", style=label.style_none, textcolor=colGreyLabel, size=greyLblSize, tooltip=tip, force_overlay=false)
+    if showGreyVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colGreyVLine, style=line.style_dotted, width=greyVLineWidth, force_overlay=true)
+        line.new(x1=bar_index, y1=-1.0, x2=bar_index, y2=1.0, extend=extend.both, color=colGreyVLine, style=line.style_dotted, width=greyVLineWidth, force_overlay=false)
+
+// Optional Early Warning Markers
+if earlyBuySig
+    string tip = "△ EARLY BUY HEADS-UP — " + presetTag + "\n• Faster Trail (" + str.tostring(earlyA, "#.#") + "x ATR) Bullish @ " + str.tostring(close, format.mintick)
+    if showEarlyMain
+        label.new(x=bar_index, y=low, yloc=yloc.belowbar, text="△", style=label.style_none, textcolor=colEarlyBull, size=earlyLblSize, tooltip=tip, force_overlay=true)
+    if showEarlySub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="△", style=label.style_none, textcolor=colEarlyBull, size=earlyLblSize, tooltip=tip, force_overlay=false)
+    if showEarlyVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colEarlyVLineBull, style=line.style_dashed, width=earlyVLineWidth, force_overlay=true)
+
+if earlySellSig
+    string tip = "▽ EARLY SELL HEADS-UP — " + presetTag + "\n• Faster Trail (" + str.tostring(earlyA, "#.#") + "x ATR) Bearish @ " + str.tostring(close, format.mintick)
+    if showEarlyMain
+        label.new(x=bar_index, y=high, yloc=yloc.abovebar, text="▽", style=label.style_none, textcolor=colEarlyBear, size=earlyLblSize, tooltip=tip, force_overlay=true)
+    if showEarlySub
+        label.new(x=bar_index, y=0.0, yloc=yloc.price, text="▽", style=label.style_none, textcolor=colEarlyBear, size=earlyLblSize, tooltip=tip, force_overlay=false)
+    if showEarlyVLines
+        line.new(x1=bar_index, y1=close, x2=bar_index, y2=close + syminfo.mintick, extend=extend.both, color=colEarlyVLineBear, style=line.style_dashed, width=earlyVLineWidth, force_overlay=true)
+
+// Optional Decoupled Exit Trail Markers
+if effDecoupled and showDecoupleEx and exitLong and not sellSig and not greySell
+    string tip = "× UT LONG EXIT — Wider Trail (" + str.tostring(effExitA, "#.#") + "x ATR) Flipped Bearish @ " + str.tostring(close, format.mintick)
+    label.new(x=bar_index, y=high, yloc=yloc.abovebar, text="×", style=label.style_none, textcolor=#FFD600, size=size.small, tooltip=tip, force_overlay=true)
+if effDecoupled and showDecoupleEx and exitShort and not buySig and not greyBuy
+    string tip = "× UT SHORT EXIT — Wider Trail (" + str.tostring(effExitA, "#.#") + "x ATR) Flipped Bullish @ " + str.tostring(close, format.mintick)
+    label.new(x=bar_index, y=low, yloc=yloc.belowbar, text="×", style=label.style_none, textcolor=#FFD600, size=size.small, tooltip=tip, force_overlay=true)
+
+// =========================================================================
+// 2E. 📐 SUBPANE FIBO LINES & EARLY TP HOLLOW ARROWS (▽ / △ — ALL PRESETS)
+// =========================================================================
+GRP_2E = "2E. 📐 Subpane Fibo Lines & Early TP Hollow Arrows"
+
+showFiboLines   = input.bool(true, display = display.none, title="Show Subpane Fibo Lines (Auto-Scaled to Active Preset)", group=GRP_2E,
+     tooltip="• Plots symmetric Fibo levels (0% / 23.6% / 38.2% / 50% / 61.8% / 78.6% / 100%) scaled to ±Entry ATR Multiplier on every preset.")
+showFiboLabels  = input.bool(true, display = display.none, title="Show Right-Edge Fibo % Labels", group=GRP_2E, active = showFiboLines)
+showFiboTpSub   = input.bool(true, display = display.none, title="Show Fibo Early TP Arrows (▽ / △): Subpane / Main Chart", inline="ftp_vis", group=GRP_2E,
+     tooltip="• Long leg (after Color Buy): ▽ triggers when subpane line turns DOWN and touches/crosses 78.6%.\n• Short leg (after Color Sell): △ triggers when subpane line turns UP and touches/crosses 23.6%.")
+showFiboTpMain  = input.bool(true, display = display.none, title="", inline="ftp_vis", group=GRP_2E)
+fiboTpOneShot   = input.bool(true, display = display.none, title="One-Shot Lock (Max 1 Early TP Arrow per Trade Leg)", group=GRP_2E,
+     tooltip="• Prevents repeated ▽ / △ arrows if the subpane line wiggles across 78.6% / 23.6% during the same trend.")
+fiboTpInProfit  = input.bool(true, display = display.none, title="Only Trigger When In Profit (Close > Entry / Close < Entry)", group=GRP_2E,
+     tooltip="• ON [Recommended]: Fires ▽ only if Close > Long Entry, and △ only if Close < Short Entry.\n• OFF: Fires on every 78.6% turn-down / 23.6% turn-up regardless of P&L.")
+fiboTpSizeInput = input.string("Normal", display = display.none, title="Early TP Hollow Arrow Size", options=["Tiny", "Small", "Normal", "Large"], group=GRP_2E, active = showFiboTpSub or showFiboTpMain)
+colFiboTpLong   = input.color(#FFAB40, display = display.none, title="Early TP Color: Long Exit (▽) / Short Exit (△)", inline="ftp_col", group=GRP_2E, active = showFiboTpSub or showFiboTpMain)
+colFiboTpShort  = input.color(#00E5FF, display = display.none, title="", inline="ftp_col", group=GRP_2E, active = showFiboTpSub or showFiboTpMain)
+
+fiboTpLblSize = f_labelSize(fiboTpSizeInput)
+
+// Auto-Scaled Fibo Levels (±effEntryA for Every Preset)
+float fibHigh = effEntryA
+float fibLow  = -effEntryA
+float fibRng  = fibHigh - fibLow
+float fib786  = fibLow + fibRng * 0.786
+float fib618  = fibLow + fibRng * 0.618
+float fib382  = fibLow + fibRng * 0.382
+float fib236  = fibLow + fibRng * 0.236
+
+plot(showFiboLines ? fibHigh : na, title="Fibo 100.0%", color=color.new(#B2B5BE, 45), linewidth=1)
+plot(showFiboLines ? fib786  : na, title="Fibo 78.6%",  color=color.new(#FFAB40, 25), linewidth=1)
+plot(showFiboLines ? fib618  : na, title="Fibo 61.8%",  color=color.new(#00E5FF, 45), linewidth=1)
+plot(showFiboLines ? fib382  : na, title="Fibo 38.2%",  color=color.new(#00E5FF, 45), linewidth=1)
+plot(showFiboLines ? fib236  : na, title="Fibo 23.6%",  color=color.new(#FFAB40, 25), linewidth=1)
+plot(showFiboLines ? fibLow  : na, title="Fibo 0.0%",   color=color.new(#B2B5BE, 45), linewidth=1)
+
+// Right-Edge Fibo % Labels (Updated on Latest Bar Only)
+var label lblF100 = na
+var label lblF786 = na
+var label lblF618 = na
+var label lblF500 = na
+var label lblF382 = na
+var label lblF236 = na
+var label lblF000 = na
+
+f_updateFiboLbl(label prevLbl, float yVal, string txt, color col, bool show) =>
+    if not na(prevLbl)
+        label.delete(prevLbl)
+    show and not na(yVal) ? label.new(x=bar_index + 3, y=yVal, text=txt + " (" + str.tostring(yVal, "#.##") + ")", style=label.style_none, textcolor=color.new(col, 0), size=size.small, textalign=text.align_left, force_overlay=false) : na
+
+if barstate.islast
+    bool drawFibLbls = showFiboLines and showFiboLabels
+    lblF100 := f_updateFiboLbl(lblF100, fibHigh, "100.0%", #D1D4DC, drawFibLbls)
+    lblF786 := f_updateFiboLbl(lblF786, fib786,  "78.6%",  #FFAB40, drawFibLbls)
+    lblF618 := f_updateFiboLbl(lblF618, fib618,  "61.8%",  #00E5FF, drawFibLbls)
+    lblF500 := f_updateFiboLbl(lblF500, 0.0,     "50.0%",  #FFFFFF, drawFibLbls)
+    lblF382 := f_updateFiboLbl(lblF382, fib382,  "38.2%",  #00E5FF, drawFibLbls)
+    lblF236 := f_updateFiboLbl(lblF236, fib236,  "23.6%",  #FFAB40, drawFibLbls)
+    lblF000 := f_updateFiboLbl(lblF000, fibLow,  "0.0%",   #D1D4DC, drawFibLbls)
+
+// Active Trade Leg State for Fibo Early TP (Color Entries Only; Reset on Exit-Only)
+var int   fibLegDir   = 0      // 1 = Long, -1 = Short, 0 = Flat
+var float fibLegEntry = na
+var bool  fibLegFired = false
+
+if buySig
+    fibLegDir   := 1
+    fibLegEntry := close
+    fibLegFired := false
+else if sellSig
+    fibLegDir   := -1
+    fibLegEntry := close
+    fibLegFired := false
+else if (fibLegDir == 1 and exitLongOnly) or (fibLegDir == -1 and exitShortOnly)
+    fibLegDir   := 0
+    fibLegEntry := na
+    fibLegFired := false
+
+// Directional Turn-Down (78.6%) & Turn-Up (23.6%) Detection
+bool fibTouchDn786    = not na(distAtr) and not na(distAtr[1]) and distAtr[1] > fib786 and distAtr <= fib786
+bool fibTouchUp236    = not na(distAtr) and not na(distAtr[1]) and distAtr[1] < fib236 and distAtr >= fib236
+bool fibProfitLongOk  = not fiboTpInProfit or (not na(fibLegEntry) and close > fibLegEntry)
+bool fibProfitShortOk = not fiboTpInProfit or (not na(fibLegEntry) and close < fibLegEntry)
+bool fibOneShotOk     = not fiboTpOneShot or not fibLegFired
+bool isSameBarLegEvt  = buySig or sellSig or exitLongOnly or exitShortOnly
+
+bool fiboTpLongSig  = confirmed and not isSameBarLegEvt and fibLegDir == 1  and fibOneShotOk and fibTouchDn786 and fibProfitLongOk
+bool fiboTpShortSig = confirmed and not isSameBarLegEvt and fibLegDir == -1 and fibOneShotOk and fibTouchUp236 and fibProfitShortOk
+
+if fiboTpLongSig or fiboTpShortSig
+    fibLegFired := true
+
+if fiboTpLongSig
+    string tip = "▽ FIBO EARLY TP (LONG) — " + presetTag + "\n• Subpane turned DOWN to 78.6% (" + str.tostring(fib786, "#.##") + " ATR)\n• Entry: " + str.tostring(fibLegEntry, format.mintick) + " → Close: " + str.tostring(close, format.mintick)
+    if showFiboTpSub
+        label.new(x=bar_index, y=distAtr, yloc=yloc.price, text="▽", style=label.style_none, textcolor=colFiboTpLong, size=fiboTpLblSize, tooltip=tip, force_overlay=false)
+    if showFiboTpMain
+        label.new(x=bar_index, y=high, yloc=yloc.abovebar, text="▽", style=label.style_none, textcolor=colFiboTpLong, size=fiboTpLblSize, tooltip=tip, force_overlay=true)
+
+if fiboTpShortSig
+    string tip = "△ FIBO EARLY TP (SHORT) — " + presetTag + "\n• Subpane turned UP to 23.6% (" + str.tostring(fib236, "#.##") + " ATR)\n• Entry: " + str.tostring(fibLegEntry, format.mintick) + " → Close: " + str.tostring(close, format.mintick)
+    if showFiboTpSub
+        label.new(x=bar_index, y=distAtr, yloc=yloc.price, text="△", style=label.style_none, textcolor=colFiboTpShort, size=fiboTpLblSize, tooltip=tip, force_overlay=false)
+    if showFiboTpMain
+        label.new(x=bar_index, y=low, yloc=yloc.belowbar, text="△", style=label.style_none, textcolor=colFiboTpShort, size=fiboTpLblSize, tooltip=tip, force_overlay=true)
+
+// =========================================================================
+// 3. ⏱ LIVE CANDLE ELAPSED TIMER & PRE-CLOSE ALERT WINDOW
+// =========================================================================
+GRP_3 = "3. ⏱ Live Candle Elapsed Timer & Pre-Close Alert"
+
+showCandleTimer = input.bool(true, display = display.none, title="Show Live Candle Elapsed Timer", group=GRP_3)
+preCloseSec     = input.int(30, minval=5, maxval=300, step=5, display = display.none, title="Pre-Close Alert Window (Seconds Before Close)", group=GRP_3)
+timerPane       = input.string("UT Bot Subpane", display = display.none, title="Display Pane", options=["UT Bot Subpane", "Main Chart"], group=GRP_3, active = showCandleTimer)
+timerPosInput   = input.string("Bottom Right", display = display.none, title="Corner Position", options=["Top Right", "Bottom Right", "Top Left", "Bottom Left"], group=GRP_3, active = showCandleTimer)
+timerSizeInput  = input.string("Large", display = display.none, title="Timer Font Size", options=["Tiny", "Small", "Normal", "Large"], group=GRP_3, active = showCandleTimer)
+
+int  liveBarDurMs  = not na(time_close) ? (time_close - time) : 0
+int  liveElapsedMs = timenow - time
+int  liveRemMs     = liveBarDurMs - liveElapsedMs
+int  effPreCloseMs = liveBarDurMs > 1000 ? math.min(preCloseSec * 1000, liveBarDurMs - 1000) : 0
+bool inPreCloseWin = barstate.isrealtime and not barstate.isconfirmed and liveBarDurMs > 1000 and liveElapsedMs >= 0 and liveRemMs <= effPreCloseMs and liveRemMs >= -5000
+
+f_pad2(int n) =>
+    n < 10 ? "0" + str.tostring(n) : str.tostring(n)
+
+f_fmtDur(int secTotal, bool showHrs) =>
+    int hrs  = int(math.floor(secTotal / 3600))
+    int mins = int(math.floor((secTotal % 3600) / 60))
+    int secs = secTotal % 60
+    showHrs ? (f_pad2(hrs) + ":" + f_pad2(mins) + ":" + f_pad2(secs)) : (f_pad2(mins) + ":" + f_pad2(secs))
+
+f_tblPos(string p) =>
+    switch p
+        "Top Right"    => position.top_right
+        "Bottom Right" => position.bottom_right
+        "Top Left"     => position.top_left
+        => position.bottom_left
+
+var table timerTblSub  = table.new(position.top_right, 1, 1, bgcolor=color.new(#131722, 18), border_width=1, border_color=color.new(#787B86, 55), force_overlay=false)
+var table timerTblMain = table.new(position.top_right, 1, 1, bgcolor=color.new(#131722, 18), border_width=1, border_color=color.new(#787B86, 55), force_overlay=true)
+
+if barstate.islast
+    table.clear(timerTblSub, 0, 0, 0, 0)
+    table.clear(timerTblMain, 0, 0, 0, 0)
+    if showCandleTimer and barstate.isrealtime and liveBarDurMs > 0
+        if liveElapsedMs >= 0 and liveElapsedMs <= liveBarDurMs + 5000
+            int clampedMs  = math.max(0, math.min(liveElapsedMs, liveBarDurMs))
+            int elapsedSec = int(math.floor(clampedMs / 1000))
+            int totalSec   = int(math.floor(liveBarDurMs / 1000))
+            bool showHrs   = totalSec >= 3600
+            bool isAmber   = inPreCloseWin
+            string tTxt    = "⏱ " + f_fmtDur(elapsedSec, showHrs) + " / " + f_fmtDur(totalSec, showHrs)
+            color  tCol    = isAmber ? #FFD600 : color.white
+            color  bCol    = isAmber ? color.new(#FFD600, 35) : color.new(#787B86, 55)
+            string tPos    = f_tblPos(timerPosInput)
+            string tSize   = f_labelSize(timerSizeInput)
+            if timerPane == "Main Chart"
+                table.set_position(timerTblMain, tPos)
+                table.set_border_color(timerTblMain, bCol)
+                table.cell(timerTblMain, 0, 0, tTxt, text_color=tCol, text_size=tSize, bgcolor=color.new(#131722, 18))
+            else
+                table.set_position(timerTblSub, tPos)
+                table.set_border_color(timerTblSub, bCol)
+                table.cell(timerTblSub, 0, 0, tTxt, text_color=tCol, text_size=tSize, bgcolor=color.new(#131722, 18))
+
+// =========================================================================
+// 📡 1-CLICK ALERTS (FILTERED TK MODE A + FIBO EARLY TP + LEGACY V2 ALERTS)
+// =========================================================================
+bool anyBuySig     = buySig  or greyBuy
+bool anySellSig    = sellSig or greySell
+bool anyFlipSig    = anyBuySig or anySellSig
+
+bool rawToGreen    = not na(distAtr) and not na(distAtr[1]) and distAtr >= 0 and distAtr[1] < 0
+bool rawToRed      = not na(distAtr) and not na(distAtr[1]) and distAtr < 0  and distAtr[1] >= 0
+bool preToGreen    = inPreCloseWin and rawToGreen
+bool preToRed      = inPreCloseWin and rawToRed
+bool preAnyFlip    = preToGreen or preToRed
+bool earlyAnyFlip  = earlyBuySig or earlySellSig
+
+// 1A) Filtered Mode A (RECOMMENDED for Preset 4 / Ichimoku TK — Trigger: Once Per Bar Close)
+alertcondition(buySig,        title="1A. Filtered Color Buy (TK / Trend)",        message="▲ [UT BOT TK BUY] {{ticker}} ({{interval}}) @ {{close}} | Trend-aligned Buy!")
+alertcondition(sellSig,       title="1A. Filtered Color Sell (TK / Trend)",       message="▼ [UT BOT TK SELL] {{ticker}} ({{interval}}) @ {{close}} | Trend-aligned Sell!")
+alertcondition(exitLongOnly,   title="1B. Exit Long Only (Grey Sell / Exit Trail)",  message="⚪ [UT BOT EXIT LONG] {{ticker}} ({{interval}}) @ {{close}} | Close Long (no new Short)!")
+alertcondition(exitShortOnly,  title="1B. Exit Short Only (Grey Buy / Exit Trail)",  message="⚪ [UT BOT EXIT SHORT] {{ticker}} ({{interval}}) @ {{close}} | Close Short (no new Long)!")
+alertcondition(fiboTpLongSig,  title="1C. Fibo Early TP Long (▽ 78.6% Turn Down)",   message="▽ [UT BOT FIBO TP LONG] {{ticker}} ({{interval}}) @ {{close}} | Subpane turned down to 78.6% Fibo — Early Take Profit!")
+alertcondition(fiboTpShortSig, title="1C. Fibo Early TP Short (△ 23.6% Turn Up)",    message="△ [UT BOT FIBO TP SHORT] {{ticker}} ({{interval}}) @ {{close}} | Subpane turned up to 23.6% Fibo — Early Take Profit!")
+
+// 1) Legacy Any Buy / Sell Label Flip (Color + Grey — Trigger: Once Per Bar Close)
+alertcondition(anyBuySig,     title="1. Any Buy (Color + Grey)",                  message="▲ [UT BOT ANY BUY] {{ticker}} ({{interval}}) @ {{close}} | Buy label flip (Color or Grey)!")
+alertcondition(anySellSig,    title="1. Any Sell (Color + Grey)",                 message="▼ [UT BOT ANY SELL] {{ticker}} ({{interval}}) @ {{close}} | Sell label flip (Color or Grey)!")
+alertcondition(anyFlipSig,    title="1. Any Buy / Sell (Color + Grey)",           message="⚡ [UT BOT ANY BUY/SELL] {{ticker}} ({{interval}}) @ {{close}} | Trailing Stop label flipped!")
+
+// 2) Pre-Close Subpane Color Flip (Trigger: Once Per Bar)
+alertcondition(preToGreen,    title="2. Pre-Close Subpane Color Flip Red → Green", message="⏱🟢 [UT BOT PRE-CLOSE GREEN] {{ticker}} ({{interval}}) @ {{close}}")
+alertcondition(preToRed,      title="2. Pre-Close Subpane Color Flip Green → Red", message="⏱🔴 [UT BOT PRE-CLOSE RED] {{ticker}} ({{interval}}) @ {{close}}")
+alertcondition(preAnyFlip,    title="2. Any Pre-Close Subpane Color Flip",         message="⏱🔄 [UT BOT PRE-CLOSE FLIP] {{ticker}} ({{interval}}) @ {{close}}")
+
+// 3) Early Warning / Pre-Signal (Trigger: Once Per Bar Close)
+alertcondition(earlyBuySig,   title="3. Early Warning Buy (Pre-Signal)",          message="△ [UT BOT EARLY BUY] {{ticker}} ({{interval}}) @ {{close}}")
+alertcondition(earlySellSig,  title="3. Early Warning Sell (Pre-Signal)",         message="▽ [UT BOT EARLY SELL] {{ticker}} ({{interval}}) @ {{close}}")
+alertcondition(earlyAnyFlip,  title="3. Any Early Warning Pre-Signal",            message="△▽ [UT BOT EARLY HEADS-UP] {{ticker}} ({{interval}}) @ {{close}}")
+
+// =========================================================================
+// 4. 🎬 REPLAY PRACTICE MODE (COMPACT P&L MARKERS — OFF BY DEFAULT)
+// =========================================================================
+GRP_4 = "4. 🎬 Replay Practice Mode (Visual P&L Markers)"
+
+REPLAY_FILT  = "Filtered Color Only (TK / Trend Anchor)"
+REPLAY_ALL   = "All Buy / Sell (Color + Grey)"
+REPLAY_EARLY = "Early Warning Pre-Signal (△ / ▽)"
+
+showReplayPnl = input.bool(false, display = display.none, title="Show Visual Trade P&L Markers (For Bar Replay)", group=GRP_4)
+replayMode    = input.string(REPLAY_FILT, display = display.none, title="Replay Entry Mode", options=[REPLAY_FILT, REPLAY_ALL, REPLAY_EARLY], group=GRP_4, active = showReplayPnl)
+replayQty     = input.int(1, minval=1, maxval=100, display = display.none, title="Replay Position Size (Contracts / Shares)", group=GRP_4, active = showReplayPnl)
+replaySlUsd   = input.float(150.0, minval=0.0, maxval=5000.0, step=10.0, display = display.none, title="Replay Hard Stop Loss ($; 0 = Off)", group=GRP_4, active = showReplayPnl)
+replayPillOff = input.float(2.2, minval=0.5, maxval=6.0, step=0.2, display = display.none, title="Replay P&L Label Distance (ATR Multiples)", group=GRP_4, active = showReplayPnl)
+
+var int   replayPos   = 0
+var float replayEntry = na
+var int   replayBar   = -1
+
+bool repEntryBuy  = replayMode == REPLAY_FILT ? buySig  : replayMode == REPLAY_ALL ? anyBuySig  : (earlyBuySig  or anyBuySig)
+bool repEntrySell = replayMode == REPLAY_FILT ? sellSig : replayMode == REPLAY_ALL ? anySellSig : (earlySellSig or anySellSig)
+bool repExitLong  = replayMode == REPLAY_EARLY ? (earlySellSig or anySellSig or exitLong)  : (anySellSig or exitLong)
+bool repExitShort = replayMode == REPLAY_EARLY ? (earlyBuySig  or anyBuySig  or exitShort) : (anyBuySig  or exitShort)
+
+float slPts   = (replaySlUsd > 0 and syminfo.pointvalue > 0) ? (replaySlUsd / (syminfo.pointvalue * replayQty)) : na
+float pillOff = nz(xATR, high - low) * replayPillOff
+
+if confirmed and showReplayPnl
+    if replayPos == 1 and bar_index > replayBar
+        bool hitSl = not na(slPts) and low <= (replayEntry - slPts)
+        if hitSl or repExitLong
+            float exPx   = hitSl ? (replayEntry - slPts) : close
+            float pnlPts = exPx - replayEntry
+            float pnlUsd = pnlPts * syminfo.pointvalue * replayQty
+            string sign  = pnlUsd >= 0 ? "+" : "-"
+            string lbl   = sign + "$" + str.tostring(math.abs(pnlUsd), "0") + (hitSl ? " SL" : "")
+            color  lCol  = pnlUsd >= 0 ? colBull : colBear
+            string rsn   = hitSl ? "HARD SL" : (replayMode == REPLAY_EARLY and earlySellSig ? "EARLY FLIP" : "FLIP EXIT")
+            string tip   = "💰 REPLAY LONG " + rsn + " — " + presetTag + "\n• Entry: " + str.tostring(replayEntry, format.mintick) + " → Exit: " + str.tostring(exPx, format.mintick) + "\n• P&L (" + str.tostring(replayQty) + "c): " + sign + "$" + str.tostring(math.abs(pnlUsd), "0.00")
+            label.new(x=bar_index, y=high + pillOff, yloc=yloc.price, text=lbl, color=color.new(#131722, 15), style=label.style_label_down, textcolor=lCol, size=size.tiny, tooltip=tip, force_overlay=true)
+            replayPos   := 0
+            replayEntry := na
+    else if replayPos == -1 and bar_index > replayBar
+        bool hitSl = not na(slPts) and high >= (replayEntry + slPts)
+        if hitSl or repExitShort
+            float exPx   = hitSl ? (replayEntry + slPts) : close
+            float pnlPts = replayEntry - exPx
+            float pnlUsd = pnlPts * syminfo.pointvalue * replayQty
+            string sign  = pnlUsd >= 0 ? "+" : "-"
+            string lbl   = sign + "$" + str.tostring(math.abs(pnlUsd), "0") + (hitSl ? " SL" : "")
+            color  lCol  = pnlUsd >= 0 ? colBull : colBear
+            string rsn   = hitSl ? "HARD SL" : (replayMode == REPLAY_EARLY and earlyBuySig ? "EARLY FLIP" : "FLIP EXIT")
+            string tip   = "💰 REPLAY SHORT " + rsn + " — " + presetTag + "\n• Entry: " + str.tostring(replayEntry, format.mintick) + " → Exit: " + str.tostring(exPx, format.mintick) + "\n• P&L (" + str.tostring(replayQty) + "c): " + sign + "$" + str.tostring(math.abs(pnlUsd), "0.00")
+            label.new(x=bar_index, y=low - pillOff, yloc=yloc.price, text=lbl, color=color.new(#131722, 15), style=label.style_label_up, textcolor=lCol, size=size.tiny, tooltip=tip, force_overlay=true)
+            replayPos   := 0
+            replayEntry := na
+
+    if repEntryBuy and replayPos != 1
+        replayPos   := 1
+        replayEntry := close
+        replayBar   := bar_index
+    else if repEntrySell and replayPos != -1
+        replayPos   := -1
+        replayEntry := close
+        replayBar   := bar_index

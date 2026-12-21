@@ -1,0 +1,476 @@
+{
+  "Preset 4 (Asia Core + Ichimoku TK) | MGC1! 5m 24h": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 178,
+      "net": 4860.0,
+      "pf": 1.54,
+      "wr": 38.8,
+      "mdd": 1335.8,
+      "wday": -310.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 178,
+      "net": 4312.0,
+      "pf": 1.56,
+      "wr": 52.8,
+      "mdd": 1033.0,
+      "wday": -363.0,
+      "pt_n": 99,
+      "pt_wr": 92.9
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 178,
+      "net": 3122.8,
+      "pf": 1.46,
+      "wr": 59.6,
+      "mdd": 862.9,
+      "wday": -318.0,
+      "pt_n": 115,
+      "pt_wr": 92.2
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 178,
+      "net": 216.0,
+      "pf": 1.03,
+      "wr": 35.4,
+      "mdd": 1992.5,
+      "wday": -384.0,
+      "pt_n": 167,
+      "pt_wr": 36.5
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 178,
+      "net": -23.0,
+      "pf": 1.0,
+      "wr": 32.6,
+      "mdd": 1366.6,
+      "wday": -251.0,
+      "pt_n": 177,
+      "pt_wr": 32.8
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 178,
+      "net": 3889.0,
+      "pf": 1.46,
+      "wr": 45.5,
+      "mdd": 1591.0,
+      "wday": -310.0,
+      "pt_n": 67,
+      "pt_wr": 91.0
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 178,
+      "net": 4254.8,
+      "pf": 1.52,
+      "wr": 48.9,
+      "mdd": 1212.9,
+      "wday": -333.0,
+      "pt_n": 94,
+      "pt_wr": 91.5
+    }
+  ],
+  "Preset 4 (Asia Core + Ichimoku TK) | MGC1! 5m Asian": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 47,
+      "net": 1735.5,
+      "pf": 1.87,
+      "wr": 42.6,
+      "mdd": 694.2,
+      "wday": -197.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 47,
+      "net": 2593.5,
+      "pf": 2.51,
+      "wr": 59.6,
+      "mdd": 462.2,
+      "wday": -197.0,
+      "pt_n": 27,
+      "pt_wr": 96.3
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 47,
+      "net": 2018.3,
+      "pf": 2.35,
+      "wr": 63.8,
+      "mdd": 374.5,
+      "wday": -192.0,
+      "pt_n": 33,
+      "pt_wr": 90.9
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 47,
+      "net": 233.5,
+      "pf": 1.15,
+      "wr": 36.2,
+      "mdd": 547.4,
+      "wday": -176.0,
+      "pt_n": 42,
+      "pt_wr": 35.7
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 47,
+      "net": 160.6,
+      "pf": 1.13,
+      "wr": 36.2,
+      "mdd": 367.1,
+      "wday": -97.0,
+      "pt_n": 47,
+      "pt_wr": 36.2
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 47,
+      "net": 2170.5,
+      "pf": 2.18,
+      "wr": 51.1,
+      "mdd": 629.2,
+      "wday": -197.0,
+      "pt_n": 21,
+      "pt_wr": 90.5
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 47,
+      "net": 2368.1,
+      "pf": 2.32,
+      "wr": 59.6,
+      "mdd": 535.4,
+      "wday": -197.0,
+      "pt_n": 27,
+      "pt_wr": 100.0
+    }
+  ],
+  "Preset 4 (Asia Core + Ichimoku TK) | MNQ1! 5m Asian": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 36,
+      "net": 2581.2,
+      "pf": 2.16,
+      "wr": 44.4,
+      "mdd": 554.1,
+      "wday": -249.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 36,
+      "net": 2818.2,
+      "pf": 2.43,
+      "wr": 58.3,
+      "mdd": 554.1,
+      "wday": -249.0,
+      "pt_n": 21,
+      "pt_wr": 100.0
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 36,
+      "net": 1783.1,
+      "pf": 2.0,
+      "wr": 61.1,
+      "mdd": 554.1,
+      "wday": -249.0,
+      "pt_n": 24,
+      "pt_wr": 91.7
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 36,
+      "net": 739.2,
+      "pf": 1.41,
+      "wr": 36.1,
+      "mdd": 627.9,
+      "wday": -161.0,
+      "pt_n": 30,
+      "pt_wr": 43.3
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 36,
+      "net": 1282.8,
+      "pf": 2.04,
+      "wr": 38.9,
+      "mdd": 263.6,
+      "wday": -108.0,
+      "pt_n": 36,
+      "pt_wr": 38.9
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 36,
+      "net": 3403.7,
+      "pf": 2.54,
+      "wr": 44.4,
+      "mdd": 554.1,
+      "wday": -249.0,
+      "pt_n": 15,
+      "pt_wr": 93.3
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 36,
+      "net": 2685.7,
+      "pf": 2.28,
+      "wr": 52.8,
+      "mdd": 554.1,
+      "wday": -249.0,
+      "pt_n": 20,
+      "pt_wr": 95.0
+    }
+  ],
+  "Preset 3 (Asia Core, No TK) | MGC1! 5m 24h": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 519,
+      "net": 2962.6,
+      "pf": 1.1,
+      "wr": 36.6,
+      "mdd": 3800.7,
+      "wday": -1024.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 519,
+      "net": 3574.6,
+      "pf": 1.14,
+      "wr": 52.8,
+      "mdd": 2722.0,
+      "wday": -881.0,
+      "pt_n": 281,
+      "pt_wr": 95.4
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 519,
+      "net": 222.1,
+      "pf": 1.01,
+      "wr": 56.8,
+      "mdd": 2649.6,
+      "wday": -608.0,
+      "pt_n": 321,
+      "pt_wr": 91.9
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 519,
+      "net": -3899.4,
+      "pf": 0.81,
+      "wr": 34.7,
+      "mdd": 4930.7,
+      "wday": -836.0,
+      "pt_n": 486,
+      "pt_wr": 35.8
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 519,
+      "net": -3763.9,
+      "pf": 0.77,
+      "wr": 31.4,
+      "mdd": 4203.9,
+      "wday": -511.0,
+      "pt_n": 516,
+      "pt_wr": 31.6
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 519,
+      "net": 2901.6,
+      "pf": 1.1,
+      "wr": 44.5,
+      "mdd": 3594.4,
+      "wday": -868.0,
+      "pt_n": 191,
+      "pt_wr": 96.3
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 519,
+      "net": 2891.5,
+      "pf": 1.1,
+      "wr": 48.0,
+      "mdd": 3095.0,
+      "wday": -868.0,
+      "pt_n": 260,
+      "pt_wr": 95.4
+    }
+  ],
+  "Preset 3 (Asia Core, No TK) | MGC1! 5m Asian": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 165,
+      "net": 2199.3,
+      "pf": 1.24,
+      "wr": 38.8,
+      "mdd": 2357.4,
+      "wday": -898.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 165,
+      "net": 3749.3,
+      "pf": 1.47,
+      "wr": 58.8,
+      "mdd": 1695.0,
+      "wday": -816.0,
+      "pt_n": 94,
+      "pt_wr": 98.9
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 165,
+      "net": 1450.4,
+      "pf": 1.21,
+      "wr": 59.4,
+      "mdd": 1620.5,
+      "wday": -619.0,
+      "pt_n": 108,
+      "pt_wr": 90.7
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 165,
+      "net": -175.7,
+      "pf": 0.97,
+      "wr": 37.0,
+      "mdd": 1463.7,
+      "wday": -455.0,
+      "pt_n": 155,
+      "pt_wr": 36.8
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 165,
+      "net": -1525.0,
+      "pf": 0.71,
+      "wr": 31.5,
+      "mdd": 1885.7,
+      "wday": -347.0,
+      "pt_n": 164,
+      "pt_wr": 31.7
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 165,
+      "net": 2962.3,
+      "pf": 1.33,
+      "wr": 47.3,
+      "mdd": 2248.2,
+      "wday": -816.0,
+      "pt_n": 65,
+      "pt_wr": 96.9
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 165,
+      "net": 3164.7,
+      "pf": 1.36,
+      "wr": 52.1,
+      "mdd": 1937.7,
+      "wday": -812.0,
+      "pt_n": 86,
+      "pt_wr": 98.8
+    }
+  ],
+  "Preset 3 (Asia Core, No TK) | MNQ1! 5m Asian": [
+    {
+      "mode": "Baseline (No Fibo TP)",
+      "n": 125,
+      "net": 2238.5,
+      "pf": 1.26,
+      "wr": 36.8,
+      "mdd": 1603.2,
+      "wday": -458.0,
+      "pt_n": 0,
+      "pt_wr": 0.0
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit ON",
+      "n": 125,
+      "net": 2741.0,
+      "pf": 1.36,
+      "wr": 53.6,
+      "mdd": 1346.3,
+      "wday": -458.0,
+      "pt_n": 68,
+      "pt_wr": 98.5
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit ON",
+      "n": 126,
+      "net": 2602.0,
+      "pf": 1.39,
+      "wr": 60.3,
+      "mdd": 1045.5,
+      "wday": -458.0,
+      "pt_n": 79,
+      "pt_wr": 96.2
+    },
+    {
+      "mode": "On Bar Close  78.6/23.6 \u2014 In-Profit OFF",
+      "n": 126,
+      "net": 29.8,
+      "pf": 1.0,
+      "wr": 35.7,
+      "mdd": 1864.9,
+      "wday": -398.0,
+      "pt_n": 112,
+      "pt_wr": 40.2
+    },
+    {
+      "mode": "Intrabar Wick 78.6/23.6 \u2014 In-Profit OFF",
+      "n": 126,
+      "net": 282.7,
+      "pf": 1.05,
+      "wr": 32.5,
+      "mdd": 1694.0,
+      "wday": -280.0,
+      "pt_n": 126,
+      "pt_wr": 32.5
+    },
+    {
+      "mode": "On Bar Close  61.8/38.2 \u2014 In-Profit ON",
+      "n": 125,
+      "net": 3383.5,
+      "pf": 1.4,
+      "wr": 42.4,
+      "mdd": 1299.3,
+      "wday": -458.0,
+      "pt_n": 50,
+      "pt_wr": 96.0
+    },
+    {
+      "mode": "Intrabar Wick 61.8/38.2 \u2014 In-Profit ON",
+      "n": 125,
+      "net": 2903.6,
+      "pf": 1.36,
+      "wr": 49.6,
+      "mdd": 1266.6,
+      "wday": -458.0,
+      "pt_n": 63,
+      "pt_wr": 98.4
+    }
+  ]
+}

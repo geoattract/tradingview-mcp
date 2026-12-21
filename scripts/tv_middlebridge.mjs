@@ -1328,35 +1328,46 @@ async function getTradingStatus() {
 // -------------------------------------------------------------
 function parseUtBotEffectiveSettings(inp) {
   if (!inp || typeof inp !== 'object') return null;
-  const rawPreset = String(inp.in_1 || '').trim();
+  // Detect V2.1 FiboTP (in_0 = utPreset string, in_1 = confirmOnClose bool) vs Legacy V2 (in_0 = bool, in_1 = utPreset string)
+  const isV21 = typeof inp.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(inp.in_0.trim());
+  const rawPreset = String(isV21 ? (inp.in_0 || '') : (inp.in_1 || '')).trim();
   const isCustom = rawPreset.toLowerCase().startsWith('custom');
   const isP1 = rawPreset.startsWith('Preset 1');
   const isP2 = rawPreset.startsWith('Preset 2');
   const isP3 = rawPreset.startsWith('Preset 3');
-  const presetLabel = isCustom ? 'Custom' : (isP1 ? 'Preset 1' : (isP2 ? 'Preset 2' : (isP3 ? 'Preset 3' : (rawPreset || 'Unknown'))));
-  const presetShort = isCustom ? 'Custom' : (isP1 ? 'P1' : (isP2 ? 'P2' : (isP3 ? 'P3' : presetLabel)));
+  const isP4 = rawPreset.startsWith('Preset 4');
+  const isAsia = isP3 || isP4;
+  const presetLabel = isCustom ? 'Custom' : (isP4 ? 'Preset 4' : (isP3 ? 'Preset 3' : (isP2 ? 'Preset 2' : (isP1 ? 'Preset 1' : (rawPreset || 'Unknown')))));
+  const presetShort = isCustom ? 'Custom' : (isP4 ? 'P4' : (isP3 ? 'P3' : (isP2 ? 'P2' : (isP1 ? 'P1' : presetLabel))));
 
-  const a = isCustom ? Number(inp.in_2) : (isP1 ? 1.7 : (isP2 ? 2.0 : (isP3 ? 2.5 : Number(inp.in_2))));
-  const decoupled = isCustom ? Boolean(inp.in_3) : isP3;
-  const exitA = isCustom ? (decoupled ? Number(inp.in_4) : a) : (isP3 ? 3.0 : a);
-  const c = isCustom ? Number(inp.in_5) : (isP3 ? 10 : 14);
-  const trend = isCustom ? String(inp.in_6 || 'None') : 'None';
-  const adx = isCustom ? Number(inp.in_7 || 0) : (isP3 ? 0 : 20);
-  const ohlc4 = isCustom ? Boolean(inp.in_9) : false;
-  const confirmOnClose = inp.in_0 !== false;
-  const earlyOffset = inp.in_32 !== undefined ? Number(inp.in_32) : null;
-  const earlyProx = inp.in_33 !== undefined ? Number(inp.in_33) : null;
-  const earlyOneShot = inp.in_34 !== false;
-  const preCloseSec = inp.in_43 !== undefined ? Number(inp.in_43) : null;
+  const a = isCustom ? Number(inp.in_2) : (isP1 ? 1.7 : (isP2 ? 2.0 : (isAsia ? 2.5 : Number(inp.in_2))));
+  const decoupled = isCustom ? Boolean(isV21 ? inp.in_4 : inp.in_3) : isAsia;
+  const exitA = isCustom ? (decoupled ? Number(isV21 ? inp.in_5 : inp.in_4) : a) : (isAsia ? 3.0 : a);
+  const c = isCustom ? Number(isV21 ? inp.in_3 : inp.in_5) : (isAsia ? 10 : 14);
+  const trend = isCustom ? String(inp.in_6 || 'None') : (isP4 ? 'Ichimoku Tenkan/Kijun' : 'None');
+  const adx = isCustom ? Number(isV21 ? (inp.in_9 || 0) : (inp.in_7 || 0)) : (isAsia ? 0 : 20);
+  const ohlc4 = isCustom ? Boolean(isV21 ? inp.in_11 : inp.in_9) : false;
+  const confirmOnClose = isV21 ? (inp.in_1 !== false) : (inp.in_0 !== false);
+
+  // V2.1 Fibo Early TP settings (in_16..in_19) vs Legacy V2 Early Warning (in_32..in_34)
+  const fiboTpLevel = isV21 && typeof inp.in_16 === 'string' ? inp.in_16 : null;
+  const fiboTpTiming = isV21 && typeof inp.in_17 === 'string' ? inp.in_17 : null;
+  const fiboTpOneShot = isV21 ? Boolean(inp.in_18) : null;
+  const fiboTpInProfit = isV21 ? (inp.in_19 !== false) : null;
+  const earlyOffset = !isV21 && inp.in_32 !== undefined ? Number(inp.in_32) : null;
+  const earlyProx = !isV21 && inp.in_33 !== undefined ? Number(inp.in_33) : null;
+  const earlyOneShot = !isV21 ? (inp.in_34 !== false) : null;
+  const preCloseSec = !isV21 && inp.in_43 !== undefined ? Number(inp.in_43) : null;
 
   const parts = [`a=${Number.isFinite(a) ? a : '?'}`, `c=${Number.isFinite(c) ? c : '?'}`];
   if (decoupled && Number.isFinite(exitA) && exitA !== a) parts.push(`exit=${exitA}`);
   if (ohlc4) parts.push('HA(ohlc4)');
-  if (trend && trend !== 'None') parts.push(trend);
+  if (trend && trend !== 'None') parts.push(trend === 'Ichimoku Tenkan/Kijun' ? 'TK' : trend);
   if (adx > 0) parts.push(`ADX>=${adx}`);
   const summary = `${presetShort} (${parts.join(', ')})`;
 
   return {
+    isV21,
     presetLabel,
     presetShort,
     isCustom,
@@ -1368,6 +1379,10 @@ function parseUtBotEffectiveSettings(inp) {
     adx,
     ohlc4,
     confirmOnClose,
+    fiboTpLevel,
+    fiboTpTiming,
+    fiboTpOneShot,
+    fiboTpInProfit,
     earlyOffset,
     earlyProx,
     earlyOneShot,
@@ -1533,21 +1548,30 @@ async function executeCheckAlertSync() {
     const isUt = (a.pineId && knownPineIds.has(a.pineId))
       || /ut\s*bot/i.test(comment)
       || /ut\s*bot/i.test(a.message)
-      || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [123]|Custom)/i.test(a.inputs.in_1));
+      || (a.inputs && typeof a.inputs.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_0))
+      || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1));
     if (!isUt) continue;
 
     const aRoot = extractSymbolRootHost(a.symbol);
     const shortSym = String(a.symbol || '').includes(':') ? String(a.symbol).split(':')[1] : String(a.symbol || '');
-    const condLabel = COND_LABELS[a.condId] || comment || a.name || a.condId || 'Alert';
-    const isPreClose = a.condId === 'plot_11' || a.condId === 'plot_12' || a.condId === 'plot_13' || /pre-close/i.test(comment);
-    const isEarly = a.condId === 'plot_14' || a.condId === 'plot_15' || a.condId === 'plot_16' || /early/i.test(comment);
-    const isAnyLabel = a.condId === 'plot_8' || a.condId === 'plot_9' || a.condId === 'plot_10';
     const aUt = parseUtBotEffectiveSettings(a.inputs);
+    const condLabel = comment || a.name || COND_LABELS[a.condId] || a.condId || 'Alert';
+    const isHollowTp = /hollow|fibo\s*tp|short\s*tp|long\s*tp/i.test(comment) || /hollow|fibo\s*tp/i.test(a.name || '');
+    const isPreClose = !aUt?.isV21 && (a.condId === 'plot_11' || a.condId === 'plot_12' || a.condId === 'plot_13' || /pre-close/i.test(comment));
+    const isEarly = !aUt?.isV21 && (a.condId === 'plot_14' || a.condId === 'plot_15' || a.condId === 'plot_16' || /early/i.test(comment));
+    const isAnyLabel = (!aUt?.isV21 && (a.condId === 'plot_8' || a.condId === 'plot_9' || a.condId === 'plot_10')) || /color\s*(buy|sell)/i.test(comment);
     const issues = [];
 
     // Trigger mode checks (independent of open chart tab)
     if (isPreClose && a.frequency === 'on_bar_close') {
       issues.push('Trigger is "Once Per Bar Close" — Pre-Close alerts can NEVER fire. Change to "Once Per Bar".');
+    } else if (isHollowTp && aUt?.isV21 && aUt.fiboTpTiming) {
+      const wantIntrabar = /intrabar/i.test(aUt.fiboTpTiming);
+      if (wantIntrabar && a.frequency === 'on_bar_close') {
+        issues.push('Trigger is "Once Per Bar Close" — Intrabar Live Touch requires "Once Per Bar".');
+      } else if (!wantIntrabar && a.frequency && a.frequency !== 'on_bar_close') {
+        issues.push(`Trigger is "${a.frequency}" — On Bar Close Hollow TP should use "Once Per Bar Close".`);
+      }
     } else if ((isEarly || isAnyLabel) && a.frequency && a.frequency !== 'on_bar_close') {
       issues.push(`Trigger is "${a.frequency}" — recommended "Once Per Bar Close" for zero-repaint.`);
     }
@@ -1607,6 +1631,20 @@ async function executeCheckAlertSync() {
       }
       if (aUt.confirmOnClose !== cUt.confirmOnClose) {
         issues.push(`Confirm on Close: alert=${aUt.confirmOnClose ? 'ON' : 'OFF'}, chart=${cUt.confirmOnClose ? 'ON' : 'OFF'}.`);
+      }
+      if (isHollowTp && aUt.isV21 && cUt.isV21) {
+        if (aUt.fiboTpLevel && cUt.fiboTpLevel && aUt.fiboTpLevel !== cUt.fiboTpLevel) {
+          issues.push(`Fibo Level: alert=${aUt.fiboTpLevel}, chart=${cUt.fiboTpLevel}.`);
+        }
+        if (aUt.fiboTpTiming && cUt.fiboTpTiming && aUt.fiboTpTiming !== cUt.fiboTpTiming) {
+          issues.push(`Trigger Timing: alert=${aUt.fiboTpTiming}, chart=${cUt.fiboTpTiming}.`);
+        }
+        if (aUt.fiboTpOneShot !== null && cUt.fiboTpOneShot !== null && aUt.fiboTpOneShot !== cUt.fiboTpOneShot) {
+          issues.push(`One-Shot Lock: alert=${aUt.fiboTpOneShot ? 'ON' : 'OFF'}, chart=${cUt.fiboTpOneShot ? 'ON' : 'OFF'}.`);
+        }
+        if (aUt.fiboTpInProfit !== null && cUt.fiboTpInProfit !== null && aUt.fiboTpInProfit !== cUt.fiboTpInProfit) {
+          issues.push(`In-Profit Only: alert=${aUt.fiboTpInProfit ? 'ON' : 'OFF'}, chart=${cUt.fiboTpInProfit ? 'ON' : 'OFF'}.`);
+        }
       }
       if (isEarly) {
         if (aUt.earlyOffset !== null && cUt.earlyOffset !== null && aUt.earlyOffset !== cUt.earlyOffset) {
