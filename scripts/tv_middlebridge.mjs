@@ -323,6 +323,10 @@ export function updateRuntimeConfig(patch = {}, filePath = RUNTIME_CONFIG_PATH) 
   const prevSlMode = runtimeConfig.slMode;
   const prevSlValue = runtimeConfig.slValue;
   const prevSlApplyManual = runtimeConfig.slApplyManual;
+  const prevTslEnabled = runtimeConfig.tslEnabled;
+  const prevTslTrigger = runtimeConfig.tslTriggerUsd;
+  const prevTslTrail = runtimeConfig.tslTrailUsd;
+  const prevTslStep = runtimeConfig.tslStepUsd;
 
   if (tpEnabledRaw !== undefined && tpEnabledRaw !== null && String(tpEnabledRaw).trim() !== '') {
     runtimeConfig.tpEnabled = parseBool(tpEnabledRaw);
@@ -374,13 +378,23 @@ export function updateRuntimeConfig(patch = {}, filePath = RUNTIME_CONFIG_PATH) 
     userCancelledTpPositions.clear();
   }
 
-  // If Manual Hard SL was just enabled or its mode/value changed, re-arm watcher for open positions without an SL
-  if (
+  // If Manual Hard SL OR Auto-TSL was just enabled/updated, re-arm watcher so any open position without an SL restores it
+  const slConfigChanged =
     runtimeConfig.slApplyManual &&
     runtimeConfig.slMode !== 'off' &&
     runtimeConfig.slValue > 0 &&
-    (!prevSlApplyManual || prevSlMode === 'off' || runtimeConfig.slMode !== prevSlMode || runtimeConfig.slValue !== prevSlValue)
-  ) {
+    (!prevSlApplyManual || prevSlMode === 'off' || runtimeConfig.slMode !== prevSlMode || runtimeConfig.slValue !== prevSlValue);
+
+  const tslConfigArmedOrChanged =
+    runtimeConfig.tslEnabled &&
+    runtimeConfig.tslTriggerUsd > 0 &&
+    runtimeConfig.tslTrailUsd > 0 &&
+    (!prevTslEnabled ||
+      runtimeConfig.tslTriggerUsd !== prevTslTrigger ||
+      runtimeConfig.tslTrailUsd !== prevTslTrail ||
+      runtimeConfig.tslStepUsd !== prevTslStep);
+
+  if (slConfigChanged || tslConfigArmedOrChanged) {
     processedSlPositions.clear();
     verifiedSlPositions.clear();
     userCancelledSlPositions.clear();
@@ -601,8 +615,9 @@ export function evaluateTslAndManualSlTick({
       isWorkingStopOrder(o, { posSide, symbol: pos.symbol, symbolRoot })
     ) || null;
 
-    // 1. Manual Initial Hard SL Auto-Attach
-    if (manualSlActive) {
+    // 1. Manual Initial Hard SL Auto-Attach (or Smart TSL Restore when SL is missing)
+    const canAttachMissingSl = manualSlActive || (tslActive && String(config.slMode || 'off').trim().toLowerCase() !== 'off' && Number(config.slValue) > 0);
+    if (canAttachMissingSl) {
       if (verifiedSlKeys.has(key) && !existingStop) {
         // Previously verified SL disappeared while position remained open -> user manually cancelled it
         verifiedSlKeys.delete(key);
@@ -611,15 +626,63 @@ export function evaluateTslAndManualSlTick({
         processedSlKeys.add(key);
         verifiedSlKeys.add(key);
       } else if (!processedSlKeys.has(key) && !cancelledSlKeys.has(key)) {
-        const stopPrice = calculateInitialSlPrice({
-          side: posSide,
-          basePrice: avgPrice,
-          qty: absQty,
-          slMode: config.slMode,
-          slValue: config.slValue,
-          symbol: pos.symbol,
-          specs
-        });
+        const spec = getInstrumentSpec(pos.symbol, specs);
+        const { pnlUsd: livePnlUsd } = resolvePositionUnrealizedPlUsd(pos, { specs });
+        let markPrice = null;
+        for (const mc of [pos.markPrice, pos.last, pos.marketPrice, pos.currentPrice]) {
+          if (mc !== undefined && mc !== null && String(mc).trim() !== '') {
+            const n = Number(mc);
+            if (Number.isFinite(n) && n > 0) { markPrice = n; break; }
+          }
+        }
+        if (markPrice === null && livePnlUsd !== null && Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec.pointValue > 0) {
+          const derived = avgPrice + (livePnlUsd / (absQty * spec.pointValue)) * posSide;
+          if (Number.isFinite(derived) && derived > 0) markPrice = derived;
+        }
+
+        // If TSL is active and trade already reached/exceeded Trigger, restore SL directly at TSL locked-profit price
+        let stopPrice = null;
+        let slSource = 'initial_sl';
+        if (tslActive && Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec.pointValue > 0) {
+          const wmPrev = watermarks.get(key);
+          const bestPeak = Math.max(
+            wmPrev && Number.isFinite(wmPrev.peakPnlUsd) ? wmPrev.peakPnlUsd : -Infinity,
+            livePnlUsd !== null ? livePnlUsd : -Infinity
+          );
+          const triggerUsd = Number(config.tslTriggerUsd);
+          const trailUsd = Number(config.tslTrailUsd);
+          if (Number.isFinite(bestPeak) && bestPeak >= triggerUsd) {
+            const baseLock = triggerUsd - trailUsd;
+            const step = Math.max(0, Number(config.tslStepUsd) || 0);
+            const extraSteps = step > 0
+              ? Math.floor(((bestPeak - triggerUsd) / step) + 1e-9) * step
+              : (bestPeak - triggerUsd);
+            const quantizedLockUsd = baseLock + extraSteps;
+            const lockPoints = quantizedLockUsd / (absQty * spec.pointValue);
+            const rawTslStop = posSide === 1 ? (avgPrice + lockPoints) : (avgPrice - lockPoints);
+            const tslCandidate = rawTslStop > 0 ? roundToTick(rawTslStop, spec.tick || 0.01) : null;
+            const isMarketSafe = !(Number.isFinite(markPrice) && markPrice > 0)
+              ? true
+              : (posSide === 1 ? (tslCandidate < markPrice) : (tslCandidate > markPrice));
+            if (tslCandidate !== null && tslCandidate > 0 && isMarketSafe) {
+              stopPrice = tslCandidate;
+              slSource = 'tsl_restore';
+            }
+          }
+        }
+
+        if (stopPrice === null) {
+          stopPrice = calculateInitialSlPrice({
+            side: posSide,
+            basePrice: avgPrice,
+            qty: absQty,
+            slMode: config.slMode,
+            slValue: config.slValue,
+            symbol: pos.symbol,
+            specs
+          });
+        }
+
         if (stopPrice !== null && stopPrice > 0) {
           processedSlKeys.add(key);
           initialSlActions.push({
@@ -631,6 +694,7 @@ export function evaluateTslAndManualSlTick({
             qty: absQty,
             avgPrice,
             stopPrice,
+            slSource,
             slMode: String(config.slMode || 'usd').trim().toLowerCase(),
             slValue: Number(config.slValue)
           });
@@ -3728,7 +3792,39 @@ const server = http.createServer(async (req, res) => {
       const contracts = parseFiniteNum(contractsParam);
       const all = payload.all === true || String(payload.all).toLowerCase() === 'true' || action === 'flatten_all' || url.searchParams.get('all') === 'true';
 
-      if (action === 'sync_config') {
+      if (action === 'restore_sl') {
+        const reqSym = String(symbol || '').toUpperCase().trim();
+        const reqRoot = extractSymbolRootHost(reqSym);
+        const clearMatching = (setObj) => {
+          if (!reqSym && !reqRoot) {
+            setObj.clear();
+            return;
+          }
+          for (const k of Array.from(setObj)) {
+            const kUpper = String(k).toUpperCase();
+            if ((reqSym && kUpper.includes(reqSym)) || (reqRoot && kUpper.startsWith(reqRoot + '|'))) {
+              setObj.delete(k);
+            }
+          }
+        };
+        clearMatching(processedSlPositions);
+        clearMatching(verifiedSlPositions);
+        clearMatching(userCancelledSlPositions);
+
+        // Wait briefly if a watcher tick is already in progress, then run an immediate restore tick
+        const waitStart = Date.now();
+        while (tpWatcherBusy && (Date.now() - waitStart) < 2500) {
+          await new Promise(r => setTimeout(r, 150));
+        }
+        await runManualTpWatcherTick();
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          actionTaken: 'sl_restored',
+          symbol: symbol || 'ALL',
+          message: `Stop Loss restore executed for ${symbol || 'all open positions'}`
+        }));
+      } else if (action === 'sync_config') {
         const prevTpEnabled = runtimeConfig.tpEnabled;
         const prevTpUsd = runtimeConfig.tpUsd;
         const updated = updateRuntimeConfig({
