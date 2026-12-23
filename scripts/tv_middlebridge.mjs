@@ -126,7 +126,7 @@ function recordOpenPositionsSnapshot(positions = []) {
       const fallbackExit = (prev && prev.tpPrice > 0 && prev.unrealizedPl !== null && prev.unrealizedPl > 0)
         ? prev.tpPrice
         : (prev && prev.markPrice > 0 ? prev.markPrice : (prev && prev.avgPrice > 0 ? prev.avgPrice : 0));
-      if (prev && fallbackExit > 0 && (nowMs - prev.seenAt) <= 120_000) {
+      if (prev && fallbackExit > 0 && (nowMs - prev.seenAt) <= 120_000 && (nowMs - startTime) >= 15_000) {
         syntheticClosedFills.unshift({
           id: `last_seen:${sym}:${nowMs}`,
           symbol: prev.symbol,
@@ -2908,19 +2908,51 @@ async function runManualTpWatcherTick() {
       const broker = bc ? bc._activeBroker : null;
       if (!broker) return { brokerConnected: false, positions: [], orders: [] };
 
+      function extractRoot(s) {
+        if (!s) return "";
+        let str = String(s).toUpperCase().trim();
+        if (str.includes(":")) str = str.split(":")[1];
+        str = str.replace(/[0-9]?!+$/, "");
+        str = str.replace(/[FGHJKMNQUVXZ]\\d{1,4}$/, "");
+        return str;
+      }
+
+      let chartSymbol = "";
+      let chartLastPrice = null;
+      try {
+        const chartWidget = window.TradingViewApi && window.TradingViewApi._activeChartWidgetWV && window.TradingViewApi._activeChartWidgetWV.value();
+        if (chartWidget) {
+          chartSymbol = chartWidget.symbol() || "";
+          const bars = chartWidget._chartWidget && chartWidget._chartWidget.model().mainSeries().bars();
+          const lastBar = bars && bars.last();
+          if (lastBar && lastBar.value && Number.isFinite(Number(lastBar.value[4])) && Number(lastBar.value[4]) > 0) {
+            chartLastPrice = Number(lastBar.value[4]);
+          }
+        }
+      } catch (e) {}
+      const chartRoot = extractRoot(chartSymbol);
+
       const positions = typeof broker.positions === 'function' ? ((await broker.positions()) || []) : [];
       const orders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
       return {
         brokerConnected: true,
-        positions: positions.map(p => ({
-          id: p.id,
-          symbol: p.symbol,
-          side: p.side,
-          qty: p.qty,
-          avgPrice: p.avgPrice,
-          last: p.last ?? p.marketPrice ?? null,
-          unrealizedPl: p.unrealizedPl ?? p.pl ?? p.profit ?? null
-        })),
+        positions: positions.map(p => {
+          const pRoot = extractRoot(p.symbol);
+          const rawMark = Number(p.last ?? p.marketPrice ?? p.currentPrice ?? p.bid ?? p.ask);
+          const markPrice = (Number.isFinite(rawMark) && rawMark > 0)
+            ? rawMark
+            : (pRoot && pRoot === chartRoot && chartLastPrice ? chartLastPrice : null);
+          return {
+            id: p.id,
+            symbol: p.symbol,
+            side: p.side,
+            qty: p.qty,
+            avgPrice: p.avgPrice,
+            last: markPrice,
+            markPrice: markPrice,
+            unrealizedPl: p.unrealizedPl ?? p.pl ?? p.profit ?? null
+          };
+        }),
         orders: orders.map(o => ({
           id: o.id,
           symbol: o.symbol,
