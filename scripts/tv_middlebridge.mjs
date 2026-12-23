@@ -19,16 +19,976 @@
  */
 
 import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
 import CDP from 'chrome-remote-interface';
 
 // -------------------------------------------------------------
-// Configuration
+// Configuration & Runtime State
 // -------------------------------------------------------------
 const PORT = Number(process.env.BRIDGE_PORT) || 3000;
 const AUTH_SECRET = process.env.BRIDGE_SECRET || 'melvin_trading_secure';
 const CDP_HOST = process.env.TV_CDP_HOST || '127.0.0.1';
 const CDP_PORT = Number(process.env.TV_CDP_PORT) || 9222;
+const RUNTIME_CONFIG_PATH = path.join(os.homedir(), '.tv_bridge_runtime_config.json');
+const TSL_STATE_PATH = path.join(os.homedir(), '.tv_bridge_tsl_state.json');
+
+export const INSTRUMENT_SPECS = {
+  MGC: { pointValue: 10, tick: 0.1 },
+  GC:  { pointValue: 100, tick: 0.1 },
+  MNQ: { pointValue: 2, tick: 0.25 },
+  NQ:  { pointValue: 20, tick: 0.25 },
+  MES: { pointValue: 5, tick: 0.25 },
+  ES:  { pointValue: 50, tick: 0.25 },
+  MYM: { pointValue: 0.5, tick: 1.0 },
+  YM:  { pointValue: 5, tick: 1.0 },
+  M2K: { pointValue: 5, tick: 0.1 },
+  MCL: { pointValue: 100, tick: 0.01 }
+};
+
+export function getInstrumentSpec(symbol, specs = INSTRUMENT_SPECS) {
+  const root = extractSymbolRootHost(symbol);
+  if (root && specs && specs[root]) {
+    return specs[root];
+  }
+  return { pointValue: 1, tick: 0.01 };
+}
+
+let runtimeConfig = {
+  tpEnabled: false,
+  tpUsd: 100,
+  tpApplyManual: true,
+  hollowExitInProfitOnly: false,
+  slMode: 'usd',
+  slValue: 200,
+  slApplyManual: true,
+  tslEnabled: false,
+  tslTriggerUsd: 100,
+  tslTrailUsd: 50,
+  tslStepUsd: 25,
+  synced: false,
+  updatedAt: null
+};
+
+const processedTpPositions = new Set();
+const verifiedTpPositions = new Set();
+const userCancelledTpPositions = new Set();
+const processedSlPositions = new Set();
+const verifiedSlPositions = new Set();
+const userCancelledSlPositions = new Set();
+const tslWatermarks = new Map(); // positionKey -> { peakPnlUsd, armed, lastLockedPnlUsd, lastSlPrice, modifications, symbol, symbolRoot, posSide, qty, avgPrice, updatedAt }
+const lastSeenOpenPositions = new Map(); // symbol -> { symbol, side, qty, avgPrice, markPrice, unrealizedPl, seenAt }
+const syntheticClosedFills = []; // fallback fills when broker executions() lags/stalls (e.g. IBKR Paper)
+let entryInFlight = 0;
+
+function recordOpenPositionsSnapshot(positions = []) {
+  const nowMs = Date.now();
+  const currentSymbols = new Set();
+  for (const p of (positions || [])) {
+    if (!p || !p.symbol || !(Math.abs(Number(p.qty) || 0) > 0)) continue;
+    const sym = String(p.symbol).toUpperCase().trim();
+    currentSymbols.add(sym);
+    const sideNum = Number(p.side) === -1 ? -1 : 1;
+    const qtyNum = Math.abs(Number(p.qty) || 1);
+    const avgNum = Number(p.avgPrice) || 0;
+    const plNum = (p.unrealizedPl !== undefined && p.unrealizedPl !== null && String(p.unrealizedPl).trim() !== '' && Number.isFinite(Number(p.unrealizedPl)))
+      ? Number(p.unrealizedPl)
+      : null;
+    let mark = Number(p.markPrice ?? p.last ?? p.marketPrice ?? 0);
+    // Back-calculate exact markPrice from broker unrealizedPl when broker omits p.last (e.g. IBKR)
+    if (!(Number.isFinite(mark) && mark > 0) && avgNum > 0 && plNum !== null) {
+      const spec = getInstrumentSpec(p.symbol);
+      if (spec && spec.pointValue > 0) {
+        const derived = avgNum + (plNum / (qtyNum * spec.pointValue)) * sideNum;
+        const rounded = roundToTick(derived, spec.tick || 0.01);
+        if (rounded !== null && rounded > 0) mark = rounded;
+      }
+    }
+    const prev = lastSeenOpenPositions.get(sym);
+    lastSeenOpenPositions.set(sym, {
+      symbol: p.symbol,
+      side: sideNum,
+      qty: qtyNum,
+      avgPrice: avgNum || (prev ? prev.avgPrice : 0),
+      markPrice: Number.isFinite(mark) && mark > 0 ? mark : (prev ? prev.markPrice : 0),
+      unrealizedPl: plNum !== null ? plNum : (prev ? prev.unrealizedPl : null),
+      tpPrice: prev ? prev.tpPrice : null,
+      slPrice: prev ? prev.slPrice : null,
+      seenAt: nowMs
+    });
+  }
+  for (const [sym, prev] of Array.from(lastSeenOpenPositions.entries())) {
+    if (!currentSymbols.has(sym)) {
+      lastSeenOpenPositions.delete(sym);
+      const fallbackExit = (prev && prev.tpPrice > 0 && prev.unrealizedPl !== null && prev.unrealizedPl > 0)
+        ? prev.tpPrice
+        : (prev && prev.markPrice > 0 ? prev.markPrice : (prev && prev.avgPrice > 0 ? prev.avgPrice : 0));
+      if (prev && fallbackExit > 0 && (nowMs - prev.seenAt) <= 120_000) {
+        syntheticClosedFills.unshift({
+          id: `last_seen:${sym}:${nowMs}`,
+          symbol: prev.symbol,
+          side: -prev.side,
+          type: (prev.tpPrice > 0 && fallbackExit === prev.tpPrice) ? 1 : 2,
+          qty: prev.qty,
+          avgPrice: fallbackExit,
+          stopPrice: null,
+          status: 2,
+          updateTime: nowMs
+        });
+        if (syntheticClosedFills.length > 15) syntheticClosedFills.length = 15;
+      }
+    }
+  }
+}
+
+function mergeSyntheticClosedFills(realClosedOrders = []) {
+  const nowMs = Date.now();
+  while (syntheticClosedFills.length > 0 && (nowMs - syntheticClosedFills[syntheticClosedFills.length - 1].updateTime) > 600_000) {
+    syntheticClosedFills.pop();
+  }
+  const merged = Array.isArray(realClosedOrders) ? [...realClosedOrders] : [];
+  for (const synth of syntheticClosedFills) {
+    const hasRealMatch = merged.some(o =>
+      String(o.symbol || '').toUpperCase() === String(synth.symbol || '').toUpperCase() &&
+      Number(o.side) === Number(synth.side) &&
+      Math.abs((Number(o.updateTime) || 0) - synth.updateTime) <= 60_000
+    );
+    if (!hasRealMatch) merged.push(synth);
+  }
+  return merged
+    .sort((a, b) => (Number(b.updateTime) || 0) - (Number(a.updateTime) || 0))
+    .slice(0, 15);
+}
+let tpWatcherBusy = false;
+let tpWatcherInterval = null;
+let lastTpWatcherErrorLog = null;
+let lastTslWatcherErrorLog = null;
+const tpWatcherState = {
+  lastCheckAt: null,
+  lastAttachedAt: null,
+  lastFlattenAt: null,
+  lastError: null
+};
+const tslWatcherState = {
+  lastCheckAt: null,
+  lastModifyAt: null,
+  lastSlAttachedAt: null,
+  lastError: null
+};
+
+function normalizeSlMode(val) {
+  if (val === undefined || val === null) return null;
+  const s = String(val).trim().toLowerCase();
+  if (s === 'usd' || s === 'points' || s === 'off') return s;
+  return null;
+}
+
+export function loadTslStateFromDisk(filePath = TSL_STATE_PATH, targetMap = tslWatermarks) {
+  try {
+    if (!fs.existsSync(filePath)) return targetMap;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = JSON.parse(raw);
+    const entriesObj = (parsed && typeof parsed === 'object' && parsed.watermarks && typeof parsed.watermarks === 'object')
+      ? parsed.watermarks
+      : parsed;
+    if (entriesObj && typeof entriesObj === 'object') {
+      targetMap.clear();
+      for (const [k, v] of Object.entries(entriesObj)) {
+        if (!v || typeof v !== 'object') continue;
+        const peak = Number(v.peakPnlUsd);
+        targetMap.set(k, {
+          peakPnlUsd: Number.isFinite(peak) ? peak : -Infinity,
+          armed: Boolean(v.armed),
+          lastLockedPnlUsd: Number.isFinite(Number(v.lastLockedPnlUsd)) ? Number(v.lastLockedPnlUsd) : null,
+          lastSlPrice: Number.isFinite(Number(v.lastSlPrice)) ? Number(v.lastSlPrice) : null,
+          modifications: Number.isFinite(Number(v.modifications)) ? Math.max(0, Number(v.modifications)) : 0,
+          symbol: v.symbol ?? '',
+          symbolRoot: v.symbolRoot ?? extractSymbolRootHost(v.symbol),
+          posSide: Number(v.posSide) === -1 ? -1 : 1,
+          qty: Math.abs(Number(v.qty) || 0),
+          avgPrice: Number.isFinite(Number(v.avgPrice)) ? Number(v.avgPrice) : 0,
+          updatedAt: v.updatedAt ?? null
+        });
+      }
+    }
+  } catch (err) {
+    console.warn(`⚠️ Could not load TSL state from ${filePath}: ${err.message}`);
+  }
+  return targetMap;
+}
+
+export function saveTslStateToDisk(watermarks = tslWatermarks, filePath = TSL_STATE_PATH) {
+  try {
+    const obj = {};
+    if (watermarks instanceof Map) {
+      for (const [k, v] of watermarks.entries()) {
+        if (!v || typeof v !== 'object') continue;
+        obj[k] = {
+          ...v,
+          peakPnlUsd: Number.isFinite(Number(v.peakPnlUsd)) ? Number(v.peakPnlUsd) : null
+        };
+      }
+    } else if (watermarks && typeof watermarks === 'object') {
+      Object.assign(obj, watermarks);
+    }
+    const payload = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      watermarks: obj
+    };
+    const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}`;
+    fs.writeFileSync(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
+    fs.renameSync(tmpPath, filePath);
+    return true;
+  } catch (err) {
+    console.warn(`⚠️ Could not persist TSL state to ${filePath}: ${err.message}`);
+    return false;
+  }
+}
+
+export function loadRuntimeConfigFromDisk(filePath = RUNTIME_CONFIG_PATH) {
+  try {
+    if (!fs.existsSync(filePath)) return { ...runtimeConfig };
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      const slModeNorm = normalizeSlMode(parsed.slMode ?? parsed.sl_mode);
+      const slValueRaw = parsed.slValue ?? parsed.sl_value;
+      const slApplyManualRaw = parsed.slApplyManual ?? parsed.sl_apply_manual;
+      const tslEnabledRaw = parsed.tslEnabled ?? parsed.tsl_enabled;
+      const tslTriggerRaw = parsed.tslTriggerUsd ?? parsed.tsl_trigger_usd;
+      const tslTrailRaw = parsed.tslTrailUsd ?? parsed.tsl_trail_usd;
+      const tslStepRaw = parsed.tslStepUsd ?? parsed.tsl_step_usd;
+
+      runtimeConfig = {
+        ...runtimeConfig,
+        ...(parsed.tpEnabled !== undefined ? { tpEnabled: Boolean(parsed.tpEnabled) } : {}),
+        ...(parsed.tpUsd !== undefined && Number.isFinite(Number(parsed.tpUsd)) ? { tpUsd: Math.max(0, Number(parsed.tpUsd)) } : {}),
+        ...(parsed.tpApplyManual !== undefined ? { tpApplyManual: Boolean(parsed.tpApplyManual) } : {}),
+        ...(parsed.hollowExitInProfitOnly !== undefined ? { hollowExitInProfitOnly: Boolean(parsed.hollowExitInProfitOnly) } : {}),
+        ...(slModeNorm !== null ? { slMode: slModeNorm } : {}),
+        ...(slValueRaw !== undefined && Number.isFinite(Number(slValueRaw)) ? { slValue: Math.max(0, Number(slValueRaw)) } : {}),
+        ...(slApplyManualRaw !== undefined ? { slApplyManual: Boolean(slApplyManualRaw) } : {}),
+        ...(tslEnabledRaw !== undefined ? { tslEnabled: Boolean(tslEnabledRaw) } : {}),
+        ...(tslTriggerRaw !== undefined && Number.isFinite(Number(tslTriggerRaw)) ? { tslTriggerUsd: Math.max(0, Number(tslTriggerRaw)) } : {}),
+        ...(tslTrailRaw !== undefined && Number.isFinite(Number(tslTrailRaw)) ? { tslTrailUsd: Math.max(0, Number(tslTrailRaw)) } : {}),
+        ...(tslStepRaw !== undefined && Number.isFinite(Number(tslStepRaw)) ? { tslStepUsd: Math.max(0, Number(tslStepRaw)) } : {}),
+        updatedAt: parsed.updatedAt ?? runtimeConfig.updatedAt,
+        synced: true
+      };
+    }
+  } catch (err) {
+    console.warn(`⚠️ Could not load runtime config from ${filePath}: ${err.message}`);
+  }
+  return { ...runtimeConfig };
+}
+
+export function saveRuntimeConfigToDisk(cfg = runtimeConfig, filePath = RUNTIME_CONFIG_PATH) {
+  try {
+    const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}`;
+    fs.writeFileSync(tmpPath, JSON.stringify(cfg, null, 2), 'utf8');
+    fs.renameSync(tmpPath, filePath);
+    return true;
+  } catch (err) {
+    console.warn(`⚠️ Could not persist runtime config to ${filePath}: ${err.message}`);
+    return false;
+  }
+}
+
+export function updateRuntimeConfig(patch = {}, filePath = RUNTIME_CONFIG_PATH) {
+  const parseBool = (val) => {
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'number') return val !== 0;
+    const s = String(val).trim().toLowerCase();
+    return s === 'true' || s === '1' || s === 'yes' || s === 'on';
+  };
+  const tpEnabledRaw = patch.tpEnabled ?? patch.tp_enabled;
+  const tpUsdRaw = patch.tpUsd ?? patch.tp_usd;
+  const tpApplyManualRaw = patch.tpApplyManual ?? patch.tp_apply_manual;
+  const hollowGuardRaw = patch.hollowExitInProfitOnly ?? patch.hollow_exit_in_profit_only;
+  const slModeRaw = patch.slMode ?? patch.sl_mode;
+  const slValueRaw = patch.slValue ?? patch.sl_value;
+  const slApplyManualRaw = patch.slApplyManual ?? patch.sl_apply_manual;
+  const tslEnabledRaw = patch.tslEnabled ?? patch.tsl_enabled;
+  const tslTriggerRaw = patch.tslTriggerUsd ?? patch.tsl_trigger_usd;
+  const tslTrailRaw = patch.tslTrailUsd ?? patch.tsl_trail_usd;
+  const tslStepRaw = patch.tslStepUsd ?? patch.tsl_step_usd;
+
+  const prevTpEnabled = runtimeConfig.tpEnabled;
+  const prevTpUsd = runtimeConfig.tpUsd;
+  const prevTpApplyManual = runtimeConfig.tpApplyManual;
+  const prevSlMode = runtimeConfig.slMode;
+  const prevSlValue = runtimeConfig.slValue;
+  const prevSlApplyManual = runtimeConfig.slApplyManual;
+
+  if (tpEnabledRaw !== undefined && tpEnabledRaw !== null && String(tpEnabledRaw).trim() !== '') {
+    runtimeConfig.tpEnabled = parseBool(tpEnabledRaw);
+  }
+  if (tpUsdRaw !== undefined && tpUsdRaw !== null && String(tpUsdRaw).trim() !== '') {
+    const n = Number(tpUsdRaw);
+    if (Number.isFinite(n) && n >= 0) runtimeConfig.tpUsd = n;
+  }
+  if (tpApplyManualRaw !== undefined && tpApplyManualRaw !== null && String(tpApplyManualRaw).trim() !== '') {
+    runtimeConfig.tpApplyManual = parseBool(tpApplyManualRaw);
+  }
+  if (hollowGuardRaw !== undefined && hollowGuardRaw !== null && String(hollowGuardRaw).trim() !== '') {
+    runtimeConfig.hollowExitInProfitOnly = parseBool(hollowGuardRaw);
+  }
+  if (slModeRaw !== undefined && slModeRaw !== null && String(slModeRaw).trim() !== '') {
+    const norm = normalizeSlMode(slModeRaw);
+    if (norm !== null) runtimeConfig.slMode = norm;
+  }
+  if (slValueRaw !== undefined && slValueRaw !== null && String(slValueRaw).trim() !== '') {
+    const n = Number(slValueRaw);
+    if (Number.isFinite(n) && n >= 0) runtimeConfig.slValue = n;
+  }
+  if (slApplyManualRaw !== undefined && slApplyManualRaw !== null && String(slApplyManualRaw).trim() !== '') {
+    runtimeConfig.slApplyManual = parseBool(slApplyManualRaw);
+  }
+  if (tslEnabledRaw !== undefined && tslEnabledRaw !== null && String(tslEnabledRaw).trim() !== '') {
+    runtimeConfig.tslEnabled = parseBool(tslEnabledRaw);
+  }
+  if (tslTriggerRaw !== undefined && tslTriggerRaw !== null && String(tslTriggerRaw).trim() !== '') {
+    const n = Number(tslTriggerRaw);
+    if (Number.isFinite(n) && n >= 0) runtimeConfig.tslTriggerUsd = n;
+  }
+  if (tslTrailRaw !== undefined && tslTrailRaw !== null && String(tslTrailRaw).trim() !== '') {
+    const n = Number(tslTrailRaw);
+    if (Number.isFinite(n) && n >= 0) runtimeConfig.tslTrailUsd = n;
+  }
+  if (tslStepRaw !== undefined && tslStepRaw !== null && String(tslStepRaw).trim() !== '') {
+    const n = Number(tslStepRaw);
+    if (Number.isFinite(n) && n >= 0) runtimeConfig.tslStepUsd = n;
+  }
+
+  // If Hard TP was just enabled or its target USD changed, re-arm watcher for any open positions
+  if (
+    runtimeConfig.tpEnabled &&
+    (!prevTpEnabled || runtimeConfig.tpUsd !== prevTpUsd || (!prevTpApplyManual && runtimeConfig.tpApplyManual))
+  ) {
+    processedTpPositions.clear();
+    verifiedTpPositions.clear();
+    userCancelledTpPositions.clear();
+  }
+
+  // If Manual Hard SL was just enabled or its mode/value changed, re-arm watcher for open positions without an SL
+  if (
+    runtimeConfig.slApplyManual &&
+    runtimeConfig.slMode !== 'off' &&
+    runtimeConfig.slValue > 0 &&
+    (!prevSlApplyManual || prevSlMode === 'off' || runtimeConfig.slMode !== prevSlMode || runtimeConfig.slValue !== prevSlValue)
+  ) {
+    processedSlPositions.clear();
+    verifiedSlPositions.clear();
+    userCancelledSlPositions.clear();
+  }
+
+  runtimeConfig.synced = true;
+  runtimeConfig.updatedAt = new Date().toISOString();
+  saveRuntimeConfigToDisk(runtimeConfig, filePath);
+  return { ...runtimeConfig };
+}
+
+export function getRuntimeConfig() {
+  return { ...runtimeConfig };
+}
+
+// -------------------------------------------------------------
+// Pure Helpers: Tick Rounding, TP Math, Position Keys, Guards
+// -------------------------------------------------------------
+export function roundToTick(price, tick = 0.01) {
+  const p = Number(price);
+  const t = Number(tick) || 0.01;
+  if (!Number.isFinite(p) || t <= 0) return null;
+  const decimals = (String(t).split('.')[1] || '').length;
+  return Number((Math.round(p / t) * t).toFixed(decimals));
+}
+
+export function resolveEffectiveTpUsd(tpUsd = null, cfg = runtimeConfig) {
+  if (tpUsd !== null && tpUsd !== undefined && String(tpUsd).trim() !== '') {
+    const n = Number(tpUsd);
+    if (Number.isFinite(n)) return Math.max(0, n);
+  }
+  if (cfg && cfg.tpEnabled && Number(cfg.tpUsd) > 0) {
+    return Number(cfg.tpUsd);
+  }
+  return 0;
+}
+
+export function calculateTpPrice({ side, basePrice, qty = 1, tpUsd = 0, spec = null, symbol = null, specs = INSTRUMENT_SPECS }) {
+  const reqSide = Number(side) === -1 ? -1 : 1;
+  const base = Number(basePrice);
+  const absQty = Math.abs(Number(qty) || 0);
+  const usd = Number(tpUsd);
+  const resolvedSpec = spec || (symbol ? specs[extractSymbolRootHost(symbol)] : null);
+
+  if (!Number.isFinite(base) || base <= 0) return null;
+  if (!Number.isFinite(absQty) || absQty <= 0) return null;
+  if (!Number.isFinite(usd) || usd <= 0) return null;
+  if (!resolvedSpec || !(Number(resolvedSpec.pointValue) > 0)) return null;
+
+  const tpPoints = usd / (absQty * resolvedSpec.pointValue);
+  const rawTp = reqSide === 1 ? (base + tpPoints) : (base - tpPoints);
+  if (!Number.isFinite(rawTp) || rawTp <= 0) return null;
+  return roundToTick(rawTp, resolvedSpec.tick || 0.01);
+}
+
+export function buildPositionKey({ symbolRoot = '', symbol = '', side = 1, qty = 0, avgPrice = 0 }) {
+  const root = symbolRoot || extractSymbolRootHost(symbol);
+  const actualSymbol = String(symbol || '').trim();
+  const posSide = Number(side) === -1 ? -1 : 1;
+  const absQty = Math.abs(Number(qty) || 0);
+  const avg = Number.isFinite(Number(avgPrice)) ? Number(avgPrice).toFixed(4) : '0.0000';
+  return `${root}|${actualSymbol}|${posSide}|${absQty}|${avg}`;
+}
+
+export function isWorkingLimitTpOrder(order, { posSide, symbol = '', symbolRoot = '' }) {
+  if (!order || typeof order !== 'object') return false;
+  const isWorking = order.status === 6 || order.status === 3 || String(order.status || '').toLowerCase() === 'working';
+  const isLimit = Number(order.type) === 1;
+  const isOppSide = Number(order.side) === -posSide;
+  if (!isWorking || !isLimit || !isOppSide) return false;
+  const oSym = String(order.symbol || '').toUpperCase().trim();
+  const oRoot = extractSymbolRootHost(order.symbol);
+  const targetSym = String(symbol || '').toUpperCase().trim();
+  const targetRoot = symbolRoot || extractSymbolRootHost(symbol);
+  if (targetSym && oSym && oSym === targetSym) return true;
+  if (targetRoot && oRoot && oRoot === targetRoot) return true;
+  return !targetSym && !targetRoot;
+}
+
+export function isWorkingStopOrder(order, { posSide, symbol = '', symbolRoot = '' } = {}) {
+  if (!order || typeof order !== 'object') return false;
+  const isWorking = order.status === 6 || order.status === 3 || String(order.status || '').toLowerCase() === 'working';
+  const orderType = Number(order.type);
+  const isStop = orderType === 3 || orderType === 4 || (Number(order.stopPrice) > 0 && orderType !== 1);
+  const isOppSide = Number(order.side) === -posSide;
+  if (!isWorking || !isStop || !isOppSide) return false;
+  const oSym = String(order.symbol || '').toUpperCase().trim();
+  const oRoot = extractSymbolRootHost(order.symbol);
+  const targetSym = String(symbol || '').toUpperCase().trim();
+  const targetRoot = symbolRoot || extractSymbolRootHost(symbol);
+  if (targetSym && oSym && oSym === targetSym) return true;
+  if (targetRoot && oRoot && oRoot === targetRoot) return true;
+  return !targetSym && !targetRoot;
+}
+
+export function calculateInitialSlPrice({
+  side,
+  basePrice,
+  qty = 1,
+  slMode = 'usd',
+  slValue = 0,
+  symbol = '',
+  spec = null,
+  specs = INSTRUMENT_SPECS
+} = {}) {
+  const mode = String(slMode || 'off').trim().toLowerCase();
+  if (mode === 'off') return null;
+
+  const val = Number(slValue);
+  if (!Number.isFinite(val) || val <= 0) return null;
+
+  const reqSide = Number(side) === -1 ? -1 : 1;
+  const base = Number(basePrice);
+  const absQty = Math.abs(Number(qty) || 0);
+  if (!Number.isFinite(base) || base <= 0) return null;
+  if (!Number.isFinite(absQty) || absQty <= 0) return null;
+
+  const resolvedSpec = spec || getInstrumentSpec(symbol, specs);
+  if (!resolvedSpec || !(Number(resolvedSpec.pointValue) > 0)) return null;
+
+  let slPoints = 0;
+  if (mode === 'points') {
+    slPoints = val;
+  } else if (mode === 'usd') {
+    slPoints = val / (absQty * resolvedSpec.pointValue);
+  } else {
+    return null;
+  }
+
+  const rawStop = reqSide === 1 ? (base - slPoints) : (base + slPoints);
+  if (!Number.isFinite(rawStop) || rawStop <= 0) return null;
+  return roundToTick(rawStop, resolvedSpec.tick || 0.01);
+}
+
+export function evaluateTslAndManualSlTick({
+  positions = [],
+  orders = [],
+  config = runtimeConfig,
+  watermarks = tslWatermarks,
+  processedSlKeys = processedSlPositions,
+  verifiedSlKeys = verifiedSlPositions,
+  cancelledSlKeys = userCancelledSlPositions,
+  entryInFlightCount = entryInFlight,
+  specs = INSTRUMENT_SPECS
+} = {}) {
+  const manualSlActive = Boolean(
+    config &&
+    config.slApplyManual &&
+    String(config.slMode || 'off').trim().toLowerCase() !== 'off' &&
+    Number(config.slValue) > 0
+  );
+  const tslActive = Boolean(
+    config &&
+    config.tslEnabled &&
+    Number(config.tslTriggerUsd) > 0 &&
+    Number(config.tslTrailUsd) > 0
+  );
+
+  if ((!manualSlActive && !tslActive) || entryInFlightCount > 0) {
+    return {
+      active: false,
+      manualSlActive: false,
+      tslActive: false,
+      initialSlActions: [],
+      tslModifyActions: [],
+      prunedKeys: [],
+      watermarkDirty: false
+    };
+  }
+
+  const activePositions = (positions || []).filter(p => p && Math.abs(Number(p.qty) || 0) > 0);
+  const openKeys = new Set();
+  const posEntries = activePositions.map(pos => {
+    const symbolRoot = extractSymbolRootHost(pos.symbol);
+    const posSide = Number(pos.side) === -1 ? -1 : 1;
+    const absQty = Math.abs(Number(pos.qty) || 0);
+    const avgPrice = Number(pos.avgPrice);
+    const key = buildPositionKey({ symbolRoot, symbol: pos.symbol, side: posSide, qty: absQty, avgPrice });
+    openKeys.add(key);
+    return { pos, symbolRoot, posSide, absQty, avgPrice, key };
+  });
+
+  const prunedSet = new Set();
+  let watermarkDirty = false;
+  for (const existingKey of Array.from(watermarks.keys())) {
+    if (!openKeys.has(existingKey)) {
+      watermarks.delete(existingKey);
+      prunedSet.add(existingKey);
+      watermarkDirty = true;
+    }
+  }
+  for (const existingKey of Array.from(processedSlKeys)) {
+    if (!openKeys.has(existingKey)) {
+      processedSlKeys.delete(existingKey);
+      prunedSet.add(existingKey);
+    }
+  }
+  for (const existingKey of Array.from(verifiedSlKeys)) {
+    if (!openKeys.has(existingKey)) {
+      verifiedSlKeys.delete(existingKey);
+      prunedSet.add(existingKey);
+    }
+  }
+  for (const existingKey of Array.from(cancelledSlKeys)) {
+    if (!openKeys.has(existingKey)) {
+      cancelledSlKeys.delete(existingKey);
+      prunedSet.add(existingKey);
+    }
+  }
+
+  const initialSlActions = [];
+  const tslModifyActions = [];
+  const nowIso = new Date().toISOString();
+
+  for (const entry of posEntries) {
+    const { pos, symbolRoot, posSide, absQty, avgPrice, key } = entry;
+    const existingStop = (orders || []).find(o =>
+      isWorkingStopOrder(o, { posSide, symbol: pos.symbol, symbolRoot })
+    ) || null;
+
+    // 1. Manual Initial Hard SL Auto-Attach
+    if (manualSlActive) {
+      if (verifiedSlKeys.has(key) && !existingStop) {
+        // Previously verified SL disappeared while position remained open -> user manually cancelled it
+        verifiedSlKeys.delete(key);
+        cancelledSlKeys.add(key);
+      } else if (existingStop) {
+        processedSlKeys.add(key);
+        verifiedSlKeys.add(key);
+      } else if (!processedSlKeys.has(key) && !cancelledSlKeys.has(key)) {
+        const stopPrice = calculateInitialSlPrice({
+          side: posSide,
+          basePrice: avgPrice,
+          qty: absQty,
+          slMode: config.slMode,
+          slValue: config.slValue,
+          symbol: pos.symbol,
+          specs
+        });
+        if (stopPrice !== null && stopPrice > 0) {
+          processedSlKeys.add(key);
+          initialSlActions.push({
+            key,
+            symbol: pos.symbol,
+            symbolRoot,
+            posSide,
+            orderSide: -posSide,
+            qty: absQty,
+            avgPrice,
+            stopPrice,
+            slMode: String(config.slMode || 'usd').trim().toLowerCase(),
+            slValue: Number(config.slValue)
+          });
+        } else if (Number.isFinite(avgPrice) && avgPrice > 0) {
+          processedSlKeys.add(key);
+        }
+      }
+    }
+
+    // 2. Stepped Monotonic Auto-TSL
+    if (tslActive) {
+      const spec = getInstrumentSpec(pos.symbol, specs);
+      const { pnlUsd: livePnlUsd } = resolvePositionUnrealizedPlUsd(pos, { specs });
+
+      let markPrice = null;
+      const markCandidates = [pos.markPrice, pos.last, pos.marketPrice, pos.currentPrice];
+      for (const mc of markCandidates) {
+        if (mc !== undefined && mc !== null && String(mc).trim() !== '') {
+          const n = Number(mc);
+          if (Number.isFinite(n) && n > 0) {
+            markPrice = n;
+            break;
+          }
+        }
+      }
+      if (markPrice === null && livePnlUsd !== null && Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec.pointValue > 0) {
+        const derived = avgPrice + (livePnlUsd / (absQty * spec.pointValue)) * posSide;
+        if (Number.isFinite(derived) && derived > 0) markPrice = derived;
+      }
+
+      let wm = watermarks.get(key);
+      if (!wm) {
+        wm = {
+          peakPnlUsd: livePnlUsd !== null ? livePnlUsd : -Infinity,
+          armed: false,
+          lastLockedPnlUsd: null,
+          lastSlPrice: existingStop && Number.isFinite(Number(existingStop.stopPrice)) ? Number(existingStop.stopPrice) : null,
+          modifications: 0,
+          symbol: pos.symbol,
+          symbolRoot,
+          posSide,
+          qty: absQty,
+          avgPrice,
+          updatedAt: nowIso
+        };
+        watermarks.set(key, wm);
+        if (livePnlUsd !== null) watermarkDirty = true;
+      } else if (livePnlUsd !== null && livePnlUsd > (wm.peakPnlUsd ?? -Infinity)) {
+        wm.peakPnlUsd = livePnlUsd;
+        wm.updatedAt = nowIso;
+        watermarkDirty = true;
+      }
+
+      const triggerUsd = Number(config.tslTriggerUsd);
+      const trailUsd = Number(config.tslTrailUsd);
+      if (Number.isFinite(wm.peakPnlUsd) && wm.peakPnlUsd >= triggerUsd) {
+        if (!wm.armed) {
+          wm.armed = true;
+          wm.updatedAt = nowIso;
+          watermarkDirty = true;
+        }
+
+        const baseLock = triggerUsd - trailUsd;
+        const step = Math.max(0, Number(config.tslStepUsd) || 0);
+        const extraSteps = step > 0
+          ? Math.floor(((wm.peakPnlUsd - triggerUsd) / step) + 1e-9) * step
+          : (wm.peakPnlUsd - triggerUsd);
+        const quantizedLockUsd = baseLock + extraSteps;
+
+        if (Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec.pointValue > 0) {
+          const lockPoints = quantizedLockUsd / (absQty * spec.pointValue);
+          const rawStop = posSide === 1 ? (avgPrice + lockPoints) : (avgPrice - lockPoints);
+          const tick = spec.tick || 0.01;
+          const newStopPrice = rawStop > 0 ? roundToTick(rawStop, tick) : null;
+
+          if (newStopPrice !== null && newStopPrice > 0 && existingStop) {
+            const curStop = Number(existingStop.stopPrice);
+            const hasValidCurStop = Number.isFinite(curStop) && curStop > 0;
+            const halfTick = tick * 0.5;
+            const isStrictlyTighter = !hasValidCurStop
+              ? true
+              : (posSide === 1
+                ? (newStopPrice > curStop + halfTick)
+                : (newStopPrice < curStop - halfTick));
+            const isMarketSafe = !(Number.isFinite(markPrice) && markPrice > 0)
+              ? true
+              : (posSide === 1
+                ? (newStopPrice < markPrice)
+                : (newStopPrice > markPrice));
+
+            if (isStrictlyTighter && isMarketSafe) {
+              tslModifyActions.push({
+                key,
+                symbol: pos.symbol,
+                symbolRoot,
+                posSide,
+                qty: absQty,
+                avgPrice,
+                order: existingStop,
+                oldStopPrice: hasValidCurStop ? curStop : null,
+                newStopPrice,
+                peakPnlUsd: wm.peakPnlUsd,
+                lockedPnlUsd: quantizedLockUsd
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    active: true,
+    manualSlActive,
+    tslActive,
+    initialSlActions,
+    tslModifyActions,
+    prunedKeys: Array.from(prunedSet),
+    watermarkDirty
+  };
+}
+
+export function evaluateManualTpWatcherTick({
+  positions = [],
+  orders = [],
+  config = runtimeConfig,
+  processedKeys = processedTpPositions,
+  verifiedKeys = verifiedTpPositions,
+  cancelledKeys = userCancelledTpPositions,
+  entryInFlightCount = entryInFlight,
+  specs = INSTRUMENT_SPECS
+} = {}) {
+  if (!config || !config.tpEnabled || !(Number(config.tpUsd) > 0) || !config.tpApplyManual || entryInFlightCount > 0) {
+    return { active: false, actions: [], flattenActions: [], prunedKeys: [], skippedKeys: [] };
+  }
+
+  const targetTpUsd = Number(config.tpUsd);
+  const activePositions = (positions || []).filter(p => p && Math.abs(Number(p.qty) || 0) > 0);
+  const openKeys = new Set();
+  const posEntries = activePositions.map(pos => {
+    const symbolRoot = extractSymbolRootHost(pos.symbol);
+    const posSide = Number(pos.side) === -1 ? -1 : 1;
+    const absQty = Math.abs(Number(pos.qty) || 0);
+    const avgPrice = Number(pos.avgPrice);
+    const key = buildPositionKey({ symbolRoot, symbol: pos.symbol, side: posSide, qty: absQty, avgPrice });
+    openKeys.add(key);
+    return { pos, symbolRoot, posSide, absQty, avgPrice, key };
+  });
+
+  const prunedKeys = [];
+  for (const existingKey of Array.from(processedKeys)) {
+    if (!openKeys.has(existingKey)) {
+      processedKeys.delete(existingKey);
+      verifiedKeys.delete(existingKey);
+      cancelledKeys.delete(existingKey);
+      prunedKeys.push(existingKey);
+    }
+  }
+  for (const existingKey of Array.from(verifiedKeys)) {
+    if (!openKeys.has(existingKey)) verifiedKeys.delete(existingKey);
+  }
+  for (const existingKey of Array.from(cancelledKeys)) {
+    if (!openKeys.has(existingKey)) cancelledKeys.delete(existingKey);
+  }
+
+  const actions = [];
+  const flattenActions = [];
+  const skippedKeys = [];
+
+  for (const entry of posEntries) {
+    const { pos, symbolRoot, posSide, absQty, avgPrice, key } = entry;
+    const hasExistingTp = (orders || []).some(o =>
+      isWorkingLimitTpOrder(o, { posSide, symbol: pos.symbol, symbolRoot })
+    );
+
+    // If a previously verified native Limit TP disappeared while position stayed open, user cancelled it on chart
+    if (verifiedKeys.has(key) && !hasExistingTp) {
+      verifiedKeys.delete(key);
+      cancelledKeys.add(key);
+    }
+
+    // Live P&L Safety-Net Flatten: if user did NOT manually cancel a verified TP and live P&L >= targetTpUsd, close immediately!
+    const { pnlUsd } = resolvePositionUnrealizedPlUsd(pos, { specs });
+    if (!cancelledKeys.has(key) && pnlUsd !== null && pnlUsd >= targetTpUsd) {
+      processedKeys.add(key);
+      flattenActions.push({
+        key,
+        id: pos.id,
+        symbol: pos.symbol,
+        symbolRoot,
+        posSide,
+        qty: absQty,
+        unrealizedPl: pnlUsd,
+        tpUsd: targetTpUsd
+      });
+      continue;
+    }
+
+    if (processedKeys.has(key)) continue;
+
+    if (hasExistingTp) {
+      processedKeys.add(key);
+      verifiedKeys.add(key);
+      skippedKeys.push({ key, reason: 'existing_limit_tp' });
+      continue;
+    }
+
+    const spec = specs[symbolRoot];
+    if (!spec) {
+      processedKeys.add(key);
+      skippedKeys.push({ key, reason: 'unknown_instrument' });
+      continue;
+    }
+
+    if (!Number.isFinite(avgPrice) || avgPrice <= 0) {
+      skippedKeys.push({ key, reason: 'missing_avg_price' });
+      continue;
+    }
+
+    const tpPrice = calculateTpPrice({
+      side: posSide,
+      basePrice: avgPrice,
+      qty: absQty,
+      tpUsd: targetTpUsd,
+      spec
+    });
+
+    if (tpPrice !== null && tpPrice > 0) {
+      processedKeys.add(key);
+      actions.push({
+        key,
+        symbol: pos.symbol,
+        symbolRoot,
+        posSide,
+        orderSide: -posSide,
+        qty: absQty,
+        avgPrice,
+        tpPrice,
+        tpUsd: targetTpUsd
+      });
+    } else {
+      processedKeys.add(key);
+      skippedKeys.push({ key, reason: 'invalid_tp_price' });
+    }
+  }
+
+  return { active: true, actions, flattenActions, prunedKeys, skippedKeys };
+}
+
+export function resolveOnlyIfInProfit({ action = '', payloadOnlyIfInProfit = undefined, config = runtimeConfig } = {}) {
+  const act = String(action || '').trim().toLowerCase();
+  if (act !== 'exit_long' && act !== 'exit_short') return false;
+  if (payloadOnlyIfInProfit !== undefined && payloadOnlyIfInProfit !== null && String(payloadOnlyIfInProfit).trim() !== '') {
+    if (typeof payloadOnlyIfInProfit === 'boolean') return payloadOnlyIfInProfit;
+    if (typeof payloadOnlyIfInProfit === 'number') return payloadOnlyIfInProfit !== 0;
+    const s = String(payloadOnlyIfInProfit).trim().toLowerCase();
+    return s === 'true' || s === '1' || s === 'yes' || s === 'on';
+  }
+  return Boolean(config && config.hollowExitInProfitOnly);
+}
+
+export function resolvePositionUnrealizedPlUsd(pos, { livePrice = null, reqPrice = null, specs = INSTRUMENT_SPECS } = {}) {
+  if (!pos || typeof pos !== 'object') return { pnlUsd: null, source: 'unavailable' };
+
+  const directCandidates = [pos.unrealizedPl, pos.pl, pos.profit];
+  for (const val of directCandidates) {
+    if (val !== undefined && val !== null && String(val).trim() !== '') {
+      const n = Number(val);
+      if (Number.isFinite(n)) return { pnlUsd: n, source: 'broker' };
+    }
+  }
+
+  const priceCandidates = [pos.last, pos.marketPrice, pos.currentPrice, pos.bid, pos.ask, livePrice, reqPrice];
+  let markPrice = null;
+  for (const cp of priceCandidates) {
+    if (cp !== undefined && cp !== null && String(cp).trim() !== '') {
+      const n = Number(cp);
+      if (Number.isFinite(n) && n > 0) {
+        markPrice = n;
+        break;
+      }
+    }
+  }
+
+  const avgPrice = Number(pos.avgPrice);
+  const absQty = Math.abs(Number(pos.qty) || 0);
+  const posSide = Number(pos.side) === -1 ? -1 : 1;
+  const spec = getInstrumentSpec(pos.symbol, specs);
+
+  if (markPrice !== null && Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec && Number(spec.pointValue) > 0) {
+    const computed = Number(((markPrice - avgPrice) * posSide * absQty * spec.pointValue).toFixed(2));
+    return { pnlUsd: computed, source: 'computed' };
+  }
+
+  return { pnlUsd: null, source: 'unavailable' };
+}
+
+export function evaluateInProfitGuard({
+  positions = [],
+  onlyIfInProfit = false,
+  livePrice = null,
+  reqPrice = null,
+  actionLabel = 'exit',
+  specs = INSTRUMENT_SPECS
+} = {}) {
+  const toClose = [];
+  const skippedPositions = [];
+
+  for (const pos of (positions || [])) {
+    const { pnlUsd, source } = resolvePositionUnrealizedPlUsd(pos, { livePrice, reqPrice, specs });
+    if (!onlyIfInProfit) {
+      toClose.push({ pos, unrealizedPl: pnlUsd, pnlSource: source });
+      continue;
+    }
+    if (pnlUsd === null) {
+      skippedPositions.push({
+        id: pos.id,
+        symbol: pos.symbol,
+        side: pos.side,
+        qty: pos.qty,
+        avgPrice: pos.avgPrice,
+        unrealizedPl: null,
+        reason: 'Could not verify live broker P&L for in-profit guard'
+      });
+    } else if (pnlUsd <= 0) {
+      skippedPositions.push({
+        id: pos.id,
+        symbol: pos.symbol,
+        side: pos.side,
+        qty: pos.qty,
+        avgPrice: pos.avgPrice,
+        unrealizedPl: pnlUsd,
+        reason: 'Live broker P&L is not in profit'
+      });
+    } else {
+      toClose.push({ pos, unrealizedPl: pnlUsd, pnlSource: source });
+    }
+  }
+
+  const allSkipped = onlyIfInProfit && toClose.length === 0 && skippedPositions.length > 0;
+  let skipResponse = null;
+  if (allSkipped) {
+    const firstSkippedPnl = skippedPositions[0].unrealizedPl;
+    const formattedUsd = firstSkippedPnl === null
+      ? 'unknown'
+      : (firstSkippedPnl < 0 ? `-$${Math.abs(firstSkippedPnl).toFixed(2)}` : `$${firstSkippedPnl.toFixed(2)}`);
+    skipResponse = {
+      success: true,
+      actionTaken: 'skipped_not_in_profit',
+      skipped: true,
+      unrealizedPl: firstSkippedPnl,
+      skippedPositions,
+      message: `Skipped ${actionLabel}: live broker P&L (${formattedUsd}) is not in profit`
+    };
+  }
+
+  return { toClose, skippedPositions, allSkipped, skipResponse };
+}
 
 const startTime = Date.now();
 const FRONT_CONTRACT_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
@@ -70,7 +1030,7 @@ function playSound(sound = 'Glass') {
 // -------------------------------------------------------------
 // TradingView CDP Interaction Helpers
 // -------------------------------------------------------------
-function extractSymbolRootHost(s) {
+export function extractSymbolRootHost(s) {
   if (!s) return '';
   let str = String(s).toUpperCase().trim();
   if (str.includes(':')) str = str.split(':')[1];
@@ -113,6 +1073,7 @@ async function getTradingViewClient(preferredSymbol = null) {
  * - Duplicate-direction guard (never pyramids into existing same-side position)
  * - Clean reversal (closes opposite position + cancels working orders + polls until flat)
  * - 2-layer Hard Stop Loss (Layer 1: native bracket stopLoss; Layer 2: 500ms verification + standalone Stop order fallback)
+ * - 2-layer Hard Take Profit (Layer 1: native bracket takeProfit; Layer 2: 500ms verification + standalone Limit order fallback)
  */
 async function executeEnterPosition({
   side,
@@ -122,13 +1083,18 @@ async function executeEnterPosition({
   reverse = true,
   slUsd = null,
   slPoints = null,
+  tpUsd = null,
   price = null
 }) {
-  const { client } = await getTradingViewClient(brokerSymbol || symbol);
-  const hostTargetRoot = extractSymbolRootHost(brokerSymbol || symbol);
-  const cachedFrontSym = !brokerSymbol ? getCachedFrontContract(hostTargetRoot) : '';
-
+  entryInFlight += 1;
+  let client = null;
   try {
+    const conn = await getTradingViewClient(brokerSymbol || symbol);
+    client = conn.client;
+    const hostTargetRoot = extractSymbolRootHost(brokerSymbol || symbol);
+    const cachedFrontSym = !brokerSymbol ? getCachedFrontContract(hostTargetRoot) : '';
+    const effectiveTpUsd = resolveEffectiveTpUsd(tpUsd, runtimeConfig);
+
     const expr = `(async () => {
       const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
       if (!t) return { success: false, error: "Trading service not found on active tab" };
@@ -158,24 +1124,22 @@ async function executeEnterPosition({
         return str;
       }
 
-      const INSTRUMENT_SPECS = {
-        MGC: { pointValue: 10, tick: 0.1 },
-        GC:  { pointValue: 100, tick: 0.1 },
-        MNQ: { pointValue: 2, tick: 0.25 },
-        NQ:  { pointValue: 20, tick: 0.25 },
-        MES: { pointValue: 5, tick: 0.25 },
-        ES:  { pointValue: 50, tick: 0.25 },
-        MYM: { pointValue: 0.5, tick: 1.0 },
-        YM:  { pointValue: 5, tick: 1.0 },
-        M2K: { pointValue: 5, tick: 0.1 },
-        MCL: { pointValue: 100, tick: 0.01 }
-      };
+      function roundToTickLocal(val, tick) {
+        const p = Number(val);
+        const tk = Number(tick) || 0.01;
+        if (!Number.isFinite(p) || tk <= 0) return null;
+        const decimals = (String(tk).split('.')[1] || '').length;
+        return Number((Math.round(p / tk) * tk).toFixed(decimals));
+      }
+
+      const INSTRUMENT_SPECS = ${JSON.stringify(INSTRUMENT_SPECS)};
 
       const side = ${Number(side) === -1 ? -1 : 1};
       const qty = ${Math.max(1, Number(contracts) || 1)};
       const allowReverse = ${Boolean(reverse)};
       const reqSlUsd = ${slUsd !== null && !isNaN(Number(slUsd)) ? Number(slUsd) : 0};
       const reqSlPoints = ${slPoints !== null && !isNaN(Number(slPoints)) ? Number(slPoints) : 0};
+      const reqTpUsd = ${effectiveTpUsd > 0 ? effectiveTpUsd : 0};
       const reqPrice = ${price !== null && !isNaN(Number(price)) ? Number(price) : 0};
 
       let targetSymbol = ${JSON.stringify(symbol || '')}.toUpperCase().trim();
@@ -398,9 +1362,16 @@ async function executeEnterPosition({
       if (effectiveSlPoints > 0 && refPrice > 0) {
         const rawStop = side === 1 ? (refPrice - effectiveSlPoints) : (refPrice + effectiveSlPoints);
         if (rawStop > 0) {
-          const tick = spec ? spec.tick : 0.01;
-          const decimals = (String(tick).split('.')[1] || '').length;
-          stopPrice = Number((Math.round(rawStop / tick) * tick).toFixed(decimals));
+          stopPrice = roundToTickLocal(rawStop, spec ? spec.tick : 0.01);
+        }
+      }
+
+      let tpPrice = null;
+      if (reqTpUsd > 0 && refPrice > 0 && spec && spec.pointValue > 0) {
+        const tpPoints = reqTpUsd / (qty * spec.pointValue);
+        const rawTp = side === 1 ? (refPrice + tpPoints) : (refPrice - tpPoints);
+        if (rawTp > 0) {
+          tpPrice = roundToTickLocal(rawTp, spec.tick || 0.01);
         }
       }
 
@@ -448,7 +1419,7 @@ async function executeEnterPosition({
         }
       }
 
-      // 4. Layer 1: Place Market Entry Order (with native bracket stopLoss if requested)
+      // 4. Layer 1: Place Market Entry Order (with native bracket stopLoss & takeProfit if requested)
       // On Interactive Brokers:
       // - outsideRTH is ONLY supported on Stop (3) / StopLimit (4), NOT on Market (2).
       // - Bracket Stop Loss uses 'stopLoss.outsideRTH': true (supportModify: false).
@@ -461,6 +1432,7 @@ async function executeEnterPosition({
         side: side,
         qty: qty,
         ...(stopPrice !== null ? { stopLoss: stopPrice } : {}),
+        ...(tpPrice !== null && tpPrice > 0 ? { takeProfit: tpPrice } : {}),
         ...(isIbkr && stopPrice !== null ? {
           customFields: { 'stopLoss.outsideRTH': true }
         } : {})
@@ -478,37 +1450,57 @@ async function executeEnterPosition({
 
       await autoClickEntryConfirm();
 
-      // 5. Layer 2: Verify Hard Stop Loss & fallback to standalone Stop order if bracket wasn't attached
+      // 5. Layer 2: Settle + Verify Hard Stop Loss & Hard Take Profit (fallback to standalone orders if bracket wasn't attached)
+      if (stopPrice !== null || reqTpUsd > 0) {
+        await new Promise(r => setTimeout(r, 500));
+      } else {
+        await new Promise(r => setTimeout(r, 250));
+      }
+
+      let workingOrdersPost = [];
+      try {
+        if (typeof broker.orders === 'function') {
+          workingOrdersPost = (await broker.orders()) || [];
+        }
+      } catch (e) {
+        workingOrdersPost = [];
+      }
+
+      // Read back actual broker fill avgPrice & filled position
+      let fillPrice = null;
+      let actualPos = null;
+      try {
+        const postPositions = await broker.positions();
+        actualPos = (postPositions || []).find(p =>
+          Math.abs(p.qty || 0) > 0 &&
+          Number(p.side) === side &&
+          (!execRoot || extractRoot(p.symbol) === execRoot)
+        ) || null;
+        if (actualPos && Number.isFinite(Number(actualPos.avgPrice)) && Number(actualPos.avgPrice) > 0) {
+          fillPrice = Number(actualPos.avgPrice);
+        }
+      } catch (e) {}
+
       let slAttached = false;
       let slMethod = "none";
-
       if (stopPrice !== null) {
-        await new Promise(r => setTimeout(r, 500));
-        let foundStopOrder = null;
-        try {
-          if (typeof broker.orders === 'function') {
-            const orders = await broker.orders();
-            foundStopOrder = (orders || []).find(o => {
-              const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
-              const isStop = o.type === 3 || o.type === 4 || (o.stopPrice !== undefined && o.stopPrice !== null && Number(o.stopPrice) > 0);
-              const isOppSide = Number(o.side) === -side;
-              const isSameRoot = !execRoot || extractRoot(o.symbol) === execRoot;
-              return isWorking && isStop && isOppSide && isSameRoot;
-            }) || null;
-          }
-        } catch (e) {
-          foundStopOrder = null;
-        }
+        const foundStopOrder = workingOrdersPost.find(o => {
+          const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+          const isStop = o.type === 3 || o.type === 4 || (o.stopPrice !== undefined && o.stopPrice !== null && Number(o.stopPrice) > 0);
+          const isOppSide = Number(o.side) === -side;
+          const isSameRoot = !execRoot || extractRoot(o.symbol) === execRoot;
+          return isWorking && isStop && isOppSide && isSameRoot;
+        }) || null;
 
         if (foundStopOrder) {
           slAttached = true;
           slMethod = "bracket";
         } else {
           const slOrderSpec = {
-            symbol: execSymbol,
+            symbol: (actualPos && actualPos.symbol) ? actualPos.symbol : execSymbol,
             type: 3, // 3 = Stop
             side: -side,
-            qty: qty,
+            qty: (actualPos && Math.abs(Number(actualPos.qty) || 0) > 0) ? Math.abs(Number(actualPos.qty)) : qty,
             stopPrice: stopPrice,
             ...(isIbkr ? { customFields: { outsideRTH: true } } : {})
           };
@@ -524,22 +1516,59 @@ async function executeEnterPosition({
         }
       }
 
-      // Read back actual broker fill avgPrice so D1 records exact live fill instead of candle close
-      let fillPrice = null;
-      if (stopPrice === null) {
-        await new Promise(r => setTimeout(r, 250));
-      }
-      try {
-        const postPositions = await broker.positions();
-        const filledPos = (postPositions || []).find(p =>
-          Math.abs(p.qty || 0) > 0 &&
-          Number(p.side) === side &&
-          (!execRoot || extractRoot(p.symbol) === execRoot)
-        );
-        if (filledPos && Number.isFinite(Number(filledPos.avgPrice)) && Number(filledPos.avgPrice) > 0) {
-          fillPrice = Number(filledPos.avgPrice);
+      let tpAttached = false;
+      let tpLayer = "none";
+      if (reqTpUsd > 0) {
+        const posSide = actualPos ? (Number(actualPos.side) === -1 ? -1 : 1) : side;
+        const actualSymbol = (actualPos && actualPos.symbol) ? actualPos.symbol : execSymbol;
+        const actualRoot = extractRoot(actualSymbol) || execRoot;
+        const actualQty = (actualPos && Math.abs(Number(actualPos.qty) || 0) > 0) ? Math.abs(Number(actualPos.qty)) : qty;
+        const actualSpec = INSTRUMENT_SPECS[actualRoot] || spec;
+
+        const foundLimitOrder = workingOrdersPost.find(o => {
+          const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+          const isLimit = Number(o.type) === 1;
+          const isOppSide = Number(o.side) === -posSide;
+          const isSameSym = (!actualRoot && !actualSymbol)
+            || (actualSymbol && String(o.symbol || '').toUpperCase() === String(actualSymbol).toUpperCase())
+            || (actualRoot && extractRoot(o.symbol) === actualRoot);
+          return isWorking && isLimit && isOppSide && isSameSym;
+        }) || null;
+
+        if (foundLimitOrder) {
+          tpAttached = true;
+          tpLayer = "bracket";
+          if (Number.isFinite(Number(foundLimitOrder.limitPrice)) && Number(foundLimitOrder.limitPrice) > 0) {
+            tpPrice = Number(foundLimitOrder.limitPrice);
+          }
+        } else {
+          const baseForTp = (fillPrice !== null && fillPrice > 0) ? fillPrice : refPrice;
+          if (baseForTp > 0 && actualSpec && actualSpec.pointValue > 0) {
+            const tpPoints = reqTpUsd / (actualQty * actualSpec.pointValue);
+            const rawTp = posSide === 1 ? (baseForTp + tpPoints) : (baseForTp - tpPoints);
+            const recalcTp = rawTp > 0 ? roundToTickLocal(rawTp, actualSpec.tick || 0.01) : null;
+            if (recalcTp !== null && recalcTp > 0) {
+              tpPrice = recalcTp;
+              const tpOrderSpec = {
+                symbol: actualSymbol,
+                side: -posSide,
+                type: 1, // 1 = Limit (IBKR rejects outsideRTH on Limit orders)
+                qty: actualQty,
+                limitPrice: tpPrice
+              };
+              const tpRes = await placeBrokerOrder(tpOrderSpec, isIbkr);
+              if (tpRes.placed) {
+                await autoClickEntryConfirm();
+                tpAttached = true;
+                tpLayer = "standalone_limit";
+              } else {
+                tpAttached = false;
+                tpLayer = "none";
+              }
+            }
+          }
         }
-      } catch (e) {}
+      }
 
       // Auto-draw 1px dotted horizontal Entry line on chart (no auto SL line)
       let entryLineDrawn = false;
@@ -582,6 +1611,15 @@ async function executeEnterPosition({
         slAttached: slAttached,
         slMethod: slMethod,
         slPrice: stopPrice,
+        tpPrice: tpPrice,
+        tpAttached: tpAttached,
+        tpLayer: tpLayer,
+        filledPosition: actualPos ? {
+          symbol: actualPos.symbol,
+          side: Number(actualPos.side),
+          qty: Math.abs(Number(actualPos.qty) || qty),
+          avgPrice: Number(actualPos.avgPrice)
+        } : null,
         entryLineDrawn: entryLineDrawn
       };
     })()`;
@@ -601,17 +1639,57 @@ async function executeEnterPosition({
       const resolvedRoot = extractSymbolRootHost(out.symbol) || hostTargetRoot;
       setCachedFrontContract(resolvedRoot, out.symbol);
     }
+    if (out && out.success && !out.skipped) {
+      const posInfo = out.filledPosition || {
+        symbol: out.symbol,
+        side: out.side,
+        qty: out.qty,
+        avgPrice: out.fillPrice ?? out.refPrice ?? 0
+      };
+      const posKey = buildPositionKey({
+        symbolRoot: extractSymbolRootHost(posInfo.symbol),
+        symbol: posInfo.symbol,
+        side: posInfo.side,
+        qty: posInfo.qty,
+        avgPrice: posInfo.avgPrice
+      });
+      processedTpPositions.add(posKey);
+      if (out.slAttached) {
+        processedSlPositions.add(posKey);
+        verifiedSlPositions.add(posKey);
+        userCancelledSlPositions.delete(posKey);
+      }
+      // Seed lastSeenOpenPositions immediately so even a 1-second TP fill has a valid exit fallback
+      if (posInfo.symbol) {
+        const seedSym = String(posInfo.symbol).toUpperCase().trim();
+        lastSeenOpenPositions.set(seedSym, {
+          symbol: posInfo.symbol,
+          side: Number(posInfo.side) === -1 ? -1 : 1,
+          qty: Math.abs(Number(posInfo.qty) || 1),
+          avgPrice: Number(posInfo.avgPrice) || 0,
+          markPrice: Number(posInfo.avgPrice) || 0,
+          unrealizedPl: 0,
+          tpPrice: Number(out.tpPrice) > 0 ? Number(out.tpPrice) : null,
+          slPrice: Number(out.slPrice) > 0 ? Number(out.slPrice) : null,
+          seenAt: Date.now()
+        });
+      }
+    }
     return out;
   } finally {
-    try { await client.close(); } catch { /* ignore */ }
+    if (client) {
+      try { await client.close(); } catch { /* ignore */ }
+    }
+    entryInFlight = Math.max(0, entryInFlight - 1);
   }
 }
 
 /**
  * Execute close position inside TradingView page context
- * Supports full flatten, partial contracts close, and direction-aware close (sideFilter: 1 for Long, -1 for Short)
+ * Supports full flatten, partial contracts close, direction-aware close (sideFilter: 1 for Long, -1 for Short),
+ * and optional real-broker in-profit guard (onlyIfInProfit: true for exit_long / exit_short).
  */
-async function executeClosePosition({ symbol = null, all = false, contracts = null, sideFilter = null }) {
+async function executeClosePosition({ symbol = null, all = false, contracts = null, sideFilter = null, onlyIfInProfit = false, price = null }) {
   const { client } = await getTradingViewClient(symbol);
 
   try {
@@ -629,6 +1707,10 @@ async function executeClosePosition({ symbol = null, all = false, contracts = nu
       const allPositions = await broker.positions();
       const activePositions = (allPositions || []).filter(p => Math.abs(p.qty || 0) > 0);
       const reqSideFilter = ${sideFilter === 1 ? 1 : (sideFilter === -1 ? -1 : 'null')};
+      const reqOnlyIfInProfit = ${Boolean(onlyIfInProfit)};
+      const reqPrice = ${price !== null && !isNaN(Number(price)) ? Number(price) : 'null'};
+      const actionLabel = reqSideFilter === 1 ? 'exit_long' : (reqSideFilter === -1 ? 'exit_short' : 'close');
+      const INSTRUMENT_SPECS = ${JSON.stringify(INSTRUMENT_SPECS)};
 
       if (activePositions.length === 0) {
         return {
@@ -744,19 +1826,78 @@ async function executeClosePosition({ symbol = null, all = false, contracts = nu
         bc._noConfirmEnabled.setValue(true);
       }
 
+      function computePosLivePnlUsd(pos, fallbackPrice) {
+        const directVals = [pos.unrealizedPl, pos.pl, pos.profit];
+        for (const v of directVals) {
+          if (v !== undefined && v !== null && String(v).trim() !== '') {
+            const n = Number(v);
+            if (Number.isFinite(n)) return n;
+          }
+        }
+        const priceVals = [pos.last, pos.marketPrice, pos.currentPrice, pos.bid, pos.ask, fallbackPrice, reqPrice];
+        let mark = null;
+        for (const cp of priceVals) {
+          if (cp !== undefined && cp !== null && String(cp).trim() !== '') {
+            const n = Number(cp);
+            if (Number.isFinite(n) && n > 0) {
+              mark = n;
+              break;
+            }
+          }
+        }
+        const avg = Number(pos.avgPrice);
+        const absQty = Math.abs(Number(pos.qty) || 0);
+        const posSide = Number(pos.side) === -1 ? -1 : 1;
+        const pRoot = extractRoot(pos.symbol);
+        const spec = INSTRUMENT_SPECS[pRoot];
+        if (mark !== null && Number.isFinite(avg) && avg > 0 && absQty > 0 && spec && spec.pointValue > 0) {
+          return Number(((mark - avg) * posSide * absQty * spec.pointValue).toFixed(2));
+        }
+        return null;
+      }
+
       const closed = [];
+      const skippedPositions = [];
       for (const pos of toClose) {
         const currentQty = Math.abs(pos.qty || 1);
         const shouldPartial = !closeAll && requestedQty !== null && requestedQty > 0 && requestedQty < currentQty;
         const qtyToClose = shouldPartial ? requestedQty : currentQty;
 
         // Capture live exit price BEFORE closing
-        const candidatePrices = [pos.last, pos.marketPrice, pos.currentPrice, liveExitPrice];
+        const candidatePrices = [pos.last, pos.marketPrice, pos.currentPrice, liveExitPrice, reqPrice];
         let posExitPrice = null;
         for (const cp of candidatePrices) {
           if (cp !== undefined && cp !== null && Number.isFinite(Number(cp)) && Number(cp) > 0) {
             posExitPrice = Number(cp);
             break;
+          }
+        }
+
+        const livePnlUsd = computePosLivePnlUsd(pos, posExitPrice);
+        if (reqOnlyIfInProfit) {
+          if (livePnlUsd === null) {
+            skippedPositions.push({
+              id: pos.id,
+              symbol: pos.symbol,
+              side: pos.side,
+              qty: pos.qty,
+              avgPrice: pos.avgPrice,
+              unrealizedPl: null,
+              reason: 'Could not verify live broker P&L for in-profit guard'
+            });
+            continue;
+          }
+          if (livePnlUsd <= 0) {
+            skippedPositions.push({
+              id: pos.id,
+              symbol: pos.symbol,
+              side: pos.side,
+              qty: pos.qty,
+              avgPrice: pos.avgPrice,
+              unrealizedPl: livePnlUsd,
+              reason: 'Live broker P&L is not in profit'
+            });
+            continue;
           }
         }
 
@@ -847,8 +1988,25 @@ async function executeClosePosition({ symbol = null, all = false, contracts = nu
           isPartial: shouldPartial,
           side: pos.side,
           avgPrice: pos.avgPrice,
-          exitPrice: posExitPrice || null
+          exitPrice: posExitPrice || null,
+          unrealizedPl: livePnlUsd
         });
+      }
+
+      if (closed.length === 0 && skippedPositions.length > 0) {
+        const firstSkippedPnl = skippedPositions[0].unrealizedPl;
+        const formattedUsd = firstSkippedPnl === null
+          ? 'unknown'
+          : (firstSkippedPnl < 0 ? ('-$' + Math.abs(firstSkippedPnl).toFixed(2)) : ('$' + firstSkippedPnl.toFixed(2)));
+        return {
+          success: true,
+          actionTaken: 'skipped_not_in_profit',
+          skipped: true,
+          broker: brokerTitle,
+          unrealizedPl: firstSkippedPnl,
+          skippedPositions: skippedPositions,
+          message: 'Skipped ' + actionLabel + ': live broker P&L (' + formattedUsd + ') is not in profit'
+        };
       }
 
       // Safety Layer: Auto-click any confirmation dialog button if one appeared in the UI
@@ -883,7 +2041,8 @@ async function executeClosePosition({ symbol = null, all = false, contracts = nu
         actionTaken: closed.some(c => c.isPartial) ? "partial_close" : "closed",
         broker: brokerTitle,
         exitPrice: closed[0]?.exitPrice ?? liveExitPrice ?? null,
-        closedPositions: closed
+        closedPositions: closed,
+        ...(skippedPositions.length > 0 ? { skippedPositions } : {})
       };
     })()`;
 
@@ -1164,35 +2323,60 @@ async function getTradingStatus() {
         try {
           let rawHistory = [];
           const seenExecIds = new Set();
-          const pushExec = (ex) => {
-            if (!ex || typeof ex !== 'object') return;
-            const key = ex.id != null ? String(ex.id) : (String(ex.symbol || '') + ':' + String(ex.side || '') + ':' + String(ex.price ?? ex.avgPrice ?? '') + ':' + String(ex.time ?? ex.updateTime ?? ''));
-            if (seenExecIds.has(key)) return;
+          const pushHistoryItem = (item, source) => {
+            if (!item || typeof item !== 'object') return;
+            const isExec = source === 'execution';
+            const isFilled = isExec || item.status === 2 || String(item.status || '').toLowerCase() === 'filled';
+            if (!isFilled) return;
+            const fillP = item.avgPrice ?? item.filledPrice ?? item.price ?? item.stopPrice ?? null;
+            const ts = item.updateTime ?? item.time ?? item.filledTime ?? item.executionTime ?? item.timestamp ?? null;
+            const key = item.id != null
+              ? (source + ':' + String(item.id))
+              : (String(item.symbol || '') + ':' + String(item.side || '') + ':' + String(fillP ?? '') + ':' + String(ts ?? ''));
+            const idOnlyKey = item.id != null ? ('id:' + String(item.id)) : null;
+            if (seenExecIds.has(key) || (idOnlyKey && seenExecIds.has(idOnlyKey))) return;
             seenExecIds.add(key);
+            if (idOnlyKey) seenExecIds.add(idOnlyKey);
             rawHistory.push({
-              id: ex.id ?? null,
-              symbol: ex.symbol ?? null,
-              side: ex.side ?? null,
-              type: ex.type ?? null,
-              qty: ex.qty ?? null,
-              avgPrice: ex.avgPrice ?? ex.price ?? null,
-              stopPrice: ex.stopPrice ?? null,
-              status: ex.status ?? 2,
-              updateTime: ex.time ?? ex.updateTime ?? ex.executionTime ?? ex.timestamp ?? null,
-              source: 'execution'
+              id: item.id ?? null,
+              symbol: item.symbol ?? null,
+              side: item.side ?? null,
+              type: item.type ?? null,
+              qty: item.qty ?? null,
+              avgPrice: item.avgPrice ?? item.filledPrice ?? item.price ?? null,
+              stopPrice: item.stopPrice ?? null,
+              status: item.status ?? 2,
+              updateTime: ts,
+              source
             });
           };
 
-          // Prefer broker.executions() (Trade history tab — works across IBKR, Tradovate, Paper Trading)
-          // Note: Some brokers (IBKR / Tradovate) require a symbol arg for broker.executions(symbol),
-          // while others accept no-arg broker.executions() or expose executions on trading service t.
+          // Always merge all 3 standard TradingView broker fill sources (universal across IBKR, Tradovate, Paper Trading):
+          // 1) Filled orders from broker.orders() (often updates fastest on IBKR/Tradovate)
+          if (Array.isArray(allOrders) && allOrders.length > 0) {
+            allOrders.forEach(o => pushHistoryItem(o, 'order'));
+          }
+
+          // 2) broker.ordersHistory() (completed orders history)
+          if (typeof broker.ordersHistory === 'function') {
+            try {
+              const hist = await broker.ordersHistory();
+              if (Array.isArray(hist)) hist.forEach(o => pushHistoryItem(o, 'history'));
+            } catch (e) {}
+          }
+
+          // 3) broker.executions() (Trade history tab — works across IBKR, Tradovate, Paper Trading)
           if (typeof broker.executions === 'function') {
+            let gotNoArgExecs = false;
             try {
               const noArgExecs = await broker.executions();
-              if (Array.isArray(noArgExecs)) noArgExecs.forEach(pushExec);
+              if (Array.isArray(noArgExecs) && noArgExecs.length > 0) {
+                gotNoArgExecs = true;
+                noArgExecs.forEach(ex => pushHistoryItem(ex, 'execution'));
+              }
             } catch (e) {}
 
-            if (rawHistory.length === 0) {
+            if (!gotNoArgExecs) {
               const symCandidates = new Set();
               if (chartFrontSym) symCandidates.add(chartFrontSym);
               if (chartSym) symCandidates.add(chartSym);
@@ -1201,7 +2385,7 @@ async function getTradingStatus() {
               for (const sym of symCandidates) {
                 try {
                   const symExecs = await broker.executions(sym);
-                  if (Array.isArray(symExecs)) symExecs.forEach(pushExec);
+                  if (Array.isArray(symExecs)) symExecs.forEach(ex => pushHistoryItem(ex, 'execution'));
                 } catch (e) {}
               }
             }
@@ -1209,18 +2393,8 @@ async function getTradingStatus() {
           if (rawHistory.length === 0 && typeof t.executions === 'function') {
             try {
               const svcExecs = await t.executions();
-              if (Array.isArray(svcExecs)) svcExecs.forEach(pushExec);
+              if (Array.isArray(svcExecs)) svcExecs.forEach(ex => pushHistoryItem(ex, 'execution'));
             } catch (e) {}
-          }
-          // Fallback to broker.ordersHistory() if executions() returned empty
-          if (rawHistory.length === 0 && typeof broker.ordersHistory === 'function') {
-            try {
-              const hist = await broker.ordersHistory();
-              if (Array.isArray(hist)) rawHistory = hist;
-            } catch (e) {}
-          }
-          if (rawHistory.length === 0 && allOrders.length > 0) {
-            rawHistory = allOrders;
           }
 
           const toFinitePos = (v) => {
@@ -1314,7 +2488,12 @@ async function getTradingStatus() {
         returnByValue: true,
         awaitPromise: true
       });
-      return res.result.value || { tvConnected: true, brokerConnected: false, openPositionsCount: 0, positions: [], workingOrdersCount: 0, orders: [], recentClosedOrders: [] };
+      const healthVal = res.result.value || { tvConnected: true, brokerConnected: false, openPositionsCount: 0, positions: [], workingOrdersCount: 0, orders: [], recentClosedOrders: [] };
+      if (healthVal.brokerConnected) {
+        recordOpenPositionsSnapshot(healthVal.positions || []);
+        healthVal.recentClosedOrders = mergeSyntheticClosedFills(healthVal.recentClosedOrders || []);
+      }
+      return healthVal;
     } finally {
       try { await client.close(); } catch { /* ignore */ }
     }
@@ -1705,6 +2884,703 @@ async function executeCheckAlertSync() {
 }
 
 // -------------------------------------------------------------
+// Unified 2-Second Watcher: Manual Hard TP, Manual Initial SL & Auto-TSL
+// -------------------------------------------------------------
+async function runManualTpWatcherTick() {
+  if (tpWatcherBusy) return;
+  const tpWatchActive = Boolean(runtimeConfig.tpEnabled && runtimeConfig.tpUsd > 0 && runtimeConfig.tpApplyManual);
+  const manualSlWatchActive = Boolean(runtimeConfig.slApplyManual && String(runtimeConfig.slMode || 'off').trim().toLowerCase() !== 'off' && runtimeConfig.slValue > 0);
+  const tslWatchActive = Boolean(runtimeConfig.tslEnabled && runtimeConfig.tslTriggerUsd > 0 && runtimeConfig.tslTrailUsd > 0);
+  if ((!tpWatchActive && !manualSlWatchActive && !tslWatchActive) || entryInFlight > 0) {
+    return;
+  }
+
+  tpWatcherBusy = true;
+  let client = null;
+  try {
+    const conn = await getTradingViewClient();
+    client = conn.client;
+
+    const inspectExpr = `(async () => {
+      const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+      if (!t) return { brokerConnected: false, positions: [], orders: [] };
+      const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+      const broker = bc ? bc._activeBroker : null;
+      if (!broker) return { brokerConnected: false, positions: [], orders: [] };
+
+      const positions = typeof broker.positions === 'function' ? ((await broker.positions()) || []) : [];
+      const orders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+      return {
+        brokerConnected: true,
+        positions: positions.map(p => ({
+          id: p.id,
+          symbol: p.symbol,
+          side: p.side,
+          qty: p.qty,
+          avgPrice: p.avgPrice,
+          last: p.last ?? p.marketPrice ?? null,
+          unrealizedPl: p.unrealizedPl ?? p.pl ?? p.profit ?? null
+        })),
+        orders: orders.map(o => ({
+          id: o.id,
+          symbol: o.symbol,
+          side: o.side,
+          type: o.type,
+          qty: o.qty,
+          limitPrice: o.limitPrice ?? null,
+          stopPrice: o.stopPrice ?? null,
+          parentId: o.parentId ?? null,
+          parentType: o.parentType ?? null,
+          customFields: o.customFields ?? null,
+          duration: o.duration ?? null,
+          status: o.status
+        }))
+      };
+    })()`;
+
+    const inspectRes = await client.Runtime.evaluate({
+      expression: inspectExpr,
+      returnByValue: true,
+      awaitPromise: true
+    });
+
+    const nowCheckIso = new Date().toISOString();
+    if (tpWatchActive) tpWatcherState.lastCheckAt = nowCheckIso;
+    if (manualSlWatchActive || tslWatchActive) tslWatcherState.lastCheckAt = nowCheckIso;
+
+    if (inspectRes.exceptionDetails) {
+      throw new Error(inspectRes.exceptionDetails.text || 'Error inspecting positions in watcher');
+    }
+
+    const snap = inspectRes.result.value;
+    if (!snap || !snap.brokerConnected) {
+      return;
+    }
+
+    // Track open positions every 2s so manual closes always have a fresh fallback markPrice if broker executions() stalls
+    recordOpenPositionsSnapshot(snap.positions || []);
+
+    // Re-check entryInFlight after async CDP inspect to avoid racing a webhook entry
+    if (entryInFlight > 0) return;
+
+    const tickResult = evaluateManualTpWatcherTick({
+      positions: snap.positions,
+      orders: snap.orders,
+      config: runtimeConfig,
+      processedKeys: processedTpPositions,
+      verifiedKeys: verifiedTpPositions,
+      cancelledKeys: userCancelledTpPositions,
+      entryInFlightCount: entryInFlight,
+      specs: INSTRUMENT_SPECS
+    });
+
+    const tslTickResult = evaluateTslAndManualSlTick({
+      positions: snap.positions,
+      orders: snap.orders,
+      config: runtimeConfig,
+      watermarks: tslWatermarks,
+      processedSlKeys: processedSlPositions,
+      verifiedSlKeys: verifiedSlPositions,
+      cancelledSlKeys: userCancelledSlPositions,
+      entryInFlightCount: entryInFlight,
+      specs: INSTRUMENT_SPECS
+    });
+
+    if (tslTickResult.watermarkDirty) {
+      saveTslStateToDisk(tslWatermarks);
+    }
+
+    // 1. Live P&L Hard TP Flatten (fires immediately whenever live unrealizedPl >= tpUsd)
+    for (const flat of (tickResult.flattenActions || [])) {
+      const closeExpr = `(async () => {
+        const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+        if (!t) return { closed: false, error: "Trading service unavailable" };
+        const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+        const broker = bc ? bc._activeBroker : null;
+        if (!broker) return { closed: false, error: "Broker unavailable" };
+
+        if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') t.noConfirmEnabled.setValue(true);
+        if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') bc._noConfirmEnabled.setValue(true);
+
+        try {
+          if (typeof broker.closePosition === 'function') {
+            await broker.closePosition(${JSON.stringify(flat.id)});
+          } else if (typeof bc.closePosition === 'function') {
+            await bc.closePosition(${JSON.stringify(flat.id)});
+          } else {
+            return { closed: false, error: "closePosition not available" };
+          }
+          // Cancel any remaining working orders on this symbol
+          if (typeof broker.orders === 'function' && typeof broker.cancelOrder === 'function') {
+            const ords = (await broker.orders()) || [];
+            for (const o of ords) {
+              if (String(o.symbol || '').toUpperCase() === ${JSON.stringify(String(flat.symbol || '').toUpperCase())}) {
+                try { await broker.cancelOrder(o.id); } catch (e) {}
+              }
+            }
+          }
+          return { closed: true };
+        } catch (e) {
+          return { closed: false, error: e && e.message ? e.message : String(e) };
+        }
+      })()`;
+
+      const closeRes = await client.Runtime.evaluate({
+        expression: closeExpr,
+        returnByValue: true,
+        awaitPromise: true
+      });
+      const closeOut = closeRes && closeRes.result ? closeRes.result.value : null;
+      if (closeOut && closeOut.closed) {
+        tpWatcherState.lastFlattenAt = new Date().toISOString();
+        tpWatcherState.lastError = null;
+        lastTpWatcherErrorLog = null;
+        const dirLabel = flat.posSide === 1 ? 'LONG' : 'SHORT';
+        console.log(`💰 [Hard TP Hit] Flattened ${dirLabel} ${flat.qty}x ${flat.symbol} at +$${Number(flat.unrealizedPl).toFixed(2)} (target: +$${flat.tpUsd})`);
+        sendMacNotification(
+          'Antigravity Trading Bridge',
+          'Hard Take Profit Hit',
+          `Closed ${dirLabel} ${flat.qty}x ${flat.symbol} at +$${Number(flat.unrealizedPl).toFixed(2)} (target +$${flat.tpUsd})`
+        );
+      } else {
+        const errMsg = (closeOut && closeOut.error) ? closeOut.error : 'Failed to flatten position at Hard TP';
+        tpWatcherState.lastError = errMsg;
+        if (errMsg !== lastTpWatcherErrorLog) {
+          console.warn(`⚠️ [Hard TP Flatten] ${errMsg}`);
+          lastTpWatcherErrorLog = errMsg;
+        }
+      }
+    }
+
+    // 2. Attach Native Limit TP Order (with IBKR direct placeOrder + 350ms order verification)
+    for (const act of tickResult.actions) {
+      const placeExpr = `(async () => {
+        const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+        if (!t) return { placed: false, error: "Trading service unavailable" };
+        const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+        const broker = bc ? bc._activeBroker : null;
+        if (!broker) return { placed: false, error: "Broker unavailable" };
+
+        const brokerTitle = broker.metainfo ? broker.metainfo().title : "Broker";
+        const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
+
+        if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') {
+          t.noConfirmEnabled.setValue(true);
+        }
+        if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') {
+          bc._noConfirmEnabled.setValue(true);
+        }
+
+        const specObj = {
+          symbol: ${JSON.stringify(act.symbol)},
+          side: ${act.orderSide},
+          type: 1, // 1 = Limit (IBKR rejects outsideRTH on Limit orders)
+          qty: ${act.qty},
+          limitPrice: ${act.tpPrice}
+        };
+
+        let lastErr = null;
+        let placedMethod = null;
+        if (isIbkr && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.placeOrder(specObj);
+            placedMethod = "placeOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && typeof broker.createPlaceOrderContext === 'function') {
+          try {
+            const ctx = await broker.createPlaceOrderContext({ order: specObj, source: "instant", isDisposable: true });
+            if (ctx && typeof ctx.send === 'function') {
+              await ctx.send();
+              placedMethod = "createPlaceOrderContext";
+            }
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && !isIbkr && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.placeOrder(specObj);
+            placedMethod = "placeOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && typeof t.createOrder === 'function') {
+          try {
+            await t.createOrder(specObj);
+            placedMethod = "createOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod) {
+          return { placed: false, verified: false, error: lastErr ? lastErr.message : "No broker order method succeeded" };
+        }
+
+        // Verify the Limit TP actually appeared as a working order on the broker
+        await new Promise(r => setTimeout(r, 350));
+        let verified = false;
+        try {
+          const postOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+          verified = postOrders.some(o => {
+            const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+            return isWorking && Number(o.type) === 1 && Number(o.side) === ${act.orderSide} &&
+              String(o.symbol || '').toUpperCase() === ${JSON.stringify(String(act.symbol || '').toUpperCase())};
+          });
+        } catch (e) {}
+
+        return { placed: true, verified, method: placedMethod };
+      })()`;
+
+      const placeRes = await client.Runtime.evaluate({
+        expression: placeExpr,
+        returnByValue: true,
+        awaitPromise: true
+      });
+      const out = placeRes && placeRes.result ? placeRes.result.value : null;
+      if (out && out.placed && out.verified) {
+        verifiedTpPositions.add(act.key);
+        tpWatcherState.lastAttachedAt = new Date().toISOString();
+        tpWatcherState.lastError = null;
+        lastTpWatcherErrorLog = null;
+        const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
+        console.log(`🎯 [Manual TP Watcher] Verified +$${act.tpUsd} Limit TP @ ${act.tpPrice} for ${dirLabel} ${act.qty}x ${act.symbol} (${out.method})`);
+        sendMacNotification(
+          'Antigravity Trading Bridge',
+          'Manual TP Attached',
+          `${dirLabel} ${act.qty}x ${act.symbol} | Limit TP @ ${act.tpPrice} (+$${act.tpUsd})`
+        );
+      } else if (out && out.placed && !out.verified) {
+        const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
+        console.log(`🛡️ [Manual TP Watcher] Native Limit TP not confirmed in broker.orders() for ${dirLabel} ${act.qty}x ${act.symbol} — live P&L auto-flatten guard (+$${act.tpUsd}) active`);
+      } else {
+        const errMsg = (out && out.error) ? out.error : 'Failed to attach manual TP order';
+        tpWatcherState.lastError = errMsg;
+        if (errMsg !== lastTpWatcherErrorLog) {
+          console.warn(`⚠️ [Manual TP Watcher] ${errMsg}`);
+          lastTpWatcherErrorLog = errMsg;
+        }
+      }
+    }
+
+    // 3. Attach Initial Hard Stop Loss on Manual Trades (when missing)
+    for (const act of (tslTickResult.initialSlActions || [])) {
+      const placeSlExpr = `(async () => {
+        const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+        if (!t) return { placed: false, verified: false, error: "Trading service unavailable" };
+        const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+        const broker = bc ? bc._activeBroker : null;
+        if (!broker) return { placed: false, verified: false, error: "Broker unavailable" };
+
+        const brokerTitle = broker.metainfo ? broker.metainfo().title : "Broker";
+        const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
+
+        if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') {
+          t.noConfirmEnabled.setValue(true);
+        }
+        if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') {
+          bc._noConfirmEnabled.setValue(true);
+        }
+
+        const specObj = {
+          symbol: ${JSON.stringify(act.symbol)},
+          side: ${act.orderSide},
+          type: 3, // 3 = Stop
+          qty: ${act.qty},
+          stopPrice: ${act.stopPrice},
+          ...(isIbkr ? { customFields: { outsideRTH: true } } : {})
+        };
+
+        let lastErr = null;
+        let placedMethod = null;
+        if (isIbkr && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.placeOrder(specObj);
+            placedMethod = "placeOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && typeof broker.createPlaceOrderContext === 'function') {
+          try {
+            const ctx = await broker.createPlaceOrderContext({ order: specObj, source: "instant", isDisposable: true });
+            if (ctx && typeof ctx.send === 'function') {
+              await ctx.send();
+              placedMethod = "createPlaceOrderContext";
+            }
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && !isIbkr && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.placeOrder(specObj);
+            placedMethod = "placeOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod && typeof t.createOrder === 'function') {
+          try {
+            await t.createOrder(specObj);
+            placedMethod = "createOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!placedMethod) {
+          return { placed: false, verified: false, error: lastErr ? lastErr.message : "No broker order method succeeded" };
+        }
+
+        await new Promise(r => setTimeout(r, 350));
+        let verified = false;
+        try {
+          const postOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+          verified = postOrders.some(o => {
+            const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+            const oType = Number(o.type);
+            const isStop = oType === 3 || oType === 4 || (Number(o.stopPrice) > 0 && oType !== 1);
+            return isWorking && isStop && Number(o.side) === ${act.orderSide} &&
+              String(o.symbol || '').toUpperCase() === ${JSON.stringify(String(act.symbol || '').toUpperCase())};
+          });
+        } catch (e) {}
+
+        return { placed: true, verified, method: placedMethod };
+      })()`;
+
+      const placeSlRes = await client.Runtime.evaluate({
+        expression: placeSlExpr,
+        returnByValue: true,
+        awaitPromise: true
+      });
+      const out = placeSlRes && placeSlRes.result ? placeSlRes.result.value : null;
+      if (out && out.placed && out.verified) {
+        verifiedSlPositions.add(act.key);
+        tslWatcherState.lastSlAttachedAt = new Date().toISOString();
+        tslWatcherState.lastError = null;
+        lastTslWatcherErrorLog = null;
+        const prevSnap = lastSeenOpenPositions.get(String(act.symbol || '').toUpperCase().trim());
+        if (prevSnap) prevSnap.slPrice = act.stopPrice;
+        const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
+        const slDesc = act.slMode === 'points' ? `${act.slValue} pts` : `-$${act.slValue}`;
+        console.log(`🛡️ [Manual SL Watcher] Verified Hard SL @ ${act.stopPrice} (${slDesc}) for ${dirLabel} ${act.qty}x ${act.symbol} (${out.method})`);
+        sendMacNotification(
+          'Antigravity Trading Bridge',
+          'Manual Hard SL Attached',
+          `${dirLabel} ${act.qty}x ${act.symbol} | Stop @ ${act.stopPrice} (${slDesc})`
+        );
+      } else if (out && out.placed && !out.verified) {
+        const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
+        console.warn(`⚠️ [Manual SL Watcher] Stop order submitted for ${dirLabel} ${act.qty}x ${act.symbol} @ ${act.stopPrice} but not yet confirmed in broker.orders()`);
+      } else {
+        const errMsg = (out && out.error) ? out.error : 'Failed to attach manual Hard SL order';
+        tslWatcherState.lastError = errMsg;
+        if (errMsg !== lastTslWatcherErrorLog) {
+          console.warn(`⚠️ [Manual SL Watcher] ${errMsg}`);
+          lastTslWatcherErrorLog = errMsg;
+        }
+      }
+    }
+
+    // 4. Stepped Monotonic Auto-TSL Modify (NEVER cancel-and-replace a Stop Loss!)
+    for (const act of (tslTickResult.tslModifyActions || [])) {
+      const modifySlExpr = `(async () => {
+        const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+        if (!t) return { modified: false, error: "Trading service unavailable" };
+        const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+        const broker = bc ? bc._activeBroker : null;
+        if (!broker) return { modified: false, error: "Broker unavailable" };
+
+        if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') {
+          t.noConfirmEnabled.setValue(true);
+        }
+        if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') {
+          bc._noConfirmEnabled.setValue(true);
+        }
+
+        function extractRoot(s) {
+          if (!s) return "";
+          let str = String(s).toUpperCase().trim();
+          if (str.includes(":")) str = str.split(":")[1];
+          str = str.replace(/[0-9]?!+$/, "");
+          str = str.replace(/[FGHJKMNQUVXZ]\\d{1,4}$/, "");
+          return str;
+        }
+
+        const targetSym = ${JSON.stringify(String(act.symbol || '').toUpperCase().trim())};
+        const targetRoot = ${JSON.stringify(String(act.symbolRoot || '').toUpperCase().trim())};
+        const targetSide = ${-act.posSide};
+        const newStop = ${act.newStopPrice};
+
+        const liveOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+        const isMatchingStop = (o, exactOnly) => {
+          if (!o || typeof o !== 'object') return false;
+          const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+          const oType = Number(o.type);
+          const isStop = oType === 3 || oType === 4 || (Number(o.stopPrice) > 0 && oType !== 1);
+          if (!isWorking || !isStop || Number(o.side) !== targetSide) return false;
+          const oSym = String(o.symbol || '').toUpperCase().trim();
+          if (targetSym && oSym === targetSym) return true;
+          if (!exactOnly && targetRoot && extractRoot(o.symbol) === targetRoot) return true;
+          return false;
+        };
+
+        const liveOrder = liveOrders.find(o => isMatchingStop(o, true)) || liveOrders.find(o => isMatchingStop(o, false)) || null;
+        if (!liveOrder) {
+          return { modified: false, error: "Working Stop Loss order not found for " + targetSym };
+        }
+
+        // Clone the FULL live broker order object so customFields, duration, parentId, parentType, extra are preserved
+        const modifiedOrder = { ...liveOrder, stopPrice: newStop };
+
+        let lastErr = null;
+        let modifiedMethod = null;
+        if (typeof broker.modifyOrder === 'function') {
+          try {
+            await broker.modifyOrder(modifiedOrder);
+            modifiedMethod = "modifyOrder";
+          } catch (e) { lastErr = e; }
+        }
+        if (!modifiedMethod && typeof broker.createEditOrderContext === 'function') {
+          try {
+            const ctx = await broker.createEditOrderContext({ order: modifiedOrder, source: "instant", isDisposable: true });
+            if (ctx && typeof ctx.send === 'function') {
+              await ctx.send();
+              modifiedMethod = "createEditOrderContext";
+            }
+          } catch (e) { lastErr = e; }
+        }
+
+        if (!modifiedMethod) {
+          return { modified: false, error: lastErr ? lastErr.message : "No broker modify method succeeded" };
+        }
+        return { modified: true, method: modifiedMethod, orderId: liveOrder.id ?? null };
+      })()`;
+
+      const modRes = await client.Runtime.evaluate({
+        expression: modifySlExpr,
+        returnByValue: true,
+        awaitPromise: true
+      });
+      const out = modRes && modRes.result ? modRes.result.value : null;
+      if (out && out.modified) {
+        const wm = tslWatermarks.get(act.key);
+        if (wm) {
+          wm.lastLockedPnlUsd = act.lockedPnlUsd;
+          wm.lastSlPrice = act.newStopPrice;
+          wm.modifications = (wm.modifications || 0) + 1;
+          wm.updatedAt = new Date().toISOString();
+          saveTslStateToDisk(tslWatermarks);
+        }
+        tslWatcherState.lastModifyAt = new Date().toISOString();
+        tslWatcherState.lastError = null;
+        lastTslWatcherErrorLog = null;
+        const prevSnap = lastSeenOpenPositions.get(String(act.symbol || '').toUpperCase().trim());
+        if (prevSnap) prevSnap.slPrice = act.newStopPrice;
+        const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
+        console.log(`🔒 [Auto-TSL] Ratcheted SL on ${act.symbol} (${dirLabel} ${act.qty}x): ${act.oldStopPrice ?? 'none'} → ${act.newStopPrice} (peak +$${Number(act.peakPnlUsd).toFixed(2)}, locked +$${Number(act.lockedPnlUsd).toFixed(2)}) via ${out.method}`);
+        sendMacNotification(
+          'Antigravity Trading Bridge',
+          'Auto-TSL Ratcheted',
+          `${dirLabel} ${act.qty}x ${act.symbol} | SL → ${act.newStopPrice} (Locked +$${Number(act.lockedPnlUsd).toFixed(2)})`
+        );
+      } else {
+        const errMsg = (out && out.error) ? out.error : 'Failed to modify Stop Loss for Auto-TSL';
+        tslWatcherState.lastError = errMsg;
+        if (errMsg !== lastTslWatcherErrorLog) {
+          console.warn(`⚠️ [Auto-TSL] ${errMsg}`);
+          lastTslWatcherErrorLog = errMsg;
+        }
+      }
+    }
+
+    if (tickResult.actions.length === 0) {
+      tpWatcherState.lastError = null;
+      lastTpWatcherErrorLog = null;
+    }
+    if ((tslTickResult.initialSlActions || []).length === 0 && (tslTickResult.tslModifyActions || []).length === 0) {
+      tslWatcherState.lastError = null;
+      lastTslWatcherErrorLog = null;
+    }
+  } catch (err) {
+    const msg = err && err.message ? err.message : String(err);
+    if (tpWatchActive) tpWatcherState.lastError = msg;
+    if (manualSlWatchActive || tslWatchActive) tslWatcherState.lastError = msg;
+    if (msg !== lastTpWatcherErrorLog) {
+      console.warn(`⚠️ [Bridge Watcher] ${msg}`);
+      lastTpWatcherErrorLog = msg;
+    }
+  } finally {
+    if (client) {
+      try { await client.close(); } catch { /* ignore */ }
+    }
+    tpWatcherBusy = false;
+  }
+}
+
+/**
+ * One-shot reprice of existing working Limit TP orders when the user updates
+ * Target ($ USD) and clicks Save in Segment 3 (sync_config).
+ * Never runs on the 2s watcher loop, so manual drags on TradingView are 100% respected.
+ */
+async function repriceWorkingTpOrders(targetTpUsd) {
+  if (!(Number(targetTpUsd) > 0)) return { repriced: [] };
+  let client = null;
+  try {
+    const conn = await getTradingViewClient();
+    client = conn.client;
+
+    const expr = `(async () => {
+      const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+      if (!t) return { repriced: [], error: "Trading service unavailable" };
+      const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+      const broker = bc ? bc._activeBroker : null;
+      if (!broker) return { repriced: [], error: "Broker unavailable" };
+
+      if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') t.noConfirmEnabled.setValue(true);
+      if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') bc._noConfirmEnabled.setValue(true);
+
+      const brokerTitle = broker.metainfo ? broker.metainfo().title : "Broker";
+      const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
+      const INSTRUMENT_SPECS = ${JSON.stringify(INSTRUMENT_SPECS)};
+      const reqTpUsd = ${Number(targetTpUsd)};
+
+      function extractRoot(s) {
+        if (!s) return "";
+        let str = String(s).toUpperCase().trim();
+        if (str.includes(":")) str = str.split(":")[1];
+        str = str.replace(/[0-9]?!+$/, "");
+        str = str.replace(/[FGHJKMNQUVXZ]\\d{1,4}$/, "");
+        return str;
+      }
+
+      function roundToTickLocal(val, tick) {
+        const p = Number(val);
+        const tk = Number(tick) || 0.01;
+        if (!Number.isFinite(p) || tk <= 0) return null;
+        const decimals = (String(tk).split('.')[1] || '').length;
+        return Number((Math.round(p / tk) * tk).toFixed(decimals));
+      }
+
+      const positions = typeof broker.positions === 'function' ? ((await broker.positions()) || []) : [];
+      const orders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+      const activePositions = positions.filter(p => p && Math.abs(Number(p.qty) || 0) > 0);
+      const repriced = [];
+
+      for (const pos of activePositions) {
+        const posSide = Number(pos.side) === -1 ? -1 : 1;
+        const absQty = Math.abs(Number(pos.qty) || 0);
+        const avgPrice = Number(pos.avgPrice);
+        const root = extractRoot(pos.symbol);
+        const spec = INSTRUMENT_SPECS[root];
+        if (!spec || !(spec.pointValue > 0) || !Number.isFinite(avgPrice) || avgPrice <= 0) continue;
+
+        const tpOrder = orders.find(o => {
+          const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+          const isLimit = Number(o.type) === 1;
+          const isOppSide = Number(o.side) === -posSide;
+          const isSameSym = String(o.symbol || '').toUpperCase() === String(pos.symbol || '').toUpperCase()
+            || (root && extractRoot(o.symbol) === root);
+          return isWorking && isLimit && isOppSide && isSameSym;
+        });
+        if (!tpOrder) continue;
+
+        const tpPoints = reqTpUsd / (absQty * spec.pointValue);
+        const rawTp = posSide === 1 ? (avgPrice + tpPoints) : (avgPrice - tpPoints);
+        const newTpPrice = rawTp > 0 ? roundToTickLocal(rawTp, spec.tick || 0.01) : null;
+        if (newTpPrice === null || newTpPrice <= 0) continue;
+
+        const oldLimit = Number(tpOrder.limitPrice);
+        if (Number.isFinite(oldLimit) && Math.abs(oldLimit - newTpPrice) < 1e-6) {
+          repriced.push({ symbol: pos.symbol, orderId: tpOrder.id, oldPrice: oldLimit, newPrice: newTpPrice, method: 'unchanged' });
+          continue;
+        }
+
+        let movedMethod = null;
+        let moveErr = null;
+        // 1. Prefer native broker.modifyOrder (100% safe on bracket orders, never touches Stop Loss)
+        if (typeof broker.modifyOrder === 'function') {
+          try {
+            await broker.modifyOrder({ ...tpOrder, limitPrice: newTpPrice });
+            movedMethod = 'modifyOrder';
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+          }
+        }
+
+        // 2. Fallback for standalone Limit TP orders only (never cancel a bracket child leg)
+        if (!movedMethod && !tpOrder.parentId && typeof broker.cancelOrder === 'function') {
+          try {
+            await broker.cancelOrder(tpOrder.id);
+            await new Promise(r => setTimeout(r, 250));
+            const newSpec = {
+              symbol: pos.symbol,
+              side: -posSide,
+              type: 1,
+              qty: absQty,
+              limitPrice: newTpPrice
+            };
+            if (isIbkr && typeof broker.placeOrder === 'function') {
+              await broker.placeOrder(newSpec);
+              movedMethod = 'cancel_and_placeOrder';
+            } else if (typeof broker.createPlaceOrderContext === 'function') {
+              const ctx = await broker.createPlaceOrderContext({ order: newSpec, source: "instant", isDisposable: true });
+              if (ctx && typeof ctx.send === 'function') {
+                await ctx.send();
+                movedMethod = 'cancel_and_context';
+              }
+            } else if (typeof broker.placeOrder === 'function') {
+              await broker.placeOrder(newSpec);
+              movedMethod = 'cancel_and_placeOrder';
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+          }
+        }
+
+        repriced.push({
+          symbol: pos.symbol,
+          posSide,
+          qty: absQty,
+          avgPrice,
+          orderId: tpOrder.id,
+          oldPrice: oldLimit,
+          newPrice: newTpPrice,
+          moved: Boolean(movedMethod),
+          method: movedMethod || 'failed',
+          error: movedMethod ? null : moveErr
+        });
+      }
+
+      return { repriced };
+    })()`;
+
+    const res = await client.Runtime.evaluate({
+      expression: expr,
+      returnByValue: true,
+      awaitPromise: true
+    });
+    const out = res && res.result ? res.result.value : { repriced: [] };
+    if (out && Array.isArray(out.repriced)) {
+      for (const r of out.repriced) {
+        if (r.moved || r.method === 'unchanged') {
+          const symRoot = extractSymbolRootHost(r.symbol);
+          const posKey = buildPositionKey({
+            symbolRoot: symRoot,
+            symbol: r.symbol,
+            side: r.posSide,
+            qty: r.qty,
+            avgPrice: r.avgPrice
+          });
+          processedTpPositions.add(posKey);
+          verifiedTpPositions.add(posKey);
+          userCancelledTpPositions.delete(posKey);
+          const prevSnap = lastSeenOpenPositions.get(String(r.symbol || '').toUpperCase().trim());
+          if (prevSnap) prevSnap.tpPrice = r.newPrice;
+          if (r.moved) {
+            console.log(`🎯 [TP Auto-Move] Moved Limit TP on ${r.symbol}: ${r.oldPrice} → ${r.newPrice} (+$${targetTpUsd}) via ${r.method}`);
+          }
+        }
+      }
+    }
+    return out;
+  } catch (err) {
+    return { repriced: [], error: err && err.message ? err.message : String(err) };
+  } finally {
+    if (client) {
+      try { await client.close(); } catch { /* ignore */ }
+    }
+  }
+}
+
+// -------------------------------------------------------------
 // HTTP Server
 // -------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
@@ -1735,6 +3611,36 @@ const server = http.createServer(async (req, res) => {
       uptime: `${hrs}h ${mins}m ${secs}s`,
       bridgePort: PORT,
       secretConfigured: Boolean(AUTH_SECRET),
+      runtimeConfig: { ...runtimeConfig },
+      tpWatcher: {
+        active: Boolean(runtimeConfig.tpEnabled && runtimeConfig.tpUsd > 0 && runtimeConfig.tpApplyManual),
+        trackedPositions: processedTpPositions.size,
+        lastCheckAt: tpWatcherState.lastCheckAt,
+        lastAttachedAt: tpWatcherState.lastAttachedAt,
+        lastError: tpWatcherState.lastError
+      },
+      tslWatcher: {
+        active: Boolean(runtimeConfig.tslEnabled && runtimeConfig.tslTriggerUsd > 0 && runtimeConfig.tslTrailUsd > 0),
+        manualSlActive: Boolean(runtimeConfig.slApplyManual && String(runtimeConfig.slMode || 'off').trim().toLowerCase() !== 'off' && runtimeConfig.slValue > 0),
+        armedPositions: Array.from(tslWatermarks.entries())
+          .filter(([, wm]) => wm && wm.armed)
+          .map(([key, wm]) => ({
+            key,
+            symbol: wm.symbol,
+            symbolRoot: wm.symbolRoot,
+            posSide: wm.posSide,
+            qty: wm.qty,
+            avgPrice: wm.avgPrice,
+            peakPnlUsd: wm.peakPnlUsd,
+            lastLockedPnlUsd: wm.lastLockedPnlUsd,
+            lastSlPrice: wm.lastSlPrice,
+            modifications: wm.modifications || 0,
+            updatedAt: wm.updatedAt
+          })),
+        lastCheckAt: tslWatcherState.lastCheckAt,
+        lastModifyAt: tslWatcherState.lastModifyAt,
+        lastError: tslWatcherState.lastError
+      },
       ...status
     }, null, 2));
     return;
@@ -1790,7 +3696,35 @@ const server = http.createServer(async (req, res) => {
       const contracts = parseFiniteNum(contractsParam);
       const all = payload.all === true || String(payload.all).toLowerCase() === 'true' || action === 'flatten_all' || url.searchParams.get('all') === 'true';
 
-      if (action === 'enter_long' || action === 'buy' || action === 'enter_short' || action === 'sell') {
+      if (action === 'sync_config') {
+        const prevTpEnabled = runtimeConfig.tpEnabled;
+        const prevTpUsd = runtimeConfig.tpUsd;
+        const updated = updateRuntimeConfig({
+          tpEnabled: payload.tpEnabled ?? payload.tp_enabled ?? url.searchParams.get('tpEnabled') ?? url.searchParams.get('tp_enabled'),
+          tpUsd: payload.tpUsd ?? payload.tp_usd ?? url.searchParams.get('tpUsd') ?? url.searchParams.get('tp_usd'),
+          tpApplyManual: payload.tpApplyManual ?? payload.tp_apply_manual ?? url.searchParams.get('tpApplyManual') ?? url.searchParams.get('tp_apply_manual'),
+          hollowExitInProfitOnly: payload.hollowExitInProfitOnly ?? payload.hollow_exit_in_profit_only ?? url.searchParams.get('hollowExitInProfitOnly') ?? url.searchParams.get('hollow_exit_in_profit_only'),
+          slMode: payload.slMode ?? payload.sl_mode ?? url.searchParams.get('slMode') ?? url.searchParams.get('sl_mode'),
+          slValue: payload.slValue ?? payload.sl_value ?? url.searchParams.get('slValue') ?? url.searchParams.get('sl_value'),
+          slApplyManual: payload.slApplyManual ?? payload.sl_apply_manual ?? url.searchParams.get('slApplyManual') ?? url.searchParams.get('sl_apply_manual'),
+          tslEnabled: payload.tslEnabled ?? payload.tsl_enabled ?? url.searchParams.get('tslEnabled') ?? url.searchParams.get('tsl_enabled'),
+          tslTriggerUsd: payload.tslTriggerUsd ?? payload.tsl_trigger_usd ?? url.searchParams.get('tslTriggerUsd') ?? url.searchParams.get('tsl_trigger_usd'),
+          tslTrailUsd: payload.tslTrailUsd ?? payload.tsl_trail_usd ?? url.searchParams.get('tslTrailUsd') ?? url.searchParams.get('tsl_trail_usd'),
+          tslStepUsd: payload.tslStepUsd ?? payload.tsl_step_usd ?? url.searchParams.get('tslStepUsd') ?? url.searchParams.get('tsl_step_usd')
+        });
+        let repriceResult = null;
+        if (updated.tpEnabled && updated.tpUsd > 0 && (!prevTpEnabled || updated.tpUsd !== prevTpUsd)) {
+          repriceResult = await repriceWorkingTpOrders(updated.tpUsd);
+        }
+        console.log('⚙️ Runtime config synced:', JSON.stringify(updated));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          actionTaken: 'config_synced',
+          runtimeConfig: updated,
+          ...(repriceResult ? { repriceResult } : {})
+        }));
+      } else if (action === 'enter_long' || action === 'buy' || action === 'enter_short' || action === 'sell') {
         try {
           const side = (action === 'enter_long' || action === 'buy') ? 1 : -1;
           const brokerSymbol = payload.brokerSymbol || url.searchParams.get('brokerSymbol') || null;
@@ -1802,11 +3736,14 @@ const server = http.createServer(async (req, res) => {
           const slUsd = parseFiniteNum(slUsdParam);
           const slPointsParam = payload.slPoints ?? payload.sl_points ?? url.searchParams.get('slPoints') ?? url.searchParams.get('sl_points') ?? null;
           const slPoints = parseFiniteNum(slPointsParam);
+          const tpUsdParam = payload.tpUsd ?? payload.tp_usd ?? url.searchParams.get('tpUsd') ?? url.searchParams.get('tp_usd') ?? null;
+          const tpUsd = parseFiniteNum(tpUsdParam);
           const priceParam = payload.price ?? url.searchParams.get('price') ?? null;
           const price = parseFiniteNum(priceParam);
           const entryQty = (contracts !== null && contracts > 0) ? contracts : 1;
+          const effectiveTpUsdLog = resolveEffectiveTpUsd(tpUsd, runtimeConfig);
 
-          console.log(`⚡ Executing ${action} (side=${side}) for symbol: ${brokerSymbol || symbol || 'ACTIVE CHART'} | Qty: ${entryQty} | Reverse: ${reverse} | SL USD: ${slUsd || 0} | SL Pts: ${slPoints || 0}...`);
+          console.log(`⚡ Executing ${action} (side=${side}) for symbol: ${brokerSymbol || symbol || 'ACTIVE CHART'} | Qty: ${entryQty} | Reverse: ${reverse} | SL USD: ${slUsd || 0} | SL Pts: ${slPoints || 0} | TP USD: ${effectiveTpUsdLog}...`);
           const result = await executeEnterPosition({
             side,
             symbol,
@@ -1815,6 +3752,7 @@ const server = http.createServer(async (req, res) => {
             reverse,
             slUsd,
             slPoints,
+            tpUsd,
             price
           });
           console.log('✅ Result:', JSON.stringify(result, null, 2));
@@ -1825,7 +3763,8 @@ const server = http.createServer(async (req, res) => {
             playSound('Ping');
           } else if (result.success) {
             const slInfo = result.slPrice ? ` | SL @ ${result.slPrice} (${result.slMethod})` : '';
-            sendMacNotification('Antigravity Trading Bridge', `Entered ${dirLabel}`, `${dirLabel} ${result.qty}x ${result.symbol}${slInfo}`);
+            const tpInfo = result.tpPrice && result.tpAttached ? ` | TP @ ${result.tpPrice} (${result.tpLayer})` : '';
+            sendMacNotification('Antigravity Trading Bridge', `Entered ${dirLabel}`, `${dirLabel} ${result.qty}x ${result.symbol}${slInfo}${tpInfo}`);
             playSound('Glass');
           } else {
             sendMacNotification('Antigravity Trading Bridge', 'Entry Error', result.error || 'Failed to enter position');
@@ -1845,8 +3784,15 @@ const server = http.createServer(async (req, res) => {
         try {
           const sideFilter = action === 'exit_long' ? 1 : -1;
           const dirLabel = sideFilter === 1 ? 'LONG' : 'SHORT';
-          console.log(`⚡ Executing ${action} (${dirLabel} only) for symbol: ${symbol || 'ACTIVE CHART'} | Contracts: ${contracts !== null ? contracts : 'ALL'}...`);
-          const result = await executeClosePosition({ symbol, all: false, contracts, sideFilter });
+          const onlyIfInProfitRaw = payload.onlyIfInProfit ?? payload.only_if_in_profit ?? url.searchParams.get('onlyIfInProfit') ?? url.searchParams.get('only_if_in_profit');
+          const onlyIfInProfit = resolveOnlyIfInProfit({
+            action,
+            payloadOnlyIfInProfit: onlyIfInProfitRaw,
+            config: runtimeConfig
+          });
+          const reqPrice = parseFiniteNum(payload.price ?? url.searchParams.get('price') ?? null);
+          console.log(`⚡ Executing ${action} (${dirLabel} only) for symbol: ${symbol || 'ACTIVE CHART'} | Contracts: ${contracts !== null ? contracts : 'ALL'} | OnlyIfInProfit: ${onlyIfInProfit}...`);
+          const result = await executeClosePosition({ symbol, all: false, contracts, sideFilter, onlyIfInProfit, price: reqPrice });
           console.log('✅ Result:', JSON.stringify(result, null, 2));
 
           const closedCount = result.closedPositions ? result.closedPositions.length : 0;
@@ -1875,7 +3821,7 @@ const server = http.createServer(async (req, res) => {
       } else if (action === 'close' || action === 'flatten' || action === 'flatten_all') {
         try {
           console.log(`⚡ Executing ${action} for symbol: ${symbol || 'ALL'} | Contracts: ${contracts !== null ? contracts : 'ALL'}...`);
-          const result = await executeClosePosition({ symbol, all, contracts });
+          const result = await executeClosePosition({ symbol, all, contracts, onlyIfInProfit: false });
           console.log('✅ Result:', JSON.stringify(result, null, 2));
 
           const closedCount = result.closedPositions ? result.closedPositions.length : 0;
@@ -1986,22 +3932,43 @@ const server = http.createServer(async (req, res) => {
 });
 
 // -------------------------------------------------------------
-// Start Server
+// Start Server (guarded for direct Node & PM2 execution)
 // -------------------------------------------------------------
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`=======================================================`);
-  console.log(`🚀 Antigravity TradingView Middle-Bridge Online`);
-  console.log(`📡 Local Port:         http://localhost:${PORT}`);
-  console.log(`🏥 Health Status:       http://localhost:${PORT}/health`);
-  console.log(`🎯 Webhook Target:     http://localhost:${PORT}/webhook`);
-  console.log(`🔐 Secret Protection:  ACTIVE`);
-  console.log(`📊 TradingView Port:   ${CDP_PORT}`);
-  console.log(`=======================================================`);
+export function startBridgeServer() {
+  loadRuntimeConfigFromDisk();
+  loadTslStateFromDisk();
 
-  // Pop initial startup banner
-  sendMacNotification(
-    'Antigravity Trading Bridge',
-    'Bridge Online & Listening',
-    `Listening on port ${PORT}. Ready to receive TradingView alerts.`
-  );
-});
+  if (!tpWatcherInterval) {
+    tpWatcherInterval = setInterval(() => {
+      runManualTpWatcherTick();
+    }, 2000);
+  }
+
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`=======================================================`);
+    console.log(`🚀 Antigravity TradingView Middle-Bridge Online`);
+    console.log(`📡 Local Port:         http://localhost:${PORT}`);
+    console.log(`🏥 Health Status:       http://localhost:${PORT}/health`);
+    console.log(`🎯 Webhook Target:     http://localhost:${PORT}/webhook`);
+    console.log(`🔐 Secret Protection:  ACTIVE`);
+    console.log(`📊 TradingView Port:   ${CDP_PORT}`);
+    console.log(`⚙️ Runtime Config:     TP=${runtimeConfig.tpEnabled ? `$${runtimeConfig.tpUsd} (manual=${runtimeConfig.tpApplyManual})` : 'OFF'} | SL=${runtimeConfig.slMode !== 'off' ? `${runtimeConfig.slValue} ${runtimeConfig.slMode} (manual=${runtimeConfig.slApplyManual})` : 'OFF'} | TSL=${runtimeConfig.tslEnabled ? `trigger=$${runtimeConfig.tslTriggerUsd}/trail=$${runtimeConfig.tslTrailUsd}/step=$${runtimeConfig.tslStepUsd}` : 'OFF'} | HollowProfitGuard=${runtimeConfig.hollowExitInProfitOnly ? 'ON' : 'OFF'}`);
+    console.log(`=======================================================`);
+
+    // Pop initial startup banner
+    sendMacNotification(
+      'Antigravity Trading Bridge',
+      'Bridge Online & Listening',
+      `Listening on port ${PORT}. Ready to receive TradingView alerts.`
+    );
+  });
+
+  return server;
+}
+
+const __bridgeFilename = fileURLToPath(import.meta.url);
+const isDirectMain = Boolean(process.argv[1] && path.resolve(process.argv[1]) === __bridgeFilename);
+const isPm2Main = Boolean(process.env.pm_exec_path && path.resolve(process.env.pm_exec_path) === __bridgeFilename);
+if (isDirectMain || isPm2Main) {
+  startBridgeServer();
+}
