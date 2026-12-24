@@ -10,6 +10,7 @@ import {
   getInstrumentSpec,
   isWorkingStopOrder,
   calculateInitialSlPrice,
+  computeQuantizedTslStop,
   evaluateTslAndManualSlTick,
   buildPositionKey,
   loadRuntimeConfigFromDisk,
@@ -388,6 +389,86 @@ test('Market-safety: never moves Long SL above markPrice or Short SL below markP
     entryInFlightCount: 0
   });
   assert.equal(resShort.tslModifyActions.length, 0);
+});
+
+test('Market-safe fallback (SHORT): stale peak +$153 past markPrice +$54 ratchets SL to 3633.7 (+$35) instead of freezing at 3638.2', () => {
+  const symbol = 'COMEX_MINI:MGCJ2027';
+  const wm = new Map();
+  const key = buildPositionKey({ symbol, side: -1, qty: 3, avgPrice: 3634.9 });
+  wm.set(key, { peakPnlUsd: 153, armed: true });
+
+  // Verify pure helper computes 3630.4 for stale peak +$153 and 3633.7 for live +$54
+  const staleCalc = computeQuantizedTslStop({
+    peakOrPnlUsd: 153,
+    triggerUsd: 30,
+    trailUsd: 15,
+    stepUsd: 10,
+    avgPrice: 3634.9,
+    absQty: 3,
+    posSide: -1,
+    spec: INSTRUMENT_SPECS.MGC
+  });
+  assert.equal(staleCalc.quantizedLockUsd, 135);
+  assert.equal(staleCalc.stopPrice, 3630.4);
+
+  const res = evaluateTslAndManualSlTick({
+    positions: [{ id: 'p1', symbol, side: -1, qty: 3, avgPrice: 3634.9, markPrice: 3633.1, unrealizedPl: 54 }],
+    orders: [{ id: 'sl1', symbol, side: 1, type: 3, qty: 3, stopPrice: 3638.2, status: 6 }],
+    config: { slApplyManual: false, slMode: 'off', slValue: 0, tslEnabled: true, tslTriggerUsd: 30, tslTrailUsd: 15, tslStepUsd: 10 },
+    watermarks: wm,
+    processedSlKeys: new Set(),
+    verifiedSlKeys: new Set(),
+    cancelledSlKeys: new Set(),
+    entryInFlightCount: 0
+  });
+  assert.equal(res.tslModifyActions.length, 1);
+  assert.equal(res.tslModifyActions[0].newStopPrice, 3633.7);
+  assert.equal(res.tslModifyActions[0].lockedPnlUsd, 35);
+  assert.ok(res.tslModifyActions[0].newStopPrice > 3633.1, 'SHORT stop must stay above markPrice');
+});
+
+test('Market-safe fallback (LONG): stale peak +$153 past markPrice +$54 ratchets SL cleanly below markPrice', () => {
+  const symbol = 'COMEX_MINI:MGCJ2027';
+  const wm = new Map();
+  const key = buildPositionKey({ symbol, side: 1, qty: 3, avgPrice: 3634.9 });
+  wm.set(key, { peakPnlUsd: 153, armed: true });
+
+  const res = evaluateTslAndManualSlTick({
+    positions: [{ id: 'p1', symbol, side: 1, qty: 3, avgPrice: 3634.9, markPrice: 3636.7, unrealizedPl: 54 }],
+    orders: [{ id: 'sl1', symbol, side: -1, type: 3, qty: 3, stopPrice: 3631.6, status: 6 }],
+    config: { slApplyManual: false, slMode: 'off', slValue: 0, tslEnabled: true, tslTriggerUsd: 30, tslTrailUsd: 15, tslStepUsd: 10 },
+    watermarks: wm,
+    processedSlKeys: new Set(),
+    verifiedSlKeys: new Set(),
+    cancelledSlKeys: new Set(),
+    entryInFlightCount: 0
+  });
+  assert.equal(res.tslModifyActions.length, 1);
+  assert.equal(res.tslModifyActions[0].newStopPrice, 3636.1);
+  assert.equal(res.tslModifyActions[0].lockedPnlUsd, 35);
+  assert.ok(res.tslModifyActions[0].newStopPrice < 3636.7, 'LONG stop must stay below markPrice');
+});
+
+test('Smart TSL restore with stale peak past markPrice restores at market-safe TSL price instead of -$100 initial SL', () => {
+  const symbol = 'COMEX_MINI:MGCJ2027';
+  const wm = new Map();
+  const key = buildPositionKey({ symbol, side: -1, qty: 3, avgPrice: 3634.9 });
+  wm.set(key, { peakPnlUsd: 153, armed: true });
+
+  const res = evaluateTslAndManualSlTick({
+    positions: [{ id: 'p1', symbol, side: -1, qty: 3, avgPrice: 3634.9, markPrice: 3633.1, unrealizedPl: 54 }],
+    orders: [], // Missing SL -> triggers Smart TSL Restore
+    config: { slApplyManual: true, slMode: 'usd', slValue: 100, tslEnabled: true, tslTriggerUsd: 30, tslTrailUsd: 15, tslStepUsd: 10 },
+    watermarks: wm,
+    processedSlKeys: new Set(),
+    verifiedSlKeys: new Set(),
+    cancelledSlKeys: new Set(),
+    entryInFlightCount: 0
+  });
+  assert.equal(res.initialSlActions.length, 1);
+  assert.equal(res.initialSlActions[0].slSource, 'tsl_restore');
+  assert.equal(res.initialSlActions[0].stopPrice, 3633.7);
+  assert.ok(res.initialSlActions[0].stopPrice > 3633.1, 'Restored SHORT SL must be above markPrice');
 });
 
 // -------------------------------------------------------------

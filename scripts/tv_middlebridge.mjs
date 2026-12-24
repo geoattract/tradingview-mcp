@@ -166,6 +166,8 @@ let tpWatcherBusy = false;
 let tpWatcherInterval = null;
 let lastTpWatcherErrorLog = null;
 let lastTslWatcherErrorLog = null;
+const tslModifyFailCooldown = new Map(); // positionKey -> cooldownUntilMs
+const TSL_MODIFY_FAIL_COOLDOWN_MS = 20_000;
 const tpWatcherState = {
   lastCheckAt: null,
   lastAttachedAt: null,
@@ -529,6 +531,41 @@ export function calculateInitialSlPrice({
   return roundToTick(rawStop, resolvedSpec.tick || 0.01);
 }
 
+export function computeQuantizedTslStop({
+  peakOrPnlUsd,
+  triggerUsd,
+  trailUsd,
+  stepUsd = 0,
+  avgPrice,
+  absQty,
+  posSide,
+  spec
+} = {}) {
+  const pnl = Number(peakOrPnlUsd);
+  const trigger = Number(triggerUsd);
+  const trail = Number(trailUsd);
+  const step = Math.max(0, Number(stepUsd) || 0);
+  const baseLock = trigger - trail;
+  const extraSteps = step > 0
+    ? Math.floor(((pnl - trigger) / step) + 1e-9) * step
+    : (pnl - trigger);
+  const quantizedLockUsd = baseLock + extraSteps;
+
+  if (
+    !Number.isFinite(avgPrice) || avgPrice <= 0 ||
+    !Number.isFinite(absQty) || absQty <= 0 ||
+    !spec || !(Number(spec.pointValue) > 0)
+  ) {
+    return { quantizedLockUsd, stopPrice: null };
+  }
+
+  const lockPoints = quantizedLockUsd / (absQty * spec.pointValue);
+  const rawStop = posSide === 1 ? (avgPrice + lockPoints) : (avgPrice - lockPoints);
+  const tick = spec.tick || 0.01;
+  const stopPrice = (Number.isFinite(rawStop) && rawStop > 0) ? roundToTick(rawStop, tick) : null;
+  return { quantizedLockUsd, stopPrice };
+}
+
 export function evaluateTslAndManualSlTick({
   positions = [],
   orders = [],
@@ -652,18 +689,48 @@ export function evaluateTslAndManualSlTick({
           const triggerUsd = Number(config.tslTriggerUsd);
           const trailUsd = Number(config.tslTrailUsd);
           if (Number.isFinite(bestPeak) && bestPeak >= triggerUsd) {
-            const baseLock = triggerUsd - trailUsd;
             const step = Math.max(0, Number(config.tslStepUsd) || 0);
-            const extraSteps = step > 0
-              ? Math.floor(((bestPeak - triggerUsd) / step) + 1e-9) * step
-              : (bestPeak - triggerUsd);
-            const quantizedLockUsd = baseLock + extraSteps;
-            const lockPoints = quantizedLockUsd / (absQty * spec.pointValue);
-            const rawTslStop = posSide === 1 ? (avgPrice + lockPoints) : (avgPrice - lockPoints);
-            const tslCandidate = rawTslStop > 0 ? roundToTick(rawTslStop, spec.tick || 0.01) : null;
-            const isMarketSafe = !(Number.isFinite(markPrice) && markPrice > 0)
+            const tick = spec.tick || 0.01;
+            const hasMark = Number.isFinite(markPrice) && markPrice > 0;
+            const checkSafe = (candidate) => !hasMark
               ? true
-              : (posSide === 1 ? (tslCandidate < markPrice) : (tslCandidate > markPrice));
+              : (posSide === 1 ? (candidate < markPrice) : (candidate > markPrice));
+
+            let { stopPrice: tslCandidate } = computeQuantizedTslStop({
+              peakOrPnlUsd: bestPeak,
+              triggerUsd,
+              trailUsd,
+              stepUsd: step,
+              avgPrice,
+              absQty,
+              posSide,
+              spec
+            });
+            let isMarketSafe = tslCandidate !== null && tslCandidate > 0 && checkSafe(tslCandidate);
+
+            if (!isMarketSafe && livePnlUsd !== null && livePnlUsd >= triggerUsd) {
+              const fb = computeQuantizedTslStop({
+                peakOrPnlUsd: livePnlUsd,
+                triggerUsd,
+                trailUsd,
+                stepUsd: step,
+                avgPrice,
+                absQty,
+                posSide,
+                spec
+              });
+              tslCandidate = fb.stopPrice;
+              isMarketSafe = tslCandidate !== null && tslCandidate > 0 && checkSafe(tslCandidate);
+              if (hasMark && tslCandidate !== null && (!isMarketSafe || Math.abs(markPrice - tslCandidate) < tick - 1e-9)) {
+                const nudgedRaw = posSide === 1 ? (markPrice - tick) : (markPrice + tick);
+                const nudged = nudgedRaw > 0 ? roundToTick(nudgedRaw, tick) : null;
+                if (nudged !== null && nudged > 0 && checkSafe(nudged)) {
+                  tslCandidate = nudged;
+                  isMarketSafe = true;
+                }
+              }
+            }
+
             if (tslCandidate !== null && tslCandidate > 0 && isMarketSafe) {
               stopPrice = tslCandidate;
               slSource = 'tsl_restore';
@@ -757,48 +824,80 @@ export function evaluateTslAndManualSlTick({
           watermarkDirty = true;
         }
 
-        const baseLock = triggerUsd - trailUsd;
         const step = Math.max(0, Number(config.tslStepUsd) || 0);
-        const extraSteps = step > 0
-          ? Math.floor(((wm.peakPnlUsd - triggerUsd) / step) + 1e-9) * step
-          : (wm.peakPnlUsd - triggerUsd);
-        const quantizedLockUsd = baseLock + extraSteps;
 
         if (Number.isFinite(avgPrice) && avgPrice > 0 && absQty > 0 && spec.pointValue > 0) {
-          const lockPoints = quantizedLockUsd / (absQty * spec.pointValue);
-          const rawStop = posSide === 1 ? (avgPrice + lockPoints) : (avgPrice - lockPoints);
           const tick = spec.tick || 0.01;
-          const newStopPrice = rawStop > 0 ? roundToTick(rawStop, tick) : null;
+          const hasMark = Number.isFinite(markPrice) && markPrice > 0;
+          const checkSafe = (candidate) => !hasMark
+            ? true
+            : (posSide === 1 ? (candidate < markPrice) : (candidate > markPrice));
 
-          if (newStopPrice !== null && newStopPrice > 0 && existingStop) {
-            const curStop = Number(existingStop.stopPrice);
-            const hasValidCurStop = Number.isFinite(curStop) && curStop > 0;
-            const halfTick = tick * 0.5;
-            const isStrictlyTighter = !hasValidCurStop
-              ? true
-              : (posSide === 1
-                ? (newStopPrice > curStop + halfTick)
-                : (newStopPrice < curStop - halfTick));
-            const isMarketSafe = !(Number.isFinite(markPrice) && markPrice > 0)
-              ? true
-              : (posSide === 1
-                ? (newStopPrice < markPrice)
-                : (newStopPrice > markPrice));
+          let { quantizedLockUsd, stopPrice: newStopPrice } = computeQuantizedTslStop({
+            peakOrPnlUsd: wm.peakPnlUsd,
+            triggerUsd,
+            trailUsd,
+            stepUsd: step,
+            avgPrice,
+            absQty,
+            posSide,
+            spec
+          });
 
-            if (isStrictlyTighter && isMarketSafe) {
-              tslModifyActions.push({
-                key,
-                symbol: pos.symbol,
-                symbolRoot,
-                posSide,
-                qty: absQty,
+          if (existingStop) {
+            let isMarketSafe = newStopPrice !== null && newStopPrice > 0 && checkSafe(newStopPrice);
+
+            if (!isMarketSafe && livePnlUsd !== null && livePnlUsd >= triggerUsd) {
+              const fb = computeQuantizedTslStop({
+                peakOrPnlUsd: livePnlUsd,
+                triggerUsd,
+                trailUsd,
+                stepUsd: step,
                 avgPrice,
-                order: existingStop,
-                oldStopPrice: hasValidCurStop ? curStop : null,
-                newStopPrice,
-                peakPnlUsd: wm.peakPnlUsd,
-                lockedPnlUsd: quantizedLockUsd
+                absQty,
+                posSide,
+                spec
               });
+              quantizedLockUsd = fb.quantizedLockUsd;
+              newStopPrice = fb.stopPrice;
+              isMarketSafe = newStopPrice !== null && newStopPrice > 0 && checkSafe(newStopPrice);
+              if (hasMark && newStopPrice !== null && (!isMarketSafe || Math.abs(markPrice - newStopPrice) < tick - 1e-9)) {
+                const nudgedRaw = posSide === 1 ? (markPrice - tick) : (markPrice + tick);
+                const nudged = nudgedRaw > 0 ? roundToTick(nudgedRaw, tick) : null;
+                if (nudged !== null && nudged > 0 && checkSafe(nudged)) {
+                  newStopPrice = nudged;
+                  quantizedLockUsd = Number(((posSide === 1 ? (newStopPrice - avgPrice) : (avgPrice - newStopPrice)) * absQty * spec.pointValue).toFixed(2));
+                  isMarketSafe = true;
+                }
+              }
+            }
+
+            if (newStopPrice !== null && newStopPrice > 0 && isMarketSafe) {
+              const curStop = Number(existingStop.stopPrice);
+              const hasValidCurStop = Number.isFinite(curStop) && curStop > 0;
+              const halfTick = tick * 0.5;
+              const isStrictlyTighter = !hasValidCurStop
+                ? true
+                : (posSide === 1
+                  ? (newStopPrice > curStop + halfTick)
+                  : (newStopPrice < curStop - halfTick));
+
+              if (isStrictlyTighter) {
+                tslModifyActions.push({
+                  key,
+                  symbol: pos.symbol,
+                  symbolRoot,
+                  posSide,
+                  qty: absQty,
+                  avgPrice,
+                  tick,
+                  order: existingStop,
+                  oldStopPrice: hasValidCurStop ? curStop : null,
+                  newStopPrice,
+                  peakPnlUsd: wm.peakPnlUsd,
+                  lockedPnlUsd: quantizedLockUsd
+                });
+              }
             }
           }
         }
@@ -959,7 +1058,7 @@ export function resolveOnlyIfInProfit({ action = '', payloadOnlyIfInProfit = und
 export function resolvePositionUnrealizedPlUsd(pos, { livePrice = null, reqPrice = null, specs = INSTRUMENT_SPECS } = {}) {
   if (!pos || typeof pos !== 'object') return { pnlUsd: null, source: 'unavailable' };
 
-  const directCandidates = [pos.unrealizedPl, pos.pl, pos.profit];
+  const directCandidates = [pos.unrealizedPl, pos.pl, pos.profit, pos.extra && pos.extra.pl];
   for (const val of directCandidates) {
     if (val !== undefined && val !== null && String(val).trim() !== '') {
       const n = Number(val);
@@ -967,7 +1066,7 @@ export function resolvePositionUnrealizedPlUsd(pos, { livePrice = null, reqPrice
     }
   }
 
-  const priceCandidates = [pos.last, pos.marketPrice, pos.currentPrice, pos.bid, pos.ask, livePrice, reqPrice];
+  const priceCandidates = [pos.lastPrice, pos.last, pos.marketPrice, pos.currentPrice, pos.bid, pos.ask, livePrice, reqPrice];
   let markPrice = null;
   for (const cp of priceCandidates) {
     if (cp !== undefined && cp !== null && String(cp).trim() !== '') {
@@ -2510,8 +2609,8 @@ async function getTradingStatus() {
           openPositionsCount: active.length,
           positions: active.map(p => {
             const pRoot = extractRoot(p.symbol);
-            const directPl = p.unrealizedPl ?? p.pl ?? null;
-            const rawMark = Number(p.last ?? p.marketPrice ?? p.currentPrice);
+            const directPl = p.unrealizedPl ?? p.pl ?? (p.extra && p.extra.pl) ?? null;
+            const rawMark = Number(p.lastPrice ?? p.last ?? p.marketPrice ?? p.currentPrice);
             const markPrice = (Number.isFinite(rawMark) && rawMark > 0)
               ? rawMark
               : (pRoot && pRoot === chartRoot && chartLastPrice ? chartLastPrice : null);
@@ -3002,7 +3101,7 @@ async function runManualTpWatcherTick() {
         brokerConnected: true,
         positions: positions.map(p => {
           const pRoot = extractRoot(p.symbol);
-          const rawMark = Number(p.last ?? p.marketPrice ?? p.currentPrice ?? p.bid ?? p.ask);
+          const rawMark = Number(p.lastPrice ?? p.last ?? p.marketPrice ?? p.currentPrice ?? p.bid ?? p.ask);
           const markPrice = (Number.isFinite(rawMark) && rawMark > 0)
             ? rawMark
             : (pRoot && pRoot === chartRoot && chartLastPrice ? chartLastPrice : null);
@@ -3014,7 +3113,7 @@ async function runManualTpWatcherTick() {
             avgPrice: p.avgPrice,
             last: markPrice,
             markPrice: markPrice,
-            unrealizedPl: p.unrealizedPl ?? p.pl ?? p.profit ?? null
+            unrealizedPl: p.unrealizedPl ?? p.pl ?? p.profit ?? (p.extra && p.extra.pl) ?? null
           };
         }),
         orders: orders.map(o => ({
@@ -3084,6 +3183,9 @@ async function runManualTpWatcherTick() {
 
     if (tslTickResult.watermarkDirty) {
       saveTslStateToDisk(tslWatermarks);
+    }
+    for (const pk of (tslTickResult.prunedKeys || [])) {
+      tslModifyFailCooldown.delete(pk);
     }
 
     // 1. Live P&L Hard TP Flatten (fires immediately whenever live unrealizedPl >= tpUsd)
@@ -3365,14 +3467,22 @@ async function runManualTpWatcherTick() {
       }
     }
 
-    // 4. Stepped Monotonic Auto-TSL Modify (NEVER cancel-and-replace a Stop Loss!)
+    // 4. Stepped Monotonic Auto-TSL Modify (4-Tier Verified Universal Order-Modify Engine)
     for (const act of (tslTickResult.tslModifyActions || [])) {
+      const failUntil = tslModifyFailCooldown.get(act.key) || 0;
+      if (Date.now() < failUntil) {
+        continue;
+      }
+      const orderTick = Number(act.tick) || (getInstrumentSpec(act.symbol).tick) || 0.01;
       const modifySlExpr = `(async () => {
         const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
-        if (!t) return { modified: false, error: "Trading service unavailable" };
+        if (!t) return { modified: false, verified: false, error: "Trading service unavailable" };
         const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
         const broker = bc ? bc._activeBroker : null;
-        if (!broker) return { modified: false, error: "Broker unavailable" };
+        if (!broker) return { modified: false, verified: false, error: "Broker unavailable" };
+
+        const brokerTitle = broker.metainfo ? broker.metainfo().title : "Broker";
+        const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
 
         if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') {
           t.noConfirmEnabled.setValue(true);
@@ -3394,8 +3504,8 @@ async function runManualTpWatcherTick() {
         const targetRoot = ${JSON.stringify(String(act.symbolRoot || '').toUpperCase().trim())};
         const targetSide = ${-act.posSide};
         const newStop = ${act.newStopPrice};
+        const tick = ${orderTick};
 
-        const liveOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
         const isMatchingStop = (o, exactOnly) => {
           if (!o || typeof o !== 'object') return false;
           const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
@@ -3408,36 +3518,194 @@ async function runManualTpWatcherTick() {
           return false;
         };
 
+        async function verifyStopMoved(targetStop, tk) {
+          await new Promise(r => setTimeout(r, 250));
+          try {
+            const postOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+            const exact = postOrders.filter(o => isMatchingStop(o, true));
+            const pool = exact.length > 0 ? exact : postOrders.filter(o => isMatchingStop(o, false));
+            for (const m of pool) {
+              const actual = Number(m.stopPrice);
+              if (Number.isFinite(actual) && Math.abs(actual - targetStop) <= tk * 0.55) {
+                return { ok: true, actualStopPrice: actual, orderId: m.id ?? null };
+              }
+            }
+            const firstActual = pool.length > 0 && Number.isFinite(Number(pool[0].stopPrice)) ? Number(pool[0].stopPrice) : null;
+            return { ok: false, actualStopPrice: firstActual, orderId: pool.length > 0 ? (pool[0].id ?? null) : null };
+          } catch (e) {
+            return { ok: false, actualStopPrice: null, orderId: null };
+          }
+        }
+
+        const liveOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
         const liveOrder = liveOrders.find(o => isMatchingStop(o, true)) || liveOrders.find(o => isMatchingStop(o, false)) || null;
         if (!liveOrder) {
-          return { modified: false, error: "Working Stop Loss order not found for " + targetSym };
+          return { modified: false, verified: false, error: "Working Stop Loss order not found for " + targetSym };
         }
 
         // Clone the FULL live broker order object so customFields, duration, parentId, parentType, extra are preserved
         const modifiedOrder = { ...liveOrder, stopPrice: newStop };
 
         let lastErr = null;
-        let modifiedMethod = null;
-        if (typeof broker.modifyOrder === 'function') {
+        let verifiedMethod = null;
+        let actualStopPrice = null;
+        let verifiedOrderId = liveOrder.id ?? null;
+        const attempts = [];
+
+        // Tier 0A: bc.modifyOrder (TradingView's universal cross-broker dispatcher: handles Position brackets, Order brackets, and standalone orders)
+        if (!verifiedMethod && typeof bc.modifyOrder === 'function') {
           try {
-            await broker.modifyOrder(modifiedOrder);
-            modifiedMethod = "modifyOrder";
-          } catch (e) { lastErr = e; }
-        }
-        if (!modifiedMethod && typeof broker.createEditOrderContext === 'function') {
-          try {
-            const ctx = await broker.createEditOrderContext({ order: modifiedOrder, source: "instant", isDisposable: true });
-            if (ctx && typeof ctx.send === 'function') {
-              await ctx.send();
-              modifiedMethod = "createEditOrderContext";
+            const ok = await bc.modifyOrder(modifiedOrder, { silently: true });
+            const v = await verifyStopMoved(newStop, tick);
+            if (v.ok) {
+              verifiedMethod = "bc.modifyOrder";
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("bc.modifyOrder(ok=" + String(ok) + ",unverified:" + v.actualStopPrice + ")");
             }
-          } catch (e) { lastErr = e; }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("bc.modifyOrder(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
         }
 
-        if (!modifiedMethod) {
-          return { modified: false, error: lastErr ? lastErr.message : "No broker modify method succeeded" };
+        // Tier 0B: Explicit broker.editPositionBrackets for ParentType.Position (parentType === 2, e.g. Paper Trading), preserving sibling TP leg
+        if (!verifiedMethod && Number(liveOrder.parentType) === 2 && liveOrder.parentId && typeof broker.editPositionBrackets === 'function') {
+          try {
+            const siblingTp = liveOrders.find(o => {
+              const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+              return isWorking && Number(o.type) === 1 && Number(o.side) === targetSide &&
+                String(o.parentId || '') === String(liveOrder.parentId);
+            });
+            const brackets = { stopLoss: newStop };
+            if (siblingTp && Number.isFinite(Number(siblingTp.limitPrice)) && Number(siblingTp.limitPrice) > 0) {
+              brackets.takeProfit = Number(siblingTp.limitPrice);
+            }
+            const ok = await broker.editPositionBrackets(liveOrder.parentId, brackets);
+            const v = await verifyStopMoved(newStop, tick);
+            if (v.ok) {
+              verifiedMethod = "editPositionBrackets";
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("editPositionBrackets(ok=" + String(ok) + ",unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("editPositionBrackets(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
         }
-        return { modified: true, method: modifiedMethod, orderId: liveOrder.id ?? null };
+
+        // Tier 1: broker.modifyOrder
+        if (!verifiedMethod && typeof broker.modifyOrder === 'function') {
+          try {
+            await broker.modifyOrder(modifiedOrder);
+            const v = await verifyStopMoved(newStop, tick);
+            if (v.ok) {
+              verifiedMethod = "modifyOrder";
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("modifyOrder(unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("modifyOrder(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
+        }
+
+        // Tier 2: broker.createEditOrderContext
+        if (!verifiedMethod && typeof broker.createEditOrderContext === 'function') {
+          try {
+            const ctx = await broker.createEditOrderContext({ order: modifiedOrder, source: "instant", isDisposable: true });
+            if (ctx && typeof ctx.setStopPrice === 'function') {
+              try { await ctx.setStopPrice(newStop); } catch (e) {}
+            }
+            if (ctx && typeof ctx.send === 'function') {
+              await ctx.send();
+              const v = await verifyStopMoved(newStop, tick);
+              if (v.ok) {
+                verifiedMethod = "createEditOrderContext";
+                actualStopPrice = v.actualStopPrice;
+                verifiedOrderId = v.orderId ?? verifiedOrderId;
+              } else {
+                attempts.push("createEditOrderContext(unverified:" + v.actualStopPrice + ")");
+              }
+            }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("createEditOrderContext(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
+        }
+
+        // Tier 3: trading.modifyOrder
+        if (!verifiedMethod && typeof t.modifyOrder === 'function') {
+          try {
+            await t.modifyOrder(modifiedOrder);
+            const v = await verifyStopMoved(newStop, tick);
+            if (v.ok) {
+              verifiedMethod = "trading.modifyOrder";
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("trading.modifyOrder(unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("trading.modifyOrder(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
+        }
+
+        // Tier 4: Standalone-Only Safe Fallback (ONLY when !liveOrder.parentId so bracket linkage is NEVER broken)
+        if (!verifiedMethod && !liveOrder.parentId && typeof broker.cancelOrder === 'function') {
+          try {
+            await broker.cancelOrder(liveOrder.id);
+            await new Promise(r => setTimeout(r, 250));
+            const replacementSpec = {
+              symbol: liveOrder.symbol || targetSym,
+              side: targetSide,
+              type: 3,
+              qty: liveOrder.qty,
+              stopPrice: newStop,
+              ...(isIbkr ? { customFields: { outsideRTH: true } } : {})
+            };
+            let placedVia = null;
+            if (isIbkr && typeof broker.placeOrder === 'function') {
+              await broker.placeOrder(replacementSpec);
+              placedVia = "cancel_and_placeOrder";
+            } else if (typeof broker.createPlaceOrderContext === 'function') {
+              const ctx = await broker.createPlaceOrderContext({ order: replacementSpec, source: "instant", isDisposable: true });
+              if (ctx && typeof ctx.send === 'function') {
+                await ctx.send();
+                placedVia = "cancel_and_context";
+              }
+            } else if (typeof broker.placeOrder === 'function') {
+              await broker.placeOrder(replacementSpec);
+              placedVia = "cancel_and_placeOrder";
+            }
+            if (placedVia) {
+              const v = await verifyStopMoved(newStop, tick);
+              if (v.ok) {
+                verifiedMethod = placedVia;
+                actualStopPrice = v.actualStopPrice;
+                verifiedOrderId = v.orderId ?? verifiedOrderId;
+              } else {
+                attempts.push(placedVia + "(unverified:" + v.actualStopPrice + ")");
+              }
+            }
+          } catch (e) {
+            lastErr = e;
+            attempts.push("cancel_and_replace(err:" + (e && e.message ? e.message : String(e)) + ")");
+          }
+        }
+
+        if (!verifiedMethod) {
+          const detail = attempts.length > 0 ? (" [" + attempts.join(", ") + "]") : "";
+          const baseMsg = lastErr && lastErr.message ? lastErr.message : ("Stop Loss modify could not be verified at " + newStop);
+          return { modified: false, verified: false, error: baseMsg + detail };
+        }
+        return { modified: true, verified: true, method: verifiedMethod, actualStopPrice: actualStopPrice, orderId: verifiedOrderId };
       })()`;
 
       const modRes = await client.Runtime.evaluate({
@@ -3446,11 +3714,13 @@ async function runManualTpWatcherTick() {
         awaitPromise: true
       });
       const out = modRes && modRes.result ? modRes.result.value : null;
-      if (out && out.modified) {
+      if (out && out.modified && out.verified) {
+        tslModifyFailCooldown.delete(act.key);
+        const appliedStop = Number.isFinite(Number(out.actualStopPrice)) ? Number(out.actualStopPrice) : act.newStopPrice;
         const wm = tslWatermarks.get(act.key);
         if (wm) {
           wm.lastLockedPnlUsd = act.lockedPnlUsd;
-          wm.lastSlPrice = act.newStopPrice;
+          wm.lastSlPrice = appliedStop;
           wm.modifications = (wm.modifications || 0) + 1;
           wm.updatedAt = new Date().toISOString();
           saveTslStateToDisk(tslWatermarks);
@@ -3459,21 +3729,20 @@ async function runManualTpWatcherTick() {
         tslWatcherState.lastError = null;
         lastTslWatcherErrorLog = null;
         const prevSnap = lastSeenOpenPositions.get(String(act.symbol || '').toUpperCase().trim());
-        if (prevSnap) prevSnap.slPrice = act.newStopPrice;
+        if (prevSnap) prevSnap.slPrice = appliedStop;
         const dirLabel = act.posSide === 1 ? 'LONG' : 'SHORT';
-        console.log(`🔒 [Auto-TSL] Ratcheted SL on ${act.symbol} (${dirLabel} ${act.qty}x): ${act.oldStopPrice ?? 'none'} → ${act.newStopPrice} (peak +$${Number(act.peakPnlUsd).toFixed(2)}, locked +$${Number(act.lockedPnlUsd).toFixed(2)}) via ${out.method}`);
+        console.log(`🔒 [Auto-TSL] Ratcheted SL on ${act.symbol} (${dirLabel} ${act.qty}x): ${act.oldStopPrice ?? 'none'} → ${appliedStop} (peak +$${Number(act.peakPnlUsd).toFixed(2)}, locked +$${Number(act.lockedPnlUsd).toFixed(2)}) via ${out.method}`);
         sendMacNotification(
           'Antigravity Trading Bridge',
           'Auto-TSL Ratcheted',
-          `${dirLabel} ${act.qty}x ${act.symbol} | SL → ${act.newStopPrice} (Locked +$${Number(act.lockedPnlUsd).toFixed(2)})`
+          `${dirLabel} ${act.qty}x ${act.symbol} | SL → ${appliedStop} (Locked +$${Number(act.lockedPnlUsd).toFixed(2)})`
         );
       } else {
-        const errMsg = (out && out.error) ? out.error : 'Failed to modify Stop Loss for Auto-TSL';
+        tslModifyFailCooldown.set(act.key, Date.now() + TSL_MODIFY_FAIL_COOLDOWN_MS);
+        const errMsg = (out && out.error) ? out.error : 'Failed to verify Stop Loss modification for Auto-TSL';
         tslWatcherState.lastError = errMsg;
-        if (errMsg !== lastTslWatcherErrorLog) {
-          console.warn(`⚠️ [Auto-TSL] ${errMsg}`);
-          lastTslWatcherErrorLog = errMsg;
-        }
+        console.warn(`⚠️ [Auto-TSL] ${act.symbol} SL modify to ${act.newStopPrice} failed (backing off 20s): ${errMsg}`);
+        lastTslWatcherErrorLog = errMsg;
       }
     }
 
@@ -3545,6 +3814,33 @@ async function repriceWorkingTpOrders(targetTpUsd) {
         return Number((Math.round(p / tk) * tk).toFixed(decimals));
       }
 
+      async function verifyLimitMoved(posSym, posRoot, oppSide, targetLimit, tk) {
+        await new Promise(r => setTimeout(r, 250));
+        try {
+          const postOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+          const posSymUp = String(posSym || '').toUpperCase().trim();
+          const matching = postOrders.filter(o => {
+            if (!o || typeof o !== 'object') return false;
+            const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+            const isLimit = Number(o.type) === 1;
+            const isOppSide = Number(o.side) === oppSide;
+            const oSym = String(o.symbol || '').toUpperCase().trim();
+            const isSameSym = oSym === posSymUp || (posRoot && extractRoot(o.symbol) === posRoot);
+            return isWorking && isLimit && isOppSide && isSameSym;
+          });
+          for (const m of matching) {
+            const actual = Number(m.limitPrice);
+            if (Number.isFinite(actual) && Math.abs(actual - targetLimit) <= tk * 0.55) {
+              return { ok: true, actualLimitPrice: actual, orderId: m.id ?? null };
+            }
+          }
+          const firstActual = matching.length > 0 && Number.isFinite(Number(matching[0].limitPrice)) ? Number(matching[0].limitPrice) : null;
+          return { ok: false, actualLimitPrice: firstActual, orderId: matching.length > 0 ? (matching[0].id ?? null) : null };
+        } catch (e) {
+          return { ok: false, actualLimitPrice: null, orderId: null };
+        }
+      }
+
       const positions = typeof broker.positions === 'function' ? ((await broker.positions()) || []) : [];
       const orders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
       const activePositions = positions.filter(p => p && Math.abs(Number(p.qty) || 0) > 0);
@@ -3568,30 +3864,86 @@ async function repriceWorkingTpOrders(targetTpUsd) {
         });
         if (!tpOrder) continue;
 
+        const orderTick = spec.tick || 0.01;
         const tpPoints = reqTpUsd / (absQty * spec.pointValue);
         const rawTp = posSide === 1 ? (avgPrice + tpPoints) : (avgPrice - tpPoints);
-        const newTpPrice = rawTp > 0 ? roundToTickLocal(rawTp, spec.tick || 0.01) : null;
+        const newTpPrice = rawTp > 0 ? roundToTickLocal(rawTp, orderTick) : null;
         if (newTpPrice === null || newTpPrice <= 0) continue;
 
         const oldLimit = Number(tpOrder.limitPrice);
         if (Number.isFinite(oldLimit) && Math.abs(oldLimit - newTpPrice) < 1e-6) {
-          repriced.push({ symbol: pos.symbol, orderId: tpOrder.id, oldPrice: oldLimit, newPrice: newTpPrice, method: 'unchanged' });
+          repriced.push({ symbol: pos.symbol, posSide, qty: absQty, avgPrice, orderId: tpOrder.id, oldPrice: oldLimit, newPrice: newTpPrice, method: 'unchanged' });
           continue;
         }
 
+        const modifiedTp = { ...tpOrder, limitPrice: newTpPrice };
         let movedMethod = null;
+        let actualLimitPrice = null;
+        let verifiedOrderId = tpOrder.id ?? null;
         let moveErr = null;
-        // 1. Prefer native broker.modifyOrder (100% safe on bracket orders, never touches Stop Loss)
-        if (typeof broker.modifyOrder === 'function') {
+        const attempts = [];
+
+        // Tier 1: broker.modifyOrder
+        if (!movedMethod && typeof broker.modifyOrder === 'function') {
           try {
-            await broker.modifyOrder({ ...tpOrder, limitPrice: newTpPrice });
-            movedMethod = 'modifyOrder';
+            await broker.modifyOrder(modifiedTp);
+            const v = await verifyLimitMoved(pos.symbol, root, -posSide, newTpPrice, orderTick);
+            if (v.ok) {
+              movedMethod = 'modifyOrder';
+              actualLimitPrice = v.actualLimitPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("modifyOrder(unverified:" + v.actualLimitPrice + ")");
+            }
           } catch (e) {
             moveErr = e && e.message ? e.message : String(e);
+            attempts.push("modifyOrder(err:" + moveErr + ")");
           }
         }
 
-        // 2. Fallback for standalone Limit TP orders only (never cancel a bracket child leg)
+        // Tier 2: broker.createEditOrderContext
+        if (!movedMethod && typeof broker.createEditOrderContext === 'function') {
+          try {
+            const ctx = await broker.createEditOrderContext({ order: modifiedTp, source: "instant", isDisposable: true });
+            if (ctx && typeof ctx.setLimitPrice === 'function') {
+              try { await ctx.setLimitPrice(newTpPrice); } catch (e) {}
+            }
+            if (ctx && typeof ctx.send === 'function') {
+              await ctx.send();
+              const v = await verifyLimitMoved(pos.symbol, root, -posSide, newTpPrice, orderTick);
+              if (v.ok) {
+                movedMethod = 'createEditOrderContext';
+                actualLimitPrice = v.actualLimitPrice;
+                verifiedOrderId = v.orderId ?? verifiedOrderId;
+              } else {
+                attempts.push("createEditOrderContext(unverified:" + v.actualLimitPrice + ")");
+              }
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("createEditOrderContext(err:" + moveErr + ")");
+          }
+        }
+
+        // Tier 3: trading.modifyOrder
+        if (!movedMethod && typeof t.modifyOrder === 'function') {
+          try {
+            await t.modifyOrder(modifiedTp);
+            const v = await verifyLimitMoved(pos.symbol, root, -posSide, newTpPrice, orderTick);
+            if (v.ok) {
+              movedMethod = 'trading.modifyOrder';
+              actualLimitPrice = v.actualLimitPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("trading.modifyOrder(unverified:" + v.actualLimitPrice + ")");
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("trading.modifyOrder(err:" + moveErr + ")");
+          }
+        }
+
+        // Tier 4: Fallback for standalone Limit TP orders only (never cancel a bracket child leg)
         if (!movedMethod && !tpOrder.parentId && typeof broker.cancelOrder === 'function') {
           try {
             await broker.cancelOrder(tpOrder.id);
@@ -3603,35 +3955,49 @@ async function repriceWorkingTpOrders(targetTpUsd) {
               qty: absQty,
               limitPrice: newTpPrice
             };
+            let placedVia = null;
             if (isIbkr && typeof broker.placeOrder === 'function') {
               await broker.placeOrder(newSpec);
-              movedMethod = 'cancel_and_placeOrder';
+              placedVia = 'cancel_and_placeOrder';
             } else if (typeof broker.createPlaceOrderContext === 'function') {
               const ctx = await broker.createPlaceOrderContext({ order: newSpec, source: "instant", isDisposable: true });
               if (ctx && typeof ctx.send === 'function') {
                 await ctx.send();
-                movedMethod = 'cancel_and_context';
+                placedVia = 'cancel_and_context';
               }
             } else if (typeof broker.placeOrder === 'function') {
               await broker.placeOrder(newSpec);
-              movedMethod = 'cancel_and_placeOrder';
+              placedVia = 'cancel_and_placeOrder';
+            }
+            if (placedVia) {
+              const v = await verifyLimitMoved(pos.symbol, root, -posSide, newTpPrice, orderTick);
+              if (v.ok) {
+                movedMethod = placedVia;
+                actualLimitPrice = v.actualLimitPrice;
+                verifiedOrderId = v.orderId ?? verifiedOrderId;
+              } else {
+                attempts.push(placedVia + "(unverified:" + v.actualLimitPrice + ")");
+              }
             }
           } catch (e) {
             moveErr = e && e.message ? e.message : String(e);
+            attempts.push("cancel_and_replace(err:" + moveErr + ")");
           }
         }
 
+        const detail = attempts.length > 0 ? (" [" + attempts.join(", ") + "]") : "";
         repriced.push({
           symbol: pos.symbol,
           posSide,
           qty: absQty,
           avgPrice,
-          orderId: tpOrder.id,
+          orderId: verifiedOrderId,
           oldPrice: oldLimit,
-          newPrice: newTpPrice,
+          newPrice: actualLimitPrice ?? newTpPrice,
           moved: Boolean(movedMethod),
+          verified: Boolean(movedMethod),
           method: movedMethod || 'failed',
-          error: movedMethod ? null : moveErr
+          error: movedMethod ? null : ((moveErr || ("Limit TP modify could not be verified at " + newTpPrice)) + detail)
         });
       }
 
