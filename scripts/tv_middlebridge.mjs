@@ -2891,11 +2891,14 @@ async function executeCheckAlertSync() {
     let msgJson = null;
     try { msgJson = JSON.parse(a.message); } catch { /* plain text message */ }
     const comment = (msgJson && typeof msgJson.comment === 'string') ? msgJson.comment : '';
+    const hasUtPresetInputs = Boolean(
+      (a.inputs && typeof a.inputs.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_0))
+      || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1))
+    );
+    const hasUtText = /ut\s*bot/i.test(comment) || /ut\s*bot/i.test(a.message);
     const isUt = (a.pineId && knownPineIds.has(a.pineId))
-      || /ut\s*bot/i.test(comment)
-      || /ut\s*bot/i.test(a.message)
-      || (a.inputs && typeof a.inputs.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_0))
-      || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1));
+      || hasUtPresetInputs
+      || (Boolean(a.pineId) && hasUtText);
     if (!isUt) continue;
 
     const aRoot = extractSymbolRootHost(a.symbol);
