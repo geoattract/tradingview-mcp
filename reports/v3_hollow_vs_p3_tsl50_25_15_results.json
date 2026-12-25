@@ -1,0 +1,182 @@
+{
+  "MGC1!": {
+    "range": "2026-10-04 to 2026-12-18",
+    "bars": 15123,
+    "results": {
+      "asian": {
+        "Hollow_TSL_50_25_15": {
+          "trades": 94,
+          "win_rate": 61.7,
+          "net_pnl": -855.0,
+          "avg_trade": -9.1,
+          "pf": 0.79,
+          "max_dd": 1636.0,
+          "roi_50k_pct": -1.71,
+          "ret_to_dd": -0.52
+        },
+        "Preset3_TSL_50_25_15": {
+          "trades": 165,
+          "win_rate": 58.8,
+          "net_pnl": -2973.0,
+          "avg_trade": -18.02,
+          "pf": 0.67,
+          "max_dd": 3572.0,
+          "roi_50k_pct": -5.95,
+          "ret_to_dd": -0.83
+        },
+        "Hollow_NoTSL_SL200": {
+          "trades": 85,
+          "win_rate": 32.9,
+          "net_pnl": 2635.0,
+          "avg_trade": 31.0,
+          "pf": 1.29,
+          "max_dd": 2153.0,
+          "roi_50k_pct": 5.27,
+          "ret_to_dd": 1.22
+        },
+        "Preset3_NoTSL_SL200": {
+          "trades": 165,
+          "win_rate": 35.8,
+          "net_pnl": -3119.0,
+          "avg_trade": -18.9,
+          "pf": 0.81,
+          "max_dd": 5362.0,
+          "roi_50k_pct": -6.24,
+          "ret_to_dd": -0.58
+        }
+      },
+      "24h": {
+        "Hollow_TSL_50_25_15": {
+          "trades": 352,
+          "win_rate": 63.6,
+          "net_pnl": -5635.0,
+          "avg_trade": -16.01,
+          "pf": 0.68,
+          "max_dd": 6068.0,
+          "roi_50k_pct": -11.27,
+          "ret_to_dd": -0.93
+        },
+        "Preset3_TSL_50_25_15": {
+          "trades": 519,
+          "win_rate": 61.5,
+          "net_pnl": -8667.0,
+          "avg_trade": -16.7,
+          "pf": 0.71,
+          "max_dd": 9061.0,
+          "roi_50k_pct": -17.33,
+          "ret_to_dd": -0.96
+        },
+        "Hollow_NoTSL_SL200": {
+          "trades": 256,
+          "win_rate": 27.0,
+          "net_pnl": 1650.0,
+          "avg_trade": 6.45,
+          "pf": 1.05,
+          "max_dd": 5401.0,
+          "roi_50k_pct": 3.3,
+          "ret_to_dd": 0.31
+        },
+        "Preset3_NoTSL_SL200": {
+          "trades": 519,
+          "win_rate": 31.6,
+          "net_pnl": -1637.0,
+          "avg_trade": -3.15,
+          "pf": 0.97,
+          "max_dd": 9514.0,
+          "roi_50k_pct": -3.27,
+          "ret_to_dd": -0.17
+        }
+      }
+    }
+  },
+  "MNQ1!": {
+    "range": "2026-10-04 to 2026-12-16",
+    "bars": 14364,
+    "results": {
+      "asian": {
+        "Hollow_TSL_50_25_15": {
+          "trades": 100,
+          "win_rate": 64.0,
+          "net_pnl": 397.0,
+          "avg_trade": 3.97,
+          "pf": 1.09,
+          "max_dd": 859.0,
+          "roi_50k_pct": 0.79,
+          "ret_to_dd": 0.46
+        },
+        "Preset3_TSL_50_25_15": {
+          "trades": 126,
+          "win_rate": 59.5,
+          "net_pnl": -1065.0,
+          "avg_trade": -8.45,
+          "pf": 0.84,
+          "max_dd": 1651.0,
+          "roi_50k_pct": -2.13,
+          "ret_to_dd": -0.65
+        },
+        "Hollow_NoTSL_SL200": {
+          "trades": 82,
+          "win_rate": 39.0,
+          "net_pnl": 5010.0,
+          "avg_trade": 61.1,
+          "pf": 1.57,
+          "max_dd": 1204.0,
+          "roi_50k_pct": 10.02,
+          "ret_to_dd": 4.16
+        },
+        "Preset3_NoTSL_SL200": {
+          "trades": 126,
+          "win_rate": 34.1,
+          "net_pnl": 2045.0,
+          "avg_trade": 16.23,
+          "pf": 1.15,
+          "max_dd": 2112.0,
+          "roi_50k_pct": 4.09,
+          "ret_to_dd": 0.97
+        }
+      },
+      "24h": {
+        "Hollow_TSL_50_25_15": {
+          "trades": 378,
+          "win_rate": 62.2,
+          "net_pnl": 1969.0,
+          "avg_trade": 5.21,
+          "pf": 1.1,
+          "max_dd": 1751.0,
+          "roi_50k_pct": 3.94,
+          "ret_to_dd": 1.12
+        },
+        "Preset3_TSL_50_25_15": {
+          "trades": 535,
+          "win_rate": 57.0,
+          "net_pnl": -2503.0,
+          "avg_trade": -4.68,
+          "pf": 0.92,
+          "max_dd": 5952.0,
+          "roi_50k_pct": -5.01,
+          "ret_to_dd": -0.42
+        },
+        "Hollow_NoTSL_SL200": {
+          "trades": 305,
+          "win_rate": 21.3,
+          "net_pnl": -4945.0,
+          "avg_trade": -16.21,
+          "pf": 0.89,
+          "max_dd": 8824.0,
+          "roi_50k_pct": -9.89,
+          "ret_to_dd": -0.56
+        },
+        "Preset3_NoTSL_SL200": {
+          "trades": 534,
+          "win_rate": 22.8,
+          "net_pnl": -3694.0,
+          "avg_trade": -6.92,
+          "pf": 0.95,
+          "max_dd": 12960.0,
+          "roi_50k_pct": -7.39,
+          "ret_to_dd": -0.29
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "MGC1!": {
+    "range": "2026-10-04 to 2026-12-18",
+    "bars": 15123,
+    "scenarios": {
+      "both_Full_100%": {
+        "total_hollow_signals": 381,
+        "hollow_only_SL150": {
+          "trades": 77,
+          "win_rate": 33.8,
+          "net_pnl": 186.5,
+          "pf": 1.03,
+          "max_dd": 1449.5
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 82,
+          "win_rate": 61.0,
+          "net_pnl": -1328.0,
+          "pf": 0.66,
+          "max_dd": 1440.0
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 81,
+          "win_rate": 49.4,
+          "net_pnl": -641.5,
+          "pf": 0.86,
+          "max_dd": 1456.0
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 47,
+          "win_rate": 40.4,
+          "net_pnl": 923.5,
+          "pf": 1.5,
+          "max_dd": 679.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 47,
+          "win_rate": 57.4,
+          "net_pnl": 1282.5,
+          "pf": 1.87,
+          "max_dd": 484.0
+        }
+      },
+      "both_3/4_75%": {
+        "total_hollow_signals": 418,
+        "hollow_only_SL150": {
+          "trades": 83,
+          "win_rate": 33.7,
+          "net_pnl": -58.5,
+          "pf": 0.99,
+          "max_dd": 1555.0
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 88,
+          "win_rate": 60.2,
+          "net_pnl": -1411.0,
+          "pf": 0.66,
+          "max_dd": 1606.5
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 86,
+          "win_rate": 48.8,
+          "net_pnl": -927.0,
+          "pf": 0.81,
+          "max_dd": 1546.5
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 47,
+          "win_rate": 40.4,
+          "net_pnl": 907.5,
+          "pf": 1.48,
+          "max_dd": 680.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 47,
+          "win_rate": 57.4,
+          "net_pnl": 1266.5,
+          "pf": 1.85,
+          "max_dd": 485.0
+        }
+      },
+      "tenkan_Full_100%": {
+        "total_hollow_signals": 727,
+        "hollow_only_SL150": {
+          "trades": 132,
+          "win_rate": 37.1,
+          "net_pnl": -541.0,
+          "pf": 0.93,
+          "max_dd": 1706.5
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 140,
+          "win_rate": 62.9,
+          "net_pnl": -706.0,
+          "pf": 0.88,
+          "max_dd": 1301.0
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 137,
+          "win_rate": 49.6,
+          "net_pnl": -986.5,
+          "pf": 0.86,
+          "max_dd": 1694.5
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 47,
+          "win_rate": 38.3,
+          "net_pnl": 117.5,
+          "pf": 1.06,
+          "max_dd": 771.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 47,
+          "win_rate": 53.2,
+          "net_pnl": 728.5,
+          "pf": 1.48,
+          "max_dd": 396.0
+        }
+      },
+      "tenkan_3/4_75%": {
+        "total_hollow_signals": 764,
+        "hollow_only_SL150": {
+          "trades": 137,
+          "win_rate": 37.2,
+          "net_pnl": -868.5,
+          "pf": 0.9,
+          "max_dd": 2008.0
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 145,
+          "win_rate": 62.8,
+          "net_pnl": -969.5,
+          "pf": 0.84,
+          "max_dd": 1369.0
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 142,
+          "win_rate": 49.3,
+          "net_pnl": -1563.0,
+          "pf": 0.79,
+          "max_dd": 1897.0
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 47,
+          "win_rate": 38.3,
+          "net_pnl": 78.5,
+          "pf": 1.04,
+          "max_dd": 773.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 47,
+          "win_rate": 53.2,
+          "net_pnl": 726.5,
+          "pf": 1.48,
+          "max_dd": 405.0
+        }
+      }
+    }
+  },
+  "MNQ1!": {
+    "range": "2026-10-04 to 2026-12-16",
+    "bars": 14364,
+    "scenarios": {
+      "both_Full_100%": {
+        "total_hollow_signals": 385,
+        "hollow_only_SL150": {
+          "trades": 77,
+          "win_rate": 42.9,
+          "net_pnl": 1671.0,
+          "pf": 1.32,
+          "max_dd": 989.5
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 89,
+          "win_rate": 64.0,
+          "net_pnl": -884.5,
+          "pf": 0.77,
+          "max_dd": 1188.5
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 81,
+          "win_rate": 58.0,
+          "net_pnl": 79.0,
+          "pf": 1.02,
+          "max_dd": 787.0
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 36,
+          "win_rate": 55.6,
+          "net_pnl": 1966.5,
+          "pf": 2.08,
+          "max_dd": 521.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 36,
+          "win_rate": 63.9,
+          "net_pnl": 435.5,
+          "pf": 1.3,
+          "max_dd": 624.0
+        }
+      },
+      "both_3/4_75%": {
+        "total_hollow_signals": 421,
+        "hollow_only_SL150": {
+          "trades": 81,
+          "win_rate": 43.2,
+          "net_pnl": 1890.0,
+          "pf": 1.36,
+          "max_dd": 979.5
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 92,
+          "win_rate": 65.2,
+          "net_pnl": -650.0,
+          "pf": 0.82,
+          "max_dd": 1192.0
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 85,
+          "win_rate": 58.8,
+          "net_pnl": 637.0,
+          "pf": 1.15,
+          "max_dd": 921.0
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 36,
+          "win_rate": 55.6,
+          "net_pnl": 1963.5,
+          "pf": 2.08,
+          "max_dd": 524.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 36,
+          "win_rate": 63.9,
+          "net_pnl": 432.5,
+          "pf": 1.29,
+          "max_dd": 627.0
+        }
+      },
+      "tenkan_Full_100%": {
+        "total_hollow_signals": 698,
+        "hollow_only_SL150": {
+          "trades": 139,
+          "win_rate": 40.3,
+          "net_pnl": -1287.0,
+          "pf": 0.86,
+          "max_dd": 3009.0
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 158,
+          "win_rate": 63.3,
+          "net_pnl": -2105.5,
+          "pf": 0.7,
+          "max_dd": 2355.5
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 145,
+          "win_rate": 53.1,
+          "net_pnl": -911.0,
+          "pf": 0.89,
+          "max_dd": 1888.5
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 36,
+          "win_rate": 50.0,
+          "net_pnl": 1417.5,
+          "pf": 1.81,
+          "max_dd": 659.5
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 36,
+          "win_rate": 58.3,
+          "net_pnl": 224.5,
+          "pf": 1.14,
+          "max_dd": 604.5
+        }
+      },
+      "tenkan_3/4_75%": {
+        "total_hollow_signals": 743,
+        "hollow_only_SL150": {
+          "trades": 140,
+          "win_rate": 42.9,
+          "net_pnl": -699.5,
+          "pf": 0.92,
+          "max_dd": 2480.0
+        },
+        "hollow_only_TSL_50_20_15": {
+          "trades": 158,
+          "win_rate": 63.9,
+          "net_pnl": -1594.0,
+          "pf": 0.76,
+          "max_dd": 1989.5
+        },
+        "hollow_only_TSL_100_50_25": {
+          "trades": 147,
+          "win_rate": 55.1,
+          "net_pnl": -435.5,
+          "pf": 0.94,
+          "max_dd": 1321.5
+        },
+        "P4_label_plus_hollowTP_SL150": {
+          "trades": 36,
+          "win_rate": 50.0,
+          "net_pnl": 1451.5,
+          "pf": 1.84,
+          "max_dd": 631.0
+        },
+        "P4_label_plus_hollowTP_TSL_100_50_25": {
+          "trades": 36,
+          "win_rate": 58.3,
+          "net_pnl": 258.5,
+          "pf": 1.17,
+          "max_dd": 576.0
+        }
+      }
+    }
+  }
+}
