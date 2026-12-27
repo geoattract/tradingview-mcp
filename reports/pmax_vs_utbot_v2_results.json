@@ -1,0 +1,342 @@
+{
+  "MGC1!": {
+    "range": "2026-10-04 to 2026-12-18",
+    "bars": 15123,
+    "results": {
+      "asian": {
+        "PMax_Classic": {
+          "NoTSL_SL200": {
+            "trades": 57,
+            "win_rate": 28.1,
+            "net_pnl": -4903.0,
+            "pf": 0.36,
+            "max_dd": 5437.0
+          },
+          "TSL_50_25_15": {
+            "trades": 57,
+            "win_rate": 54.4,
+            "net_pnl": -1335.0,
+            "pf": 0.61,
+            "max_dd": 1585.0
+          }
+        },
+        "PMax_Regime_Blue3Q": {
+          "NoTSL_SL200": {
+            "trades": 56,
+            "win_rate": 28.6,
+            "net_pnl": -4698.0,
+            "pf": 0.37,
+            "max_dd": 5232.0
+          },
+          "TSL_50_25_15": {
+            "trades": 56,
+            "win_rate": 53.6,
+            "net_pnl": -1370.0,
+            "pf": 0.6,
+            "max_dd": 1620.0
+          }
+        },
+        "PMax_PureBlue_3Q": {
+          "NoTSL_SL200": {
+            "trades": 508,
+            "win_rate": 30.3,
+            "net_pnl": -3570.0,
+            "pf": 0.9,
+            "max_dd": 4923.0
+          },
+          "TSL_50_25_15": {
+            "trades": 508,
+            "win_rate": 53.7,
+            "net_pnl": -4092.0,
+            "pf": 0.81,
+            "max_dd": 5679.0
+          }
+        },
+        "UTv2_P4_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 47,
+            "win_rate": 38.3,
+            "net_pnl": 719.0,
+            "pf": 1.25,
+            "max_dd": 1232.0
+          },
+          "TSL_50_25_15": {
+            "trades": 47,
+            "win_rate": 63.8,
+            "net_pnl": 512.0,
+            "pf": 1.33,
+            "max_dd": 537.0
+          }
+        },
+        "UTv2_P3_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 165,
+            "win_rate": 37.6,
+            "net_pnl": -9.0,
+            "pf": 1.0,
+            "max_dd": 2365.0
+          },
+          "TSL_50_25_15": {
+            "trades": 165,
+            "win_rate": 56.4,
+            "net_pnl": -1515.0,
+            "pf": 0.79,
+            "max_dd": 2078.0
+          }
+        }
+      },
+      "24h": {
+        "PMax_Classic": {
+          "NoTSL_SL200": {
+            "trades": 168,
+            "win_rate": 19.6,
+            "net_pnl": -4846.0,
+            "pf": 0.82,
+            "max_dd": 7605.0
+          },
+          "TSL_50_25_15": {
+            "trades": 168,
+            "win_rate": 58.3,
+            "net_pnl": -3116.0,
+            "pf": 0.68,
+            "max_dd": 3597.0
+          }
+        },
+        "PMax_Regime_Blue3Q": {
+          "NoTSL_SL200": {
+            "trades": 167,
+            "win_rate": 19.8,
+            "net_pnl": -4795.0,
+            "pf": 0.82,
+            "max_dd": 7501.0
+          },
+          "TSL_50_25_15": {
+            "trades": 167,
+            "win_rate": 58.7,
+            "net_pnl": -2926.0,
+            "pf": 0.69,
+            "max_dd": 3427.0
+          }
+        },
+        "PMax_PureBlue_3Q": {
+          "NoTSL_SL200": {
+            "trades": 1782,
+            "win_rate": 28.4,
+            "net_pnl": -12520.0,
+            "pf": 0.89,
+            "max_dd": 14502.0
+          },
+          "TSL_50_25_15": {
+            "trades": 1783,
+            "win_rate": 54.5,
+            "net_pnl": -10205.0,
+            "pf": 0.85,
+            "max_dd": 11343.0
+          }
+        },
+        "UTv2_P4_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 178,
+            "win_rate": 34.8,
+            "net_pnl": 1036.0,
+            "pf": 1.08,
+            "max_dd": 3389.0
+          },
+          "TSL_50_25_15": {
+            "trades": 178,
+            "win_rate": 56.7,
+            "net_pnl": -1641.0,
+            "pf": 0.81,
+            "max_dd": 2578.0
+          }
+        },
+        "UTv2_P3_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 519,
+            "win_rate": 34.3,
+            "net_pnl": -5463.0,
+            "pf": 0.86,
+            "max_dd": 8189.0
+          },
+          "TSL_50_25_15": {
+            "trades": 519,
+            "win_rate": 55.3,
+            "net_pnl": -7206.0,
+            "pf": 0.73,
+            "max_dd": 7470.0
+          }
+        }
+      }
+    }
+  },
+  "MNQ1!": {
+    "range": "2026-10-04 to 2026-12-16",
+    "bars": 14364,
+    "results": {
+      "asian": {
+        "PMax_Classic": {
+          "NoTSL_SL200": {
+            "trades": 41,
+            "win_rate": 51.2,
+            "net_pnl": 3895.0,
+            "pf": 1.95,
+            "max_dd": 1031.0
+          },
+          "TSL_50_25_15": {
+            "trades": 41,
+            "win_rate": 68.3,
+            "net_pnl": 1013.0,
+            "pf": 1.57,
+            "max_dd": 410.0
+          }
+        },
+        "PMax_Regime_Blue3Q": {
+          "NoTSL_SL200": {
+            "trades": 41,
+            "win_rate": 51.2,
+            "net_pnl": 3895.0,
+            "pf": 1.95,
+            "max_dd": 1031.0
+          },
+          "TSL_50_25_15": {
+            "trades": 41,
+            "win_rate": 68.3,
+            "net_pnl": 1015.0,
+            "pf": 1.57,
+            "max_dd": 410.0
+          }
+        },
+        "PMax_PureBlue_3Q": {
+          "NoTSL_SL200": {
+            "trades": 449,
+            "win_rate": 33.4,
+            "net_pnl": -169.0,
+            "pf": 1.0,
+            "max_dd": 5466.0
+          },
+          "TSL_50_25_15": {
+            "trades": 449,
+            "win_rate": 53.7,
+            "net_pnl": -4866.0,
+            "pf": 0.77,
+            "max_dd": 5659.0
+          }
+        },
+        "UTv2_P4_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 36,
+            "win_rate": 38.9,
+            "net_pnl": 2078.0,
+            "pf": 1.69,
+            "max_dd": 955.0
+          },
+          "TSL_50_25_15": {
+            "trades": 36,
+            "win_rate": 66.7,
+            "net_pnl": 591.0,
+            "pf": 1.43,
+            "max_dd": 418.0
+          }
+        },
+        "UTv2_P3_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 126,
+            "win_rate": 34.1,
+            "net_pnl": 539.0,
+            "pf": 1.05,
+            "max_dd": 3499.0
+          },
+          "TSL_50_25_15": {
+            "trades": 126,
+            "win_rate": 56.3,
+            "net_pnl": -1123.0,
+            "pf": 0.83,
+            "max_dd": 1503.0
+          }
+        }
+      },
+      "24h": {
+        "PMax_Classic": {
+          "NoTSL_SL200": {
+            "trades": 161,
+            "win_rate": 18.6,
+            "net_pnl": 10713.0,
+            "pf": 1.41,
+            "max_dd": 6385.0
+          },
+          "TSL_50_25_15": {
+            "trades": 162,
+            "win_rate": 66.7,
+            "net_pnl": 2248.0,
+            "pf": 1.29,
+            "max_dd": 1424.0
+          }
+        },
+        "PMax_Regime_Blue3Q": {
+          "NoTSL_SL200": {
+            "trades": 162,
+            "win_rate": 17.3,
+            "net_pnl": 4364.0,
+            "pf": 1.16,
+            "max_dd": 6385.0
+          },
+          "TSL_50_25_15": {
+            "trades": 163,
+            "win_rate": 66.3,
+            "net_pnl": 1549.0,
+            "pf": 1.19,
+            "max_dd": 1702.0
+          }
+        },
+        "PMax_PureBlue_3Q": {
+          "NoTSL_SL200": {
+            "trades": 1612,
+            "win_rate": 26.8,
+            "net_pnl": -14854.0,
+            "pf": 0.9,
+            "max_dd": 20788.0
+          },
+          "TSL_50_25_15": {
+            "trades": 1612,
+            "win_rate": 53.9,
+            "net_pnl": -10847.0,
+            "pf": 0.87,
+            "max_dd": 11793.0
+          }
+        },
+        "UTv2_P4_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 166,
+            "win_rate": 30.1,
+            "net_pnl": -1991.0,
+            "pf": 0.89,
+            "max_dd": 6234.0
+          },
+          "TSL_50_25_15": {
+            "trades": 166,
+            "win_rate": 56.6,
+            "net_pnl": -856.0,
+            "pf": 0.91,
+            "max_dd": 2035.0
+          }
+        },
+        "UTv2_P3_FiboTP": {
+          "NoTSL_SL200": {
+            "trades": 535,
+            "win_rate": 30.7,
+            "net_pnl": -7047.0,
+            "pf": 0.87,
+            "max_dd": 12647.0
+          },
+          "TSL_50_25_15": {
+            "trades": 535,
+            "win_rate": 54.8,
+            "net_pnl": -2318.0,
+            "pf": 0.92,
+            "max_dd": 5290.0
+          }
+        }
+      }
+    }
+  }
+}

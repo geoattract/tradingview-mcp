@@ -1,0 +1,5244 @@
+{
+  "meta": {
+    "engine": "Node.js Independent Verifier",
+    "spec": "TradView_PMaxBuySellTrend_V1_271226.md",
+    "generated_at_utc": "2026-12-27T07:00:33.422Z",
+    "ma_types": [
+      "SMA",
+      "EMA",
+      "WMA",
+      "TMA",
+      "VAR",
+      "WWMA",
+      "ZLEMA",
+      "TSF"
+    ],
+    "atr_mults": [
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "ma_len": 10,
+    "atr_len": 10,
+    "source": "hl2",
+    "body_clearance": "3/4 (75%)",
+    "contracts": 2,
+    "hard_sl_usd": 200,
+    "rt_fee_usd": 5,
+    "sessions": [
+      "asian",
+      "24h"
+    ],
+    "modes": [
+      "NoTSL_SL200",
+      "TSL_50_25_15"
+    ]
+  },
+  "instruments": {
+    "MGC1!": {
+      "symbol": "MGC1!",
+      "point_value": 10,
+      "bars_count": 15123,
+      "first_bar_utc": "2026-10-04T22:00:00.000Z",
+      "last_bar_utc": "2026-12-18T21:55:00.000Z",
+      "combos": [
+        {
+          "ma_type": "SMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 301,
+          "total_sell_signals": 300,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 174,
+              "win_rate": 33.33,
+              "net_pnl": -1718,
+              "roi_50k_pct": -3.44,
+              "pf": 0.906,
+              "max_dd": 5099,
+              "worst_day_pnl": -1108,
+              "ret_to_dd": -0.337,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 174,
+              "win_rate": 73.56,
+              "net_pnl": 338,
+              "roi_50k_pct": 0.68,
+              "pf": 1.045,
+              "max_dd": 2060,
+              "worst_day_pnl": -841,
+              "ret_to_dd": 0.164,
+              "prop_safe": false
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 601,
+              "win_rate": 29.78,
+              "net_pnl": -259,
+              "roi_50k_pct": -0.52,
+              "pf": 0.996,
+              "max_dd": 11913,
+              "worst_day_pnl": -2233,
+              "ret_to_dd": -0.022,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 601,
+              "win_rate": 74.88,
+              "net_pnl": 247,
+              "roi_50k_pct": 0.49,
+              "pf": 1.009,
+              "max_dd": 4774,
+              "worst_day_pnl": -1149,
+              "ret_to_dd": 0.052,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 1,
+          "total_buy_signals": 204,
+          "total_sell_signals": 204,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 123,
+              "win_rate": 30.08,
+              "net_pnl": -1613,
+              "roi_50k_pct": -3.23,
+              "pf": 0.885,
+              "max_dd": 4448,
+              "worst_day_pnl": -723,
+              "ret_to_dd": -0.363,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 123,
+              "win_rate": 75.61,
+              "net_pnl": 1325,
+              "roi_50k_pct": 2.65,
+              "pf": 1.253,
+              "max_dd": 1405,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 0.943,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 408,
+              "win_rate": 26.96,
+              "net_pnl": -412,
+              "roi_50k_pct": -0.82,
+              "pf": 0.992,
+              "max_dd": 9508,
+              "worst_day_pnl": -2084,
+              "ret_to_dd": -0.043,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 408,
+              "win_rate": 76.72,
+              "net_pnl": 2840,
+              "roi_50k_pct": 5.68,
+              "pf": 1.154,
+              "max_dd": 2180,
+              "worst_day_pnl": -1000,
+              "ret_to_dd": 1.303,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 154,
+          "total_sell_signals": 154,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 89,
+              "win_rate": 40.45,
+              "net_pnl": 3655,
+              "roi_50k_pct": 7.31,
+              "pf": 1.408,
+              "max_dd": 1453,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.515,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 89,
+              "win_rate": 82.02,
+              "net_pnl": 2716,
+              "roi_50k_pct": 5.43,
+              "pf": 1.955,
+              "max_dd": 743,
+              "worst_day_pnl": -378,
+              "ret_to_dd": 3.655,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 308,
+              "win_rate": 30.84,
+              "net_pnl": 13934,
+              "roi_50k_pct": 27.87,
+              "pf": 1.379,
+              "max_dd": 4994,
+              "worst_day_pnl": -1930,
+              "ret_to_dd": 2.79,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 308,
+              "win_rate": 80.84,
+              "net_pnl": 7785,
+              "roi_50k_pct": 15.57,
+              "pf": 1.689,
+              "max_dd": 1092,
+              "worst_day_pnl": -721,
+              "ret_to_dd": 7.129,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 2,
+          "total_buy_signals": 125,
+          "total_sell_signals": 124,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 74,
+              "win_rate": 36.49,
+              "net_pnl": -930,
+              "roi_50k_pct": -1.86,
+              "pf": 0.897,
+              "max_dd": 2131,
+              "worst_day_pnl": -820,
+              "ret_to_dd": -0.436,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 74,
+              "win_rate": 79.73,
+              "net_pnl": 869,
+              "roi_50k_pct": 1.74,
+              "pf": 1.31,
+              "max_dd": 840,
+              "worst_day_pnl": -390,
+              "ret_to_dd": 1.035,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 249,
+              "win_rate": 28.11,
+              "net_pnl": 4637,
+              "roi_50k_pct": 9.27,
+              "pf": 1.14,
+              "max_dd": 4535,
+              "worst_day_pnl": -1282,
+              "ret_to_dd": 1.022,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 249,
+              "win_rate": 80.72,
+              "net_pnl": 4589,
+              "roi_50k_pct": 9.18,
+              "pf": 1.467,
+              "max_dd": 800,
+              "worst_day_pnl": -440,
+              "ret_to_dd": 5.736,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 109,
+          "total_sell_signals": 108,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 68,
+              "win_rate": 32.35,
+              "net_pnl": -1712,
+              "roi_50k_pct": -3.42,
+              "pf": 0.786,
+              "max_dd": 3221,
+              "worst_day_pnl": -469,
+              "ret_to_dd": -0.532,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 68,
+              "win_rate": 73.53,
+              "net_pnl": 732,
+              "roi_50k_pct": 1.46,
+              "pf": 1.243,
+              "max_dd": 801,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.914,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 217,
+              "win_rate": 24.88,
+              "net_pnl": -1479,
+              "roi_50k_pct": -2.96,
+              "pf": 0.953,
+              "max_dd": 8186,
+              "worst_day_pnl": -1364,
+              "ret_to_dd": -0.181,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 217,
+              "win_rate": 78.34,
+              "net_pnl": 2885,
+              "roi_50k_pct": 5.77,
+              "pf": 1.299,
+              "max_dd": 1895,
+              "worst_day_pnl": -815,
+              "ret_to_dd": 1.522,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 3,
+          "total_buy_signals": 88,
+          "total_sell_signals": 87,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 57,
+              "win_rate": 29.82,
+              "net_pnl": -4261,
+              "roi_50k_pct": -8.52,
+              "pf": 0.397,
+              "max_dd": 4536,
+              "worst_day_pnl": -615,
+              "ret_to_dd": -0.939,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 57,
+              "win_rate": 77.19,
+              "net_pnl": 774,
+              "roi_50k_pct": 1.55,
+              "pf": 1.376,
+              "max_dd": 811,
+              "worst_day_pnl": -330,
+              "ret_to_dd": 0.954,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 175,
+              "win_rate": 21.14,
+              "net_pnl": 629,
+              "roi_50k_pct": 1.26,
+              "pf": 1.024,
+              "max_dd": 5087,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 0.124,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 175,
+              "win_rate": 80,
+              "net_pnl": 2735,
+              "roi_50k_pct": 5.47,
+              "pf": 1.381,
+              "max_dd": 1270,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 2.154,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 315,
+          "total_sell_signals": 314,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 186,
+              "win_rate": 33.87,
+              "net_pnl": -1748,
+              "roi_50k_pct": -3.5,
+              "pf": 0.905,
+              "max_dd": 5600,
+              "worst_day_pnl": -1292,
+              "ret_to_dd": -0.312,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 186,
+              "win_rate": 69.35,
+              "net_pnl": -1712,
+              "roi_50k_pct": -3.42,
+              "pf": 0.83,
+              "max_dd": 3763,
+              "worst_day_pnl": -1014,
+              "ret_to_dd": -0.455,
+              "prop_safe": false
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 629,
+              "win_rate": 31,
+              "net_pnl": -1989,
+              "roi_50k_pct": -3.98,
+              "pf": 0.969,
+              "max_dd": 10947,
+              "worst_day_pnl": -2005,
+              "ret_to_dd": -0.182,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 629,
+              "win_rate": 73.45,
+              "net_pnl": -893,
+              "roi_50k_pct": -1.79,
+              "pf": 0.97,
+              "max_dd": 4937,
+              "worst_day_pnl": -1170,
+              "ret_to_dd": -0.181,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 1,
+          "total_buy_signals": 207,
+          "total_sell_signals": 206,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 131,
+              "win_rate": 35.11,
+              "net_pnl": 1523,
+              "roi_50k_pct": 3.05,
+              "pf": 1.113,
+              "max_dd": 3482,
+              "worst_day_pnl": -1064,
+              "ret_to_dd": 0.437,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 131,
+              "win_rate": 77.1,
+              "net_pnl": 2591,
+              "roi_50k_pct": 5.18,
+              "pf": 1.519,
+              "max_dd": 1447,
+              "worst_day_pnl": -1064,
+              "ret_to_dd": 1.791,
+              "prop_safe": false
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 413,
+              "win_rate": 30.51,
+              "net_pnl": 5021,
+              "roi_50k_pct": 10.04,
+              "pf": 1.107,
+              "max_dd": 8436,
+              "worst_day_pnl": -2343,
+              "ret_to_dd": 0.595,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 413,
+              "win_rate": 78.69,
+              "net_pnl": 6911,
+              "roi_50k_pct": 13.82,
+              "pf": 1.399,
+              "max_dd": 1915,
+              "worst_day_pnl": -1335,
+              "ret_to_dd": 3.609,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 150,
+          "total_sell_signals": 149,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 88,
+              "win_rate": 37.5,
+              "net_pnl": 578,
+              "roi_50k_pct": 1.16,
+              "pf": 1.06,
+              "max_dd": 1797,
+              "worst_day_pnl": -756,
+              "ret_to_dd": 0.322,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 88,
+              "win_rate": 87.5,
+              "net_pnl": 3586,
+              "roi_50k_pct": 7.17,
+              "pf": 3.013,
+              "max_dd": 509,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 7.045,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 299,
+              "win_rate": 30.43,
+              "net_pnl": 9475,
+              "roi_50k_pct": 18.95,
+              "pf": 1.248,
+              "max_dd": 5700,
+              "worst_day_pnl": -2022,
+              "ret_to_dd": 1.662,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 299,
+              "win_rate": 80.27,
+              "net_pnl": 5863,
+              "roi_50k_pct": 11.73,
+              "pf": 1.497,
+              "max_dd": 1005,
+              "worst_day_pnl": -630,
+              "ret_to_dd": 5.834,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 2,
+          "total_buy_signals": 124,
+          "total_sell_signals": 123,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 75,
+              "win_rate": 40,
+              "net_pnl": -235,
+              "roi_50k_pct": -0.47,
+              "pf": 0.971,
+              "max_dd": 1888,
+              "worst_day_pnl": -726,
+              "ret_to_dd": -0.124,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 75,
+              "win_rate": 81.33,
+              "net_pnl": 1402,
+              "roi_50k_pct": 2.8,
+              "pf": 1.508,
+              "max_dd": 600,
+              "worst_day_pnl": -330,
+              "ret_to_dd": 2.337,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 247,
+              "win_rate": 26.72,
+              "net_pnl": 2843,
+              "roi_50k_pct": 5.69,
+              "pf": 1.085,
+              "max_dd": 4733,
+              "worst_day_pnl": -1914,
+              "ret_to_dd": 0.601,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 247,
+              "win_rate": 80.57,
+              "net_pnl": 4402,
+              "roi_50k_pct": 8.8,
+              "pf": 1.449,
+              "max_dd": 1290,
+              "worst_day_pnl": -1130,
+              "ret_to_dd": 3.412,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 103,
+          "total_sell_signals": 102,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 64,
+              "win_rate": 31.25,
+              "net_pnl": -1506,
+              "roi_50k_pct": -3.01,
+              "pf": 0.809,
+              "max_dd": 2364,
+              "worst_day_pnl": -469,
+              "ret_to_dd": -0.637,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 64,
+              "win_rate": 75,
+              "net_pnl": 264,
+              "roi_50k_pct": 0.53,
+              "pf": 1.095,
+              "max_dd": 1031,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.256,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 205,
+              "win_rate": 23.9,
+              "net_pnl": 3753,
+              "roi_50k_pct": 7.51,
+              "pf": 1.126,
+              "max_dd": 5899,
+              "worst_day_pnl": -1156,
+              "ret_to_dd": 0.636,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 205,
+              "win_rate": 77.56,
+              "net_pnl": 2345,
+              "roi_50k_pct": 4.69,
+              "pf": 1.249,
+              "max_dd": 1340,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 1.75,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 3,
+          "total_buy_signals": 84,
+          "total_sell_signals": 83,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 56,
+              "win_rate": 26.79,
+              "net_pnl": -4616,
+              "roi_50k_pct": -9.23,
+              "pf": 0.375,
+              "max_dd": 5198,
+              "worst_day_pnl": -630,
+              "ret_to_dd": -0.888,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 56,
+              "win_rate": 67.86,
+              "net_pnl": -618,
+              "roi_50k_pct": -1.24,
+              "pf": 0.793,
+              "max_dd": 996,
+              "worst_day_pnl": -390,
+              "ret_to_dd": -0.62,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 167,
+              "win_rate": 19.76,
+              "net_pnl": -4795,
+              "roi_50k_pct": -9.59,
+              "pf": 0.816,
+              "max_dd": 7501,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": -0.639,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 167,
+              "win_rate": 75.45,
+              "net_pnl": 115,
+              "roi_50k_pct": 0.23,
+              "pf": 1.014,
+              "max_dd": 1395,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 0.082,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 377,
+          "total_sell_signals": 376,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 209,
+              "win_rate": 33.97,
+              "net_pnl": -4055,
+              "roi_50k_pct": -8.11,
+              "pf": 0.804,
+              "max_dd": 6544,
+              "worst_day_pnl": -1276,
+              "ret_to_dd": -0.62,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 209,
+              "win_rate": 70.81,
+              "net_pnl": -177,
+              "roi_50k_pct": -0.35,
+              "pf": 0.983,
+              "max_dd": 2321,
+              "worst_day_pnl": -519,
+              "ret_to_dd": -0.076,
+              "prop_safe": false
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 753,
+              "win_rate": 30.94,
+              "net_pnl": -15355,
+              "roi_50k_pct": -30.71,
+              "pf": 0.793,
+              "max_dd": 16934,
+              "worst_day_pnl": -2285,
+              "ret_to_dd": -0.907,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 753,
+              "win_rate": 72.11,
+              "net_pnl": -1536,
+              "roi_50k_pct": -3.07,
+              "pf": 0.958,
+              "max_dd": 4590,
+              "worst_day_pnl": -1150,
+              "ret_to_dd": -0.335,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 1,
+          "total_buy_signals": 256,
+          "total_sell_signals": 255,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 155,
+              "win_rate": 36.77,
+              "net_pnl": 2219,
+              "roi_50k_pct": 4.44,
+              "pf": 1.141,
+              "max_dd": 2595,
+              "worst_day_pnl": -1012,
+              "ret_to_dd": 0.855,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 155,
+              "win_rate": 76.77,
+              "net_pnl": 2848,
+              "roi_50k_pct": 5.7,
+              "pf": 1.471,
+              "max_dd": 1429,
+              "worst_day_pnl": -690,
+              "ret_to_dd": 1.993,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 511,
+              "win_rate": 31.12,
+              "net_pnl": 8241,
+              "roi_50k_pct": 16.48,
+              "pf": 1.15,
+              "max_dd": 8088,
+              "worst_day_pnl": -2168,
+              "ret_to_dd": 1.019,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 511,
+              "win_rate": 76.13,
+              "net_pnl": 4214,
+              "roi_50k_pct": 8.43,
+              "pf": 1.187,
+              "max_dd": 1642,
+              "worst_day_pnl": -742,
+              "ret_to_dd": 2.566,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 183,
+          "total_sell_signals": 183,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 112,
+              "win_rate": 38.39,
+              "net_pnl": 3046,
+              "roi_50k_pct": 6.09,
+              "pf": 1.271,
+              "max_dd": 2747,
+              "worst_day_pnl": -723,
+              "ret_to_dd": 1.109,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 112,
+              "win_rate": 83.93,
+              "net_pnl": 4288,
+              "roi_50k_pct": 8.58,
+              "pf": 2.461,
+              "max_dd": 470,
+              "worst_day_pnl": -377,
+              "ret_to_dd": 9.123,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 366,
+              "win_rate": 30.05,
+              "net_pnl": 7654,
+              "roi_50k_pct": 15.31,
+              "pf": 1.178,
+              "max_dd": 7605,
+              "worst_day_pnl": -2071,
+              "ret_to_dd": 1.006,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 366,
+              "win_rate": 78.96,
+              "net_pnl": 6839,
+              "roi_50k_pct": 13.68,
+              "pf": 1.456,
+              "max_dd": 2739,
+              "worst_day_pnl": -1315,
+              "ret_to_dd": 2.497,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 2,
+          "total_buy_signals": 143,
+          "total_sell_signals": 142,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 84,
+              "win_rate": 38.1,
+              "net_pnl": 880,
+              "roi_50k_pct": 1.76,
+              "pf": 1.097,
+              "max_dd": 1797,
+              "worst_day_pnl": -712,
+              "ret_to_dd": 0.49,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 84,
+              "win_rate": 86.9,
+              "net_pnl": 2710,
+              "roi_50k_pct": 5.42,
+              "pf": 2.608,
+              "max_dd": 410,
+              "worst_day_pnl": -340,
+              "ret_to_dd": 6.61,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 285,
+              "win_rate": 29.47,
+              "net_pnl": 10017,
+              "roi_50k_pct": 20.03,
+              "pf": 1.274,
+              "max_dd": 5226,
+              "worst_day_pnl": -2044,
+              "ret_to_dd": 1.917,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 285,
+              "win_rate": 81.4,
+              "net_pnl": 5657,
+              "roi_50k_pct": 11.31,
+              "pf": 1.525,
+              "max_dd": 983,
+              "worst_day_pnl": -345,
+              "ret_to_dd": 5.755,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 119,
+          "total_sell_signals": 118,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 75,
+              "win_rate": 36,
+              "net_pnl": -299,
+              "roi_50k_pct": -0.6,
+              "pf": 0.965,
+              "max_dd": 1971,
+              "worst_day_pnl": -820,
+              "ret_to_dd": -0.152,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 75,
+              "win_rate": 78.67,
+              "net_pnl": 856,
+              "roi_50k_pct": 1.71,
+              "pf": 1.285,
+              "max_dd": 985,
+              "worst_day_pnl": -270,
+              "ret_to_dd": 0.869,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 237,
+              "win_rate": 27.43,
+              "net_pnl": 5931,
+              "roi_50k_pct": 11.86,
+              "pf": 1.184,
+              "max_dd": 4622,
+              "worst_day_pnl": -1914,
+              "ret_to_dd": 1.283,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 237,
+              "win_rate": 80.59,
+              "net_pnl": 4380,
+              "roi_50k_pct": 8.76,
+              "pf": 1.464,
+              "max_dd": 1340,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 3.269,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 3,
+          "total_buy_signals": 97,
+          "total_sell_signals": 96,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 58,
+              "win_rate": 31.03,
+              "net_pnl": -4272,
+              "roi_50k_pct": -8.54,
+              "pf": 0.419,
+              "max_dd": 4501,
+              "worst_day_pnl": -820,
+              "ret_to_dd": -0.949,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 58,
+              "win_rate": 72.41,
+              "net_pnl": -271,
+              "roi_50k_pct": -0.54,
+              "pf": 0.908,
+              "max_dd": 1281,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.212,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 193,
+              "win_rate": 22.8,
+              "net_pnl": -1573,
+              "roi_50k_pct": -3.15,
+              "pf": 0.945,
+              "max_dd": 4854,
+              "worst_day_pnl": -1230,
+              "ret_to_dd": -0.324,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 193,
+              "win_rate": 81.35,
+              "net_pnl": 4415,
+              "roi_50k_pct": 8.83,
+              "pf": 1.598,
+              "max_dd": 1200,
+              "worst_day_pnl": -565,
+              "ret_to_dd": 3.679,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 328,
+          "total_sell_signals": 327,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 192,
+              "win_rate": 34.38,
+              "net_pnl": -718,
+              "roi_50k_pct": -1.44,
+              "pf": 0.962,
+              "max_dd": 4529,
+              "worst_day_pnl": -1146,
+              "ret_to_dd": -0.159,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 192,
+              "win_rate": 71.35,
+              "net_pnl": 1038,
+              "roi_50k_pct": 2.08,
+              "pf": 1.121,
+              "max_dd": 2477,
+              "worst_day_pnl": -706,
+              "ret_to_dd": 0.419,
+              "prop_safe": false
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 655,
+              "win_rate": 32.21,
+              "net_pnl": -1543,
+              "roi_50k_pct": -3.09,
+              "pf": 0.976,
+              "max_dd": 11443,
+              "worst_day_pnl": -2749,
+              "ret_to_dd": -0.135,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 655,
+              "win_rate": 74.66,
+              "net_pnl": 1350,
+              "roi_50k_pct": 2.7,
+              "pf": 1.049,
+              "max_dd": 4120,
+              "worst_day_pnl": -1081,
+              "ret_to_dd": 0.328,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 1,
+          "total_buy_signals": 230,
+          "total_sell_signals": 230,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 137,
+              "win_rate": 35.04,
+              "net_pnl": 849,
+              "roi_50k_pct": 1.7,
+              "pf": 1.061,
+              "max_dd": 2885,
+              "worst_day_pnl": -868,
+              "ret_to_dd": 0.294,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 137,
+              "win_rate": 78.1,
+              "net_pnl": 3085,
+              "roi_50k_pct": 6.17,
+              "pf": 1.585,
+              "max_dd": 860,
+              "worst_day_pnl": -817,
+              "ret_to_dd": 3.587,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 460,
+              "win_rate": 30.65,
+              "net_pnl": 2636,
+              "roi_50k_pct": 5.27,
+              "pf": 1.051,
+              "max_dd": 9666,
+              "worst_day_pnl": -2205,
+              "ret_to_dd": 0.273,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 460,
+              "win_rate": 77.17,
+              "net_pnl": 5077,
+              "roi_50k_pct": 10.15,
+              "pf": 1.254,
+              "max_dd": 3153,
+              "worst_day_pnl": -1564,
+              "ret_to_dd": 1.61,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 163,
+          "total_sell_signals": 163,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 99,
+              "win_rate": 38.38,
+              "net_pnl": 2893,
+              "roi_50k_pct": 5.79,
+              "pf": 1.261,
+              "max_dd": 1943,
+              "worst_day_pnl": -714,
+              "ret_to_dd": 1.489,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 99,
+              "win_rate": 80.81,
+              "net_pnl": 2417,
+              "roi_50k_pct": 4.83,
+              "pf": 1.705,
+              "max_dd": 902,
+              "worst_day_pnl": -444,
+              "ret_to_dd": 2.68,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 326,
+              "win_rate": 32.21,
+              "net_pnl": 6468,
+              "roi_50k_pct": 12.94,
+              "pf": 1.166,
+              "max_dd": 5340,
+              "worst_day_pnl": -1492,
+              "ret_to_dd": 1.211,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 326,
+              "win_rate": 80.37,
+              "net_pnl": 6857,
+              "roi_50k_pct": 13.71,
+              "pf": 1.55,
+              "max_dd": 765,
+              "worst_day_pnl": -360,
+              "ret_to_dd": 8.963,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 2,
+          "total_buy_signals": 135,
+          "total_sell_signals": 134,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 81,
+              "win_rate": 38.27,
+              "net_pnl": 1189,
+              "roi_50k_pct": 2.38,
+              "pf": 1.13,
+              "max_dd": 1800,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.661,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 81,
+              "win_rate": 85.19,
+              "net_pnl": 2630,
+              "roi_50k_pct": 5.26,
+              "pf": 2.261,
+              "max_dd": 410,
+              "worst_day_pnl": -330,
+              "ret_to_dd": 6.415,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 269,
+              "win_rate": 28.62,
+              "net_pnl": 7247,
+              "roi_50k_pct": 14.49,
+              "pf": 1.203,
+              "max_dd": 5865,
+              "worst_day_pnl": -1914,
+              "ret_to_dd": 1.236,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 269,
+              "win_rate": 85.13,
+              "net_pnl": 8799,
+              "roi_50k_pct": 17.6,
+              "pf": 2.079,
+              "max_dd": 1025,
+              "worst_day_pnl": -405,
+              "ret_to_dd": 8.584,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 112,
+          "total_sell_signals": 111,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 69,
+              "win_rate": 33.33,
+              "net_pnl": -2643,
+              "roi_50k_pct": -5.29,
+              "pf": 0.672,
+              "max_dd": 3030,
+              "worst_day_pnl": -615,
+              "ret_to_dd": -0.872,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 69,
+              "win_rate": 68.12,
+              "net_pnl": -381,
+              "roi_50k_pct": -0.76,
+              "pf": 0.895,
+              "max_dd": 1355,
+              "worst_day_pnl": -244,
+              "ret_to_dd": -0.281,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 223,
+              "win_rate": 29.15,
+              "net_pnl": 3133,
+              "roi_50k_pct": 6.27,
+              "pf": 1.103,
+              "max_dd": 5130,
+              "worst_day_pnl": -1086,
+              "ret_to_dd": 0.611,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 223,
+              "win_rate": 77.58,
+              "net_pnl": 2150,
+              "roi_50k_pct": 4.3,
+              "pf": 1.21,
+              "max_dd": 2180,
+              "worst_day_pnl": -700,
+              "ret_to_dd": 0.986,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 3,
+          "total_buy_signals": 96,
+          "total_sell_signals": 95,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 62,
+              "win_rate": 25.81,
+              "net_pnl": -5426,
+              "roi_50k_pct": -10.85,
+              "pf": 0.317,
+              "max_dd": 5741,
+              "worst_day_pnl": -489,
+              "ret_to_dd": -0.945,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 62,
+              "win_rate": 77.42,
+              "net_pnl": 1162,
+              "roi_50k_pct": 2.32,
+              "pf": 1.561,
+              "max_dd": 427,
+              "worst_day_pnl": -375,
+              "ret_to_dd": 2.721,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 191,
+              "win_rate": 21.47,
+              "net_pnl": 245,
+              "roi_50k_pct": 0.49,
+              "pf": 1.008,
+              "max_dd": 5732,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 0.043,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 191,
+              "win_rate": 79.06,
+              "net_pnl": 2530,
+              "roi_50k_pct": 5.06,
+              "pf": 1.309,
+              "max_dd": 1845,
+              "worst_day_pnl": -730,
+              "ret_to_dd": 1.371,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 0.5,
+          "total_buy_signals": 174,
+          "total_sell_signals": 173,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 98,
+              "win_rate": 41.84,
+              "net_pnl": 3010,
+              "roi_50k_pct": 6.02,
+              "pf": 1.305,
+              "max_dd": 1692,
+              "worst_day_pnl": -790,
+              "ret_to_dd": 1.779,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 98,
+              "win_rate": 84.69,
+              "net_pnl": 3285,
+              "roi_50k_pct": 6.57,
+              "pf": 2.187,
+              "max_dd": 595,
+              "worst_day_pnl": -451,
+              "ret_to_dd": 5.521,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 347,
+              "win_rate": 30.55,
+              "net_pnl": 6455,
+              "roi_50k_pct": 12.91,
+              "pf": 1.157,
+              "max_dd": 5856,
+              "worst_day_pnl": -1612,
+              "ret_to_dd": 1.102,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 347,
+              "win_rate": 78.1,
+              "net_pnl": 4627,
+              "roi_50k_pct": 9.25,
+              "pf": 1.319,
+              "max_dd": 1236,
+              "worst_day_pnl": -774,
+              "ret_to_dd": 3.744,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 1,
+          "total_buy_signals": 126,
+          "total_sell_signals": 125,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 75,
+              "win_rate": 36,
+              "net_pnl": -503,
+              "roi_50k_pct": -1.01,
+              "pf": 0.942,
+              "max_dd": 2169,
+              "worst_day_pnl": -716,
+              "ret_to_dd": -0.232,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 75,
+              "win_rate": 82.67,
+              "net_pnl": 2709,
+              "roi_50k_pct": 5.42,
+              "pf": 2.25,
+              "max_dd": 425,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 6.374,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 251,
+              "win_rate": 27.49,
+              "net_pnl": 8467,
+              "roi_50k_pct": 16.93,
+              "pf": 1.253,
+              "max_dd": 4905,
+              "worst_day_pnl": -1468,
+              "ret_to_dd": 1.726,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 251,
+              "win_rate": 82.07,
+              "net_pnl": 5641,
+              "roi_50k_pct": 11.28,
+              "pf": 1.62,
+              "max_dd": 1040,
+              "worst_day_pnl": -850,
+              "ret_to_dd": 5.424,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 1.5,
+          "total_buy_signals": 102,
+          "total_sell_signals": 101,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 61,
+              "win_rate": 31.15,
+              "net_pnl": -2943,
+              "roi_50k_pct": -5.89,
+              "pf": 0.616,
+              "max_dd": 3172,
+              "worst_day_pnl": -820,
+              "ret_to_dd": -0.928,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 61,
+              "win_rate": 70.49,
+              "net_pnl": -71,
+              "roi_50k_pct": -0.14,
+              "pf": 0.978,
+              "max_dd": 1519,
+              "worst_day_pnl": -469,
+              "ret_to_dd": -0.047,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 203,
+              "win_rate": 24.14,
+              "net_pnl": -2779,
+              "roi_50k_pct": -5.56,
+              "pf": 0.905,
+              "max_dd": 5243,
+              "worst_day_pnl": -1230,
+              "ret_to_dd": -0.53,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 203,
+              "win_rate": 78.33,
+              "net_pnl": 2815,
+              "roi_50k_pct": 5.63,
+              "pf": 1.312,
+              "max_dd": 2000,
+              "worst_day_pnl": -550,
+              "ret_to_dd": 1.407,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 2,
+          "total_buy_signals": 85,
+          "total_sell_signals": 84,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 55,
+              "win_rate": 34.55,
+              "net_pnl": -2383,
+              "roi_50k_pct": -4.77,
+              "pf": 0.643,
+              "max_dd": 2770,
+              "worst_day_pnl": -615,
+              "ret_to_dd": -0.86,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 55,
+              "win_rate": 80,
+              "net_pnl": 1283,
+              "roi_50k_pct": 2.57,
+              "pf": 1.63,
+              "max_dd": 533,
+              "worst_day_pnl": -375,
+              "ret_to_dd": 2.407,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 169,
+              "win_rate": 18.93,
+              "net_pnl": -7091,
+              "roi_50k_pct": -14.18,
+              "pf": 0.731,
+              "max_dd": 8321,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.852,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 169,
+              "win_rate": 81.66,
+              "net_pnl": 4010,
+              "roi_50k_pct": 8.02,
+              "pf": 1.631,
+              "max_dd": 1055,
+              "worst_day_pnl": -480,
+              "ret_to_dd": 3.801,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 2.5,
+          "total_buy_signals": 69,
+          "total_sell_signals": 68,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 40,
+              "win_rate": 35,
+              "net_pnl": -1496,
+              "roi_50k_pct": -2.99,
+              "pf": 0.696,
+              "max_dd": 2012,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.744,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 40,
+              "win_rate": 67.5,
+              "net_pnl": -112,
+              "roi_50k_pct": -0.22,
+              "pf": 0.953,
+              "max_dd": 697,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.161,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 137,
+              "win_rate": 17.52,
+              "net_pnl": -4647,
+              "roi_50k_pct": -9.29,
+              "pf": 0.789,
+              "max_dd": 6898,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": -0.674,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 137,
+              "win_rate": 83.21,
+              "net_pnl": 3460,
+              "roi_50k_pct": 6.92,
+              "pf": 1.734,
+              "max_dd": 515,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 6.718,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 3,
+          "total_buy_signals": 62,
+          "total_sell_signals": 62,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 37,
+              "win_rate": 37.84,
+              "net_pnl": -1233,
+              "roi_50k_pct": -2.47,
+              "pf": 0.727,
+              "max_dd": 1503,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.82,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 37,
+              "win_rate": 78.38,
+              "net_pnl": -2,
+              "roi_50k_pct": 0,
+              "pf": 0.999,
+              "max_dd": 780,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.003,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 124,
+              "win_rate": 16.13,
+              "net_pnl": 456,
+              "roi_50k_pct": 0.91,
+              "pf": 1.023,
+              "max_dd": 4658,
+              "worst_day_pnl": -820,
+              "ret_to_dd": 0.098,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 124,
+              "win_rate": 79.84,
+              "net_pnl": 1655,
+              "roi_50k_pct": 3.31,
+              "pf": 1.323,
+              "max_dd": 530,
+              "worst_day_pnl": -375,
+              "ret_to_dd": 3.123,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 195,
+          "total_sell_signals": 194,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 114,
+              "win_rate": 33.33,
+              "net_pnl": 1442,
+              "roi_50k_pct": 2.88,
+              "pf": 1.115,
+              "max_dd": 3273,
+              "worst_day_pnl": -744,
+              "ret_to_dd": 0.441,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 114,
+              "win_rate": 77.19,
+              "net_pnl": 2220,
+              "roi_50k_pct": 4.44,
+              "pf": 1.521,
+              "max_dd": 1116,
+              "worst_day_pnl": -654,
+              "ret_to_dd": 1.989,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 389,
+              "win_rate": 28.53,
+              "net_pnl": 7199,
+              "roi_50k_pct": 14.4,
+              "pf": 1.155,
+              "max_dd": 6917,
+              "worst_day_pnl": -1912,
+              "ret_to_dd": 1.041,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 389,
+              "win_rate": 77.38,
+              "net_pnl": 5822,
+              "roi_50k_pct": 11.64,
+              "pf": 1.344,
+              "max_dd": 2292,
+              "worst_day_pnl": -880,
+              "ret_to_dd": 2.54,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 1,
+          "total_buy_signals": 137,
+          "total_sell_signals": 136,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 76,
+              "win_rate": 40.79,
+              "net_pnl": 1296,
+              "roi_50k_pct": 2.59,
+              "pf": 1.167,
+              "max_dd": 1600,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.81,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 76,
+              "win_rate": 84.21,
+              "net_pnl": 2933,
+              "roi_50k_pct": 5.87,
+              "pf": 2.282,
+              "max_dd": 548,
+              "worst_day_pnl": -378,
+              "ret_to_dd": 5.352,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 273,
+              "win_rate": 27.84,
+              "net_pnl": 6043,
+              "roi_50k_pct": 12.09,
+              "pf": 1.168,
+              "max_dd": 5339,
+              "worst_day_pnl": -1712,
+              "ret_to_dd": 1.132,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 273,
+              "win_rate": 78.02,
+              "net_pnl": 3477,
+              "roi_50k_pct": 6.95,
+              "pf": 1.285,
+              "max_dd": 1558,
+              "worst_day_pnl": -895,
+              "ret_to_dd": 2.232,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 105,
+          "total_sell_signals": 104,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 66,
+              "win_rate": 31.82,
+              "net_pnl": -1444,
+              "roi_50k_pct": -2.89,
+              "pf": 0.813,
+              "max_dd": 2597,
+              "worst_day_pnl": -630,
+              "ret_to_dd": -0.556,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 66,
+              "win_rate": 75.76,
+              "net_pnl": 626,
+              "roi_50k_pct": 1.25,
+              "pf": 1.227,
+              "max_dd": 820,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.763,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 209,
+              "win_rate": 27.27,
+              "net_pnl": 5661,
+              "roi_50k_pct": 11.32,
+              "pf": 1.197,
+              "max_dd": 5063,
+              "worst_day_pnl": -1143,
+              "ret_to_dd": 1.118,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 209,
+              "win_rate": 79.9,
+              "net_pnl": 2578,
+              "roi_50k_pct": 5.16,
+              "pf": 1.3,
+              "max_dd": 1300,
+              "worst_day_pnl": -705,
+              "ret_to_dd": 1.983,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 2,
+          "total_buy_signals": 88,
+          "total_sell_signals": 87,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 55,
+              "win_rate": 30.91,
+              "net_pnl": -3281,
+              "roi_50k_pct": -6.56,
+              "pf": 0.543,
+              "max_dd": 3556,
+              "worst_day_pnl": -615,
+              "ret_to_dd": -0.923,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 55,
+              "win_rate": 78.18,
+              "net_pnl": 1041,
+              "roi_50k_pct": 2.08,
+              "pf": 1.509,
+              "max_dd": 749,
+              "worst_day_pnl": -330,
+              "ret_to_dd": 1.39,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 175,
+              "win_rate": 21.14,
+              "net_pnl": 2901,
+              "roi_50k_pct": 5.8,
+              "pf": 1.109,
+              "max_dd": 6104,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 0.475,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 175,
+              "win_rate": 81.14,
+              "net_pnl": 4610,
+              "roi_50k_pct": 9.22,
+              "pf": 1.681,
+              "max_dd": 695,
+              "worst_day_pnl": -550,
+              "ret_to_dd": 6.633,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 75,
+          "total_sell_signals": 74,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 44,
+              "win_rate": 34.09,
+              "net_pnl": -1670,
+              "roi_50k_pct": -3.34,
+              "pf": 0.697,
+              "max_dd": 2145,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.779,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 44,
+              "win_rate": 72.73,
+              "net_pnl": 239,
+              "roi_50k_pct": 0.48,
+              "pf": 1.106,
+              "max_dd": 866,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 0.276,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 149,
+              "win_rate": 19.46,
+              "net_pnl": -1609,
+              "roi_50k_pct": -3.22,
+              "pf": 0.93,
+              "max_dd": 7340,
+              "worst_day_pnl": -820,
+              "ret_to_dd": -0.219,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 149,
+              "win_rate": 79.19,
+              "net_pnl": 2275,
+              "roi_50k_pct": 4.55,
+              "pf": 1.358,
+              "max_dd": 715,
+              "worst_day_pnl": -370,
+              "ret_to_dd": 3.182,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 3,
+          "total_buy_signals": 65,
+          "total_sell_signals": 64,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 34,
+              "win_rate": 44.12,
+              "net_pnl": -70,
+              "roi_50k_pct": -0.14,
+              "pf": 0.98,
+              "max_dd": 859,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.081,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 34,
+              "win_rate": 79.41,
+              "net_pnl": 479,
+              "roi_50k_pct": 0.96,
+              "pf": 1.377,
+              "max_dd": 455,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 1.053,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 129,
+              "win_rate": 18.6,
+              "net_pnl": -399,
+              "roi_50k_pct": -0.8,
+              "pf": 0.981,
+              "max_dd": 4173,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": -0.096,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 129,
+              "win_rate": 78.29,
+              "net_pnl": 855,
+              "roi_50k_pct": 1.71,
+              "pf": 1.149,
+              "max_dd": 1090,
+              "worst_day_pnl": -515,
+              "ret_to_dd": 0.784,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 642,
+          "total_sell_signals": 641,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 361,
+              "win_rate": 37.67,
+              "net_pnl": 1077,
+              "roi_50k_pct": 2.15,
+              "pf": 1.038,
+              "max_dd": 3868,
+              "worst_day_pnl": -945,
+              "ret_to_dd": 0.278,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 361,
+              "win_rate": 74.79,
+              "net_pnl": 4402,
+              "roi_50k_pct": 8.8,
+              "pf": 1.309,
+              "max_dd": 1184,
+              "worst_day_pnl": -719,
+              "ret_to_dd": 3.718,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 1283,
+              "win_rate": 33.9,
+              "net_pnl": -7527,
+              "roi_50k_pct": -15.05,
+              "pf": 0.926,
+              "max_dd": 9116,
+              "worst_day_pnl": -3068,
+              "ret_to_dd": -0.826,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 1283,
+              "win_rate": 72.88,
+              "net_pnl": 7230,
+              "roi_50k_pct": 14.46,
+              "pf": 1.136,
+              "max_dd": 2139,
+              "worst_day_pnl": -996,
+              "ret_to_dd": 3.38,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 1,
+          "total_buy_signals": 450,
+          "total_sell_signals": 449,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 277,
+              "win_rate": 32.49,
+              "net_pnl": -4869,
+              "roi_50k_pct": -9.74,
+              "pf": 0.817,
+              "max_dd": 5637,
+              "worst_day_pnl": -1124,
+              "ret_to_dd": -0.864,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 277,
+              "win_rate": 69.31,
+              "net_pnl": -202,
+              "roi_50k_pct": -0.4,
+              "pf": 0.985,
+              "max_dd": 1647,
+              "worst_day_pnl": -671,
+              "ret_to_dd": -0.123,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 899,
+              "win_rate": 34.59,
+              "net_pnl": -9103,
+              "roi_50k_pct": -18.21,
+              "pf": 0.89,
+              "max_dd": 10508,
+              "worst_day_pnl": -1859,
+              "ret_to_dd": -0.866,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 899,
+              "win_rate": 73.53,
+              "net_pnl": 1893,
+              "roi_50k_pct": 3.79,
+              "pf": 1.046,
+              "max_dd": 2681,
+              "worst_day_pnl": -970,
+              "ret_to_dd": 0.706,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 330,
+          "total_sell_signals": 329,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 195,
+              "win_rate": 33.33,
+              "net_pnl": -2433,
+              "roi_50k_pct": -4.87,
+              "pf": 0.878,
+              "max_dd": 4321,
+              "worst_day_pnl": -1150,
+              "ret_to_dd": -0.563,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 195,
+              "win_rate": 74.87,
+              "net_pnl": 1836,
+              "roi_50k_pct": 3.67,
+              "pf": 1.223,
+              "max_dd": 1037,
+              "worst_day_pnl": -492,
+              "ret_to_dd": 1.77,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 659,
+              "win_rate": 33.69,
+              "net_pnl": -4117,
+              "roi_50k_pct": -8.23,
+              "pf": 0.938,
+              "max_dd": 8388,
+              "worst_day_pnl": -1974,
+              "ret_to_dd": -0.491,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 659,
+              "win_rate": 78.15,
+              "net_pnl": 8904,
+              "roi_50k_pct": 17.81,
+              "pf": 1.341,
+              "max_dd": 1655,
+              "worst_day_pnl": -740,
+              "ret_to_dd": 5.38,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 2,
+          "total_buy_signals": 245,
+          "total_sell_signals": 244,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 155,
+              "win_rate": 36.13,
+              "net_pnl": 923,
+              "roi_50k_pct": 1.85,
+              "pf": 1.054,
+              "max_dd": 3417,
+              "worst_day_pnl": -1092,
+              "ret_to_dd": 0.27,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 155,
+              "win_rate": 69.68,
+              "net_pnl": -764,
+              "roi_50k_pct": -1.53,
+              "pf": 0.908,
+              "max_dd": 1674,
+              "worst_day_pnl": -746,
+              "ret_to_dd": -0.456,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 489,
+              "win_rate": 32.72,
+              "net_pnl": 3535,
+              "roi_50k_pct": 7.07,
+              "pf": 1.065,
+              "max_dd": 10139,
+              "worst_day_pnl": -1838,
+              "ret_to_dd": 0.349,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 489,
+              "win_rate": 75.26,
+              "net_pnl": 687,
+              "roi_50k_pct": 1.37,
+              "pf": 1.029,
+              "max_dd": 1873,
+              "worst_day_pnl": -1005,
+              "ret_to_dd": 0.367,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 190,
+          "total_sell_signals": 190,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 113,
+              "win_rate": 38.05,
+              "net_pnl": 2853,
+              "roi_50k_pct": 5.71,
+              "pf": 1.25,
+              "max_dd": 2734,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 1.044,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 113,
+              "win_rate": 75.22,
+              "net_pnl": 2206,
+              "roi_50k_pct": 4.41,
+              "pf": 1.507,
+              "max_dd": 1308,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 1.687,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 380,
+              "win_rate": 31.84,
+              "net_pnl": 11186,
+              "roi_50k_pct": 22.37,
+              "pf": 1.252,
+              "max_dd": 6857,
+              "worst_day_pnl": -1987,
+              "ret_to_dd": 1.631,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 380,
+              "win_rate": 77.37,
+              "net_pnl": 4021,
+              "roi_50k_pct": 8.04,
+              "pf": 1.239,
+              "max_dd": 2154,
+              "worst_day_pnl": -845,
+              "ret_to_dd": 1.867,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 3,
+          "total_buy_signals": 149,
+          "total_sell_signals": 148,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 90,
+              "win_rate": 40,
+              "net_pnl": 2666,
+              "roi_50k_pct": 5.33,
+              "pf": 1.29,
+              "max_dd": 1700,
+              "worst_day_pnl": -551,
+              "ret_to_dd": 1.568,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 90,
+              "win_rate": 86.67,
+              "net_pnl": 4096,
+              "roi_50k_pct": 8.19,
+              "pf": 3.149,
+              "max_dd": 675,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 6.068,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 297,
+              "win_rate": 29.97,
+              "net_pnl": 14253,
+              "roi_50k_pct": 28.51,
+              "pf": 1.399,
+              "max_dd": 5264,
+              "worst_day_pnl": -1626,
+              "ret_to_dd": 2.708,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 297,
+              "win_rate": 82.49,
+              "net_pnl": 7706,
+              "roi_50k_pct": 15.41,
+              "pf": 1.744,
+              "max_dd": 1344,
+              "worst_day_pnl": -620,
+              "ret_to_dd": 5.734,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 0.5,
+          "total_buy_signals": 715,
+          "total_sell_signals": 714,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 408,
+              "win_rate": 35.78,
+              "net_pnl": -5788,
+              "roi_50k_pct": -11.58,
+              "pf": 0.827,
+              "max_dd": 6399,
+              "worst_day_pnl": -933,
+              "ret_to_dd": -0.905,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 408,
+              "win_rate": 73.28,
+              "net_pnl": 2249,
+              "roi_50k_pct": 4.5,
+              "pf": 1.132,
+              "max_dd": 1442,
+              "worst_day_pnl": -758,
+              "ret_to_dd": 1.56,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 1429,
+              "win_rate": 35.06,
+              "net_pnl": -19877,
+              "roi_50k_pct": -39.75,
+              "pf": 0.824,
+              "max_dd": 21233,
+              "worst_day_pnl": -3001,
+              "ret_to_dd": -0.936,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 1429,
+              "win_rate": 73.06,
+              "net_pnl": 5945,
+              "roi_50k_pct": 11.89,
+              "pf": 1.101,
+              "max_dd": 2136,
+              "worst_day_pnl": -1331,
+              "ret_to_dd": 2.783,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 1,
+          "total_buy_signals": 504,
+          "total_sell_signals": 503,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 286,
+              "win_rate": 37.06,
+              "net_pnl": -3534,
+              "roi_50k_pct": -7.07,
+              "pf": 0.855,
+              "max_dd": 6857,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": -0.515,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 286,
+              "win_rate": 73.78,
+              "net_pnl": 2582,
+              "roi_50k_pct": 5.16,
+              "pf": 1.214,
+              "max_dd": 1186,
+              "worst_day_pnl": -435,
+              "ret_to_dd": 2.177,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 1007,
+              "win_rate": 34.16,
+              "net_pnl": -14455,
+              "roi_50k_pct": -28.91,
+              "pf": 0.839,
+              "max_dd": 17075,
+              "worst_day_pnl": -3615,
+              "ret_to_dd": -0.847,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 1007,
+              "win_rate": 74.08,
+              "net_pnl": 3731,
+              "roi_50k_pct": 7.46,
+              "pf": 1.084,
+              "max_dd": 2344,
+              "worst_day_pnl": -1334,
+              "ret_to_dd": 1.592,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 1.5,
+          "total_buy_signals": 359,
+          "total_sell_signals": 358,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 212,
+              "win_rate": 34.43,
+              "net_pnl": -4310,
+              "roi_50k_pct": -8.62,
+              "pf": 0.801,
+              "max_dd": 6137,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": -0.702,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 212,
+              "win_rate": 71.23,
+              "net_pnl": 313,
+              "roi_50k_pct": 0.63,
+              "pf": 1.03,
+              "max_dd": 1753,
+              "worst_day_pnl": -676,
+              "ret_to_dd": 0.179,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 717,
+              "win_rate": 33.75,
+              "net_pnl": -5271,
+              "roi_50k_pct": -10.54,
+              "pf": 0.925,
+              "max_dd": 9318,
+              "worst_day_pnl": -1724,
+              "ret_to_dd": -0.566,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 717,
+              "win_rate": 73.92,
+              "net_pnl": 3813,
+              "roi_50k_pct": 7.63,
+              "pf": 1.116,
+              "max_dd": 2810,
+              "worst_day_pnl": -652,
+              "ret_to_dd": 1.357,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 2,
+          "total_buy_signals": 255,
+          "total_sell_signals": 254,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 172,
+              "win_rate": 31.4,
+              "net_pnl": -3408,
+              "roi_50k_pct": -6.82,
+              "pf": 0.819,
+              "max_dd": 3987,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": -0.855,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 172,
+              "win_rate": 72.09,
+              "net_pnl": 574,
+              "roi_50k_pct": 1.15,
+              "pf": 1.072,
+              "max_dd": 1370,
+              "worst_day_pnl": -440,
+              "ret_to_dd": 0.419,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 509,
+              "win_rate": 31.04,
+              "net_pnl": 1483,
+              "roi_50k_pct": 2.97,
+              "pf": 1.027,
+              "max_dd": 10396,
+              "worst_day_pnl": -1768,
+              "ret_to_dd": 0.143,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 509,
+              "win_rate": 77.21,
+              "net_pnl": 5908,
+              "roi_50k_pct": 11.82,
+              "pf": 1.274,
+              "max_dd": 1257,
+              "worst_day_pnl": -660,
+              "ret_to_dd": 4.7,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 2.5,
+          "total_buy_signals": 204,
+          "total_sell_signals": 204,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 128,
+              "win_rate": 32.81,
+              "net_pnl": -1152,
+              "roi_50k_pct": -2.3,
+              "pf": 0.923,
+              "max_dd": 2782,
+              "worst_day_pnl": -1230,
+              "ret_to_dd": -0.414,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 128,
+              "win_rate": 73.44,
+              "net_pnl": 1028,
+              "roi_50k_pct": 2.06,
+              "pf": 1.172,
+              "max_dd": 820,
+              "worst_day_pnl": -735,
+              "ret_to_dd": 1.254,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 408,
+              "win_rate": 30.64,
+              "net_pnl": 4888,
+              "roi_50k_pct": 9.78,
+              "pf": 1.101,
+              "max_dd": 8016,
+              "worst_day_pnl": -1491,
+              "ret_to_dd": 0.61,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 408,
+              "win_rate": 77.7,
+              "net_pnl": 4357,
+              "roi_50k_pct": 8.71,
+              "pf": 1.248,
+              "max_dd": 1550,
+              "worst_day_pnl": -585,
+              "ret_to_dd": 2.811,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 3,
+          "total_buy_signals": 159,
+          "total_sell_signals": 159,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 95,
+              "win_rate": 38.95,
+              "net_pnl": 3553,
+              "roi_50k_pct": 7.11,
+              "pf": 1.354,
+              "max_dd": 1490,
+              "worst_day_pnl": -820,
+              "ret_to_dd": 2.385,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 95,
+              "win_rate": 78.95,
+              "net_pnl": 2521,
+              "roi_50k_pct": 5.04,
+              "pf": 1.761,
+              "max_dd": 647,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 3.896,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 318,
+              "win_rate": 30.5,
+              "net_pnl": 14082,
+              "roi_50k_pct": 28.16,
+              "pf": 1.364,
+              "max_dd": 5201,
+              "worst_day_pnl": -1193,
+              "ret_to_dd": 2.708,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 318,
+              "win_rate": 80.19,
+              "net_pnl": 6946,
+              "roi_50k_pct": 13.89,
+              "pf": 1.579,
+              "max_dd": 955,
+              "worst_day_pnl": -940,
+              "ret_to_dd": 7.273,
+              "prop_safe": true
+            }
+          }
+        }
+      ]
+    },
+    "MNQ1!": {
+      "symbol": "MNQ1!",
+      "point_value": 2,
+      "bars_count": 14364,
+      "first_bar_utc": "2026-10-04T22:00:00.000Z",
+      "last_bar_utc": "2026-12-16T07:40:00.000Z",
+      "combos": [
+        {
+          "ma_type": "SMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 271,
+          "total_sell_signals": 271,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 144,
+              "win_rate": 40.97,
+              "net_pnl": 9425,
+              "roi_50k_pct": 18.85,
+              "pf": 1.636,
+              "max_dd": 2914,
+              "worst_day_pnl": -943,
+              "ret_to_dd": 3.234,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 144,
+              "win_rate": 78.47,
+              "net_pnl": 3099,
+              "roi_50k_pct": 6.2,
+              "pf": 1.531,
+              "max_dd": 780,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 3.973,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 542,
+              "win_rate": 29.34,
+              "net_pnl": 12635,
+              "roi_50k_pct": 25.27,
+              "pf": 1.18,
+              "max_dd": 8508,
+              "worst_day_pnl": -2067,
+              "ret_to_dd": 1.485,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 542,
+              "win_rate": 77.68,
+              "net_pnl": 14954,
+              "roi_50k_pct": 29.91,
+              "pf": 1.621,
+              "max_dd": 1340,
+              "worst_day_pnl": -495,
+              "ret_to_dd": 11.16,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 1,
+          "total_buy_signals": 207,
+          "total_sell_signals": 207,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 107,
+              "win_rate": 41.12,
+              "net_pnl": 8972,
+              "roi_50k_pct": 17.94,
+              "pf": 1.856,
+              "max_dd": 1547,
+              "worst_day_pnl": -549,
+              "ret_to_dd": 5.8,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 107,
+              "win_rate": 83.18,
+              "net_pnl": 3488,
+              "roi_50k_pct": 6.98,
+              "pf": 2.006,
+              "max_dd": 470,
+              "worst_day_pnl": -390,
+              "ret_to_dd": 7.421,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 414,
+              "win_rate": 25.12,
+              "net_pnl": 95,
+              "roi_50k_pct": 0.19,
+              "pf": 1.002,
+              "max_dd": 7930,
+              "worst_day_pnl": -1930,
+              "ret_to_dd": 0.012,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 414,
+              "win_rate": 79.95,
+              "net_pnl": 13967,
+              "roi_50k_pct": 27.93,
+              "pf": 1.827,
+              "max_dd": 1300,
+              "worst_day_pnl": -735,
+              "ret_to_dd": 10.744,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 158,
+          "total_sell_signals": 158,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 87,
+              "win_rate": 37.93,
+              "net_pnl": 7722,
+              "roi_50k_pct": 15.44,
+              "pf": 1.827,
+              "max_dd": 1561,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 4.947,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 87,
+              "win_rate": 82.76,
+              "net_pnl": 4737,
+              "roi_50k_pct": 9.47,
+              "pf": 3.009,
+              "max_dd": 421,
+              "worst_day_pnl": -289,
+              "ret_to_dd": 11.252,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 316,
+              "win_rate": 23.1,
+              "net_pnl": -176,
+              "roi_50k_pct": -0.35,
+              "pf": 0.996,
+              "max_dd": 7972,
+              "worst_day_pnl": -1803,
+              "ret_to_dd": -0.022,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 316,
+              "win_rate": 77.22,
+              "net_pnl": 8834,
+              "roi_50k_pct": 17.67,
+              "pf": 1.601,
+              "max_dd": 1350,
+              "worst_day_pnl": -745,
+              "ret_to_dd": 6.544,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 2,
+          "total_buy_signals": 119,
+          "total_sell_signals": 118,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 64,
+              "win_rate": 35.94,
+              "net_pnl": 2966,
+              "roi_50k_pct": 5.93,
+              "pf": 1.393,
+              "max_dd": 1743,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.702,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 64,
+              "win_rate": 78.13,
+              "net_pnl": 2932,
+              "roi_50k_pct": 5.86,
+              "pf": 2.278,
+              "max_dd": 739,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 3.968,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 237,
+              "win_rate": 22.36,
+              "net_pnl": -2453,
+              "roi_50k_pct": -4.91,
+              "pf": 0.933,
+              "max_dd": 10506,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": -0.233,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 237,
+              "win_rate": 77.64,
+              "net_pnl": 8325,
+              "roi_50k_pct": 16.65,
+              "pf": 1.766,
+              "max_dd": 1710,
+              "worst_day_pnl": -635,
+              "ret_to_dd": 4.868,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 99,
+          "total_sell_signals": 98,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 48,
+              "win_rate": 41.67,
+              "net_pnl": 173,
+              "roi_50k_pct": 0.35,
+              "pf": 1.032,
+              "max_dd": 1377,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.126,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 48,
+              "win_rate": 81.25,
+              "net_pnl": 1455,
+              "roi_50k_pct": 2.91,
+              "pf": 1.789,
+              "max_dd": 505,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 2.881,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 197,
+              "win_rate": 16.75,
+              "net_pnl": 957,
+              "roi_50k_pct": 1.91,
+              "pf": 1.03,
+              "max_dd": 6646,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": 0.144,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 197,
+              "win_rate": 77.16,
+              "net_pnl": 6940,
+              "roi_50k_pct": 13.88,
+              "pf": 1.752,
+              "max_dd": 970,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 7.155,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "SMA",
+          "atr_mult": 3,
+          "total_buy_signals": 85,
+          "total_sell_signals": 84,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 43,
+              "win_rate": 44.19,
+              "net_pnl": 1131,
+              "roi_50k_pct": 2.26,
+              "pf": 1.23,
+              "max_dd": 1898,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.596,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 43,
+              "win_rate": 74.42,
+              "net_pnl": 836,
+              "roi_50k_pct": 1.67,
+              "pf": 1.371,
+              "max_dd": 665,
+              "worst_day_pnl": -345,
+              "ret_to_dd": 1.257,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 169,
+              "win_rate": 15.38,
+              "net_pnl": -6543,
+              "roi_50k_pct": -13.09,
+              "pf": 0.773,
+              "max_dd": 7828,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.836,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 169,
+              "win_rate": 75.15,
+              "net_pnl": 3785,
+              "roi_50k_pct": 7.57,
+              "pf": 1.44,
+              "max_dd": 1275,
+              "worst_day_pnl": -585,
+              "ret_to_dd": 2.969,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 302,
+          "total_sell_signals": 302,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 162,
+              "win_rate": 34.57,
+              "net_pnl": 4312,
+              "roi_50k_pct": 8.62,
+              "pf": 1.246,
+              "max_dd": 2661,
+              "worst_day_pnl": -852,
+              "ret_to_dd": 1.62,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 162,
+              "win_rate": 75.31,
+              "net_pnl": 2584,
+              "roi_50k_pct": 5.17,
+              "pf": 1.374,
+              "max_dd": 650,
+              "worst_day_pnl": -393,
+              "ret_to_dd": 3.975,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 604,
+              "win_rate": 26.82,
+              "net_pnl": 6352,
+              "roi_50k_pct": 12.7,
+              "pf": 1.08,
+              "max_dd": 8853,
+              "worst_day_pnl": -2387,
+              "ret_to_dd": 0.717,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 604,
+              "win_rate": 75.5,
+              "net_pnl": 13934,
+              "roi_50k_pct": 27.87,
+              "pf": 1.477,
+              "max_dd": 1785,
+              "worst_day_pnl": -820,
+              "ret_to_dd": 7.806,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 1,
+          "total_buy_signals": 197,
+          "total_sell_signals": 197,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 96,
+              "win_rate": 41.67,
+              "net_pnl": 7439,
+              "roi_50k_pct": 14.88,
+              "pf": 1.794,
+              "max_dd": 1514,
+              "worst_day_pnl": -502,
+              "ret_to_dd": 4.913,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 96,
+              "win_rate": 83.33,
+              "net_pnl": 3922,
+              "roi_50k_pct": 7.84,
+              "pf": 2.537,
+              "max_dd": 410,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 9.566,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 394,
+              "win_rate": 25.89,
+              "net_pnl": 5168,
+              "roi_50k_pct": 10.34,
+              "pf": 1.094,
+              "max_dd": 12573,
+              "worst_day_pnl": -1910,
+              "ret_to_dd": 0.411,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 394,
+              "win_rate": 78.43,
+              "net_pnl": 9902,
+              "roi_50k_pct": 19.8,
+              "pf": 1.575,
+              "max_dd": 1755,
+              "worst_day_pnl": -705,
+              "ret_to_dd": 5.642,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 143,
+          "total_sell_signals": 143,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 79,
+              "win_rate": 37.97,
+              "net_pnl": 7391,
+              "roi_50k_pct": 14.78,
+              "pf": 1.88,
+              "max_dd": 1353,
+              "worst_day_pnl": -465,
+              "ret_to_dd": 5.463,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 79,
+              "win_rate": 82.28,
+              "net_pnl": 3140,
+              "roi_50k_pct": 6.28,
+              "pf": 2.348,
+              "max_dd": 720,
+              "worst_day_pnl": -263,
+              "ret_to_dd": 4.361,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 286,
+              "win_rate": 20.63,
+              "net_pnl": -2413,
+              "roi_50k_pct": -4.83,
+              "pf": 0.946,
+              "max_dd": 9431,
+              "worst_day_pnl": -1902,
+              "ret_to_dd": -0.256,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 286,
+              "win_rate": 76.57,
+              "net_pnl": 6746,
+              "roi_50k_pct": 13.49,
+              "pf": 1.495,
+              "max_dd": 1700,
+              "worst_day_pnl": -655,
+              "ret_to_dd": 3.968,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 2,
+          "total_buy_signals": 114,
+          "total_sell_signals": 113,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 62,
+              "win_rate": 33.87,
+              "net_pnl": 2538,
+              "roi_50k_pct": 5.08,
+              "pf": 1.352,
+              "max_dd": 1317,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.927,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 62,
+              "win_rate": 72.58,
+              "net_pnl": 1287,
+              "roi_50k_pct": 2.57,
+              "pf": 1.442,
+              "max_dd": 694,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 1.854,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 227,
+              "win_rate": 15.42,
+              "net_pnl": -10227,
+              "roi_50k_pct": -20.45,
+              "pf": 0.73,
+              "max_dd": 15866,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.645,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 227,
+              "win_rate": 77.53,
+              "net_pnl": 4510,
+              "roi_50k_pct": 9.02,
+              "pf": 1.431,
+              "max_dd": 1250,
+              "worst_day_pnl": -715,
+              "ret_to_dd": 3.608,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 95,
+          "total_sell_signals": 94,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 48,
+              "win_rate": 43.75,
+              "net_pnl": 1526,
+              "roi_50k_pct": 3.05,
+              "pf": 1.302,
+              "max_dd": 1415,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 1.078,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 48,
+              "win_rate": 79.17,
+              "net_pnl": 1444,
+              "roi_50k_pct": 2.89,
+              "pf": 1.78,
+              "max_dd": 550,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.625,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 189,
+              "win_rate": 15.87,
+              "net_pnl": -4430,
+              "roi_50k_pct": -8.86,
+              "pf": 0.86,
+              "max_dd": 9346,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.474,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 189,
+              "win_rate": 78.31,
+              "net_pnl": 6345,
+              "roi_50k_pct": 12.69,
+              "pf": 1.755,
+              "max_dd": 975,
+              "worst_day_pnl": -375,
+              "ret_to_dd": 6.508,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "EMA",
+          "atr_mult": 3,
+          "total_buy_signals": 82,
+          "total_sell_signals": 81,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 41,
+              "win_rate": 48.78,
+              "net_pnl": 3427,
+              "roi_50k_pct": 6.85,
+              "pf": 1.835,
+              "max_dd": 1411,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.429,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 41,
+              "win_rate": 78.05,
+              "net_pnl": 1788,
+              "roi_50k_pct": 3.58,
+              "pf": 2.089,
+              "max_dd": 412,
+              "worst_day_pnl": -390,
+              "ret_to_dd": 4.34,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 163,
+              "win_rate": 17.79,
+              "net_pnl": 4994,
+              "roi_50k_pct": 9.99,
+              "pf": 1.186,
+              "max_dd": 6385,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 0.782,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 163,
+              "win_rate": 79.14,
+              "net_pnl": 7865,
+              "roi_50k_pct": 15.73,
+              "pf": 2.128,
+              "max_dd": 985,
+              "worst_day_pnl": -515,
+              "ret_to_dd": 7.985,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 348,
+          "total_sell_signals": 348,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 188,
+              "win_rate": 34.57,
+              "net_pnl": 4037,
+              "roi_50k_pct": 8.07,
+              "pf": 1.211,
+              "max_dd": 2843,
+              "worst_day_pnl": -928,
+              "ret_to_dd": 1.42,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 188,
+              "win_rate": 78.19,
+              "net_pnl": 3925,
+              "roi_50k_pct": 7.85,
+              "pf": 1.566,
+              "max_dd": 615,
+              "worst_day_pnl": -510,
+              "ret_to_dd": 6.382,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 696,
+              "win_rate": 27.16,
+              "net_pnl": -316,
+              "roi_50k_pct": -0.63,
+              "pf": 0.996,
+              "max_dd": 10741,
+              "worst_day_pnl": -2581,
+              "ret_to_dd": -0.029,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 696,
+              "win_rate": 76.01,
+              "net_pnl": 16433,
+              "roi_50k_pct": 32.87,
+              "pf": 1.51,
+              "max_dd": 1409,
+              "worst_day_pnl": -864,
+              "ret_to_dd": 11.663,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 1,
+          "total_buy_signals": 242,
+          "total_sell_signals": 242,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 122,
+              "win_rate": 39.34,
+              "net_pnl": 9262,
+              "roi_50k_pct": 18.52,
+              "pf": 1.758,
+              "max_dd": 2226,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 4.161,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 122,
+              "win_rate": 77.05,
+              "net_pnl": 2885,
+              "roi_50k_pct": 5.77,
+              "pf": 1.592,
+              "max_dd": 865,
+              "worst_day_pnl": -285,
+              "ret_to_dd": 3.335,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 484,
+              "win_rate": 28.72,
+              "net_pnl": 18583,
+              "roi_50k_pct": 37.17,
+              "pf": 1.288,
+              "max_dd": 10203,
+              "worst_day_pnl": -2066,
+              "ret_to_dd": 1.821,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 484,
+              "win_rate": 79.55,
+              "net_pnl": 15273,
+              "roi_50k_pct": 30.55,
+              "pf": 1.772,
+              "max_dd": 965,
+              "worst_day_pnl": -745,
+              "ret_to_dd": 15.827,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 188,
+          "total_sell_signals": 188,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 95,
+              "win_rate": 34.74,
+              "net_pnl": 4080,
+              "roi_50k_pct": 8.16,
+              "pf": 1.378,
+              "max_dd": 2753,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.482,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 95,
+              "win_rate": 80,
+              "net_pnl": 2191,
+              "roi_50k_pct": 4.38,
+              "pf": 1.603,
+              "max_dd": 1249,
+              "worst_day_pnl": -283,
+              "ret_to_dd": 1.754,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 376,
+              "win_rate": 22.07,
+              "net_pnl": -3013,
+              "roi_50k_pct": -6.03,
+              "pf": 0.946,
+              "max_dd": 11438,
+              "worst_day_pnl": -2104,
+              "ret_to_dd": -0.263,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 376,
+              "win_rate": 76.6,
+              "net_pnl": 6509,
+              "roi_50k_pct": 13.02,
+              "pf": 1.361,
+              "max_dd": 1945,
+              "worst_day_pnl": -700,
+              "ret_to_dd": 3.347,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 2,
+          "total_buy_signals": 142,
+          "total_sell_signals": 142,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 83,
+              "win_rate": 32.53,
+              "net_pnl": 3507,
+              "roi_50k_pct": 7.01,
+              "pf": 1.347,
+              "max_dd": 2115,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.658,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 83,
+              "win_rate": 72.29,
+              "net_pnl": 254,
+              "roi_50k_pct": 0.51,
+              "pf": 1.06,
+              "max_dd": 1090,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.233,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 284,
+              "win_rate": 18.31,
+              "net_pnl": -12230,
+              "roi_50k_pct": -24.46,
+              "pf": 0.732,
+              "max_dd": 16032,
+              "worst_day_pnl": -1809,
+              "ret_to_dd": -0.763,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 284,
+              "win_rate": 73.94,
+              "net_pnl": 4810,
+              "roi_50k_pct": 9.62,
+              "pf": 1.317,
+              "max_dd": 1535,
+              "worst_day_pnl": -720,
+              "ret_to_dd": 3.134,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 105,
+          "total_sell_signals": 104,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 54,
+              "win_rate": 38.89,
+              "net_pnl": 4249,
+              "roi_50k_pct": 8.5,
+              "pf": 1.686,
+              "max_dd": 1539,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.761,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 54,
+              "win_rate": 77.78,
+              "net_pnl": 2381,
+              "roi_50k_pct": 4.76,
+              "pf": 2.042,
+              "max_dd": 595,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 4.002,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 209,
+              "win_rate": 16.27,
+              "net_pnl": -6182,
+              "roi_50k_pct": -12.36,
+              "pf": 0.821,
+              "max_dd": 11187,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.553,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 209,
+              "win_rate": 77.03,
+              "net_pnl": 7180,
+              "roi_50k_pct": 14.36,
+              "pf": 1.73,
+              "max_dd": 740,
+              "worst_day_pnl": -720,
+              "ret_to_dd": 9.703,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WMA",
+          "atr_mult": 3,
+          "total_buy_signals": 94,
+          "total_sell_signals": 93,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 45,
+              "win_rate": 42.22,
+              "net_pnl": 1218,
+              "roi_50k_pct": 2.44,
+              "pf": 1.243,
+              "max_dd": 1335,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.912,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 45,
+              "win_rate": 77.78,
+              "net_pnl": 1815,
+              "roi_50k_pct": 3.63,
+              "pf": 1.955,
+              "max_dd": 875,
+              "worst_day_pnl": -330,
+              "ret_to_dd": 2.074,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 187,
+              "win_rate": 14.97,
+              "net_pnl": -8083,
+              "roi_50k_pct": -16.17,
+              "pf": 0.744,
+              "max_dd": 8676,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.932,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 187,
+              "win_rate": 73.8,
+              "net_pnl": 4955,
+              "roi_50k_pct": 9.91,
+              "pf": 1.493,
+              "max_dd": 1295,
+              "worst_day_pnl": -565,
+              "ret_to_dd": 3.826,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 298,
+          "total_sell_signals": 298,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 157,
+              "win_rate": 41.4,
+              "net_pnl": 10732,
+              "roi_50k_pct": 21.46,
+              "pf": 1.709,
+              "max_dd": 3242,
+              "worst_day_pnl": -820,
+              "ret_to_dd": 3.31,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 157,
+              "win_rate": 77.07,
+              "net_pnl": 3293,
+              "roi_50k_pct": 6.59,
+              "pf": 1.519,
+              "max_dd": 1055,
+              "worst_day_pnl": -550,
+              "ret_to_dd": 3.121,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 596,
+              "win_rate": 28.69,
+              "net_pnl": 12875,
+              "roi_50k_pct": 25.75,
+              "pf": 1.167,
+              "max_dd": 9519,
+              "worst_day_pnl": -2339,
+              "ret_to_dd": 1.353,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 596,
+              "win_rate": 73.99,
+              "net_pnl": 11106,
+              "roi_50k_pct": 22.21,
+              "pf": 1.361,
+              "max_dd": 1570,
+              "worst_day_pnl": -860,
+              "ret_to_dd": 7.074,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 1,
+          "total_buy_signals": 221,
+          "total_sell_signals": 221,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 105,
+              "win_rate": 40,
+              "net_pnl": 8318,
+              "roi_50k_pct": 16.64,
+              "pf": 1.791,
+              "max_dd": 1872,
+              "worst_day_pnl": -670,
+              "ret_to_dd": 4.443,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 105,
+              "win_rate": 80.95,
+              "net_pnl": 3349,
+              "roi_50k_pct": 6.7,
+              "pf": 1.952,
+              "max_dd": 585,
+              "worst_day_pnl": -270,
+              "ret_to_dd": 5.725,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 442,
+              "win_rate": 24.66,
+              "net_pnl": -1205,
+              "roi_50k_pct": -2.41,
+              "pf": 0.981,
+              "max_dd": 10673,
+              "worst_day_pnl": -2340,
+              "ret_to_dd": -0.113,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 442,
+              "win_rate": 78.28,
+              "net_pnl": 12237,
+              "roi_50k_pct": 24.47,
+              "pf": 1.63,
+              "max_dd": 1125,
+              "worst_day_pnl": -835,
+              "ret_to_dd": 10.877,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 175,
+          "total_sell_signals": 175,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 94,
+              "win_rate": 34.04,
+              "net_pnl": 4604,
+              "roi_50k_pct": 9.21,
+              "pf": 1.409,
+              "max_dd": 2085,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.208,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 94,
+              "win_rate": 79.79,
+              "net_pnl": 3245,
+              "roi_50k_pct": 6.49,
+              "pf": 1.906,
+              "max_dd": 870,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 3.73,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 350,
+              "win_rate": 23.43,
+              "net_pnl": 1354,
+              "roi_50k_pct": 2.71,
+              "pf": 1.026,
+              "max_dd": 7810,
+              "worst_day_pnl": -1723,
+              "ret_to_dd": 0.173,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 350,
+              "win_rate": 79.14,
+              "net_pnl": 13117,
+              "roi_50k_pct": 26.23,
+              "pf": 1.881,
+              "max_dd": 760,
+              "worst_day_pnl": -685,
+              "ret_to_dd": 17.259,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 2,
+          "total_buy_signals": 127,
+          "total_sell_signals": 126,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 73,
+              "win_rate": 36.99,
+              "net_pnl": 4234,
+              "roi_50k_pct": 8.47,
+              "pf": 1.531,
+              "max_dd": 1484,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.853,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 73,
+              "win_rate": 83.56,
+              "net_pnl": 3836,
+              "roi_50k_pct": 7.67,
+              "pf": 3.161,
+              "max_dd": 410,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 9.356,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 253,
+              "win_rate": 20.55,
+              "net_pnl": -5455,
+              "roi_50k_pct": -10.91,
+              "pf": 0.861,
+              "max_dd": 12480,
+              "worst_day_pnl": -1459,
+              "ret_to_dd": -0.437,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 253,
+              "win_rate": 76.68,
+              "net_pnl": 8474,
+              "roi_50k_pct": 16.95,
+              "pf": 1.708,
+              "max_dd": 1646,
+              "worst_day_pnl": -875,
+              "ret_to_dd": 5.148,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 101,
+          "total_sell_signals": 100,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 51,
+              "win_rate": 37.25,
+              "net_pnl": 1669,
+              "roi_50k_pct": 3.34,
+              "pf": 1.308,
+              "max_dd": 1482,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 1.126,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 51,
+              "win_rate": 72.55,
+              "net_pnl": 1467,
+              "roi_50k_pct": 2.93,
+              "pf": 1.645,
+              "max_dd": 800,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 1.834,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 201,
+              "win_rate": 20.4,
+              "net_pnl": 12489,
+              "roi_50k_pct": 24.98,
+              "pf": 1.4,
+              "max_dd": 6560,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": 1.904,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 201,
+              "win_rate": 80.6,
+              "net_pnl": 9390,
+              "roi_50k_pct": 18.78,
+              "pf": 2.174,
+              "max_dd": 715,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 13.133,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TMA",
+          "atr_mult": 3,
+          "total_buy_signals": 92,
+          "total_sell_signals": 91,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 44,
+              "win_rate": 45.45,
+              "net_pnl": 762,
+              "roi_50k_pct": 1.52,
+              "pf": 1.155,
+              "max_dd": 1478,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 0.516,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 44,
+              "win_rate": 68.18,
+              "net_pnl": 295,
+              "roi_50k_pct": 0.59,
+              "pf": 1.103,
+              "max_dd": 1040,
+              "worst_day_pnl": -390,
+              "ret_to_dd": 0.284,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 183,
+              "win_rate": 14.21,
+              "net_pnl": -5974,
+              "roi_50k_pct": -11.95,
+              "pf": 0.81,
+              "max_dd": 9266,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.645,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 183,
+              "win_rate": 73.22,
+              "net_pnl": 3345,
+              "roi_50k_pct": 6.69,
+              "pf": 1.333,
+              "max_dd": 2035,
+              "worst_day_pnl": -800,
+              "ret_to_dd": 1.644,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 0.5,
+          "total_buy_signals": 173,
+          "total_sell_signals": 173,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 87,
+              "win_rate": 40.23,
+              "net_pnl": 6609,
+              "roi_50k_pct": 13.22,
+              "pf": 1.736,
+              "max_dd": 1958,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 3.375,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 87,
+              "win_rate": 82.76,
+              "net_pnl": 3176,
+              "roi_50k_pct": 6.35,
+              "pf": 2.211,
+              "max_dd": 495,
+              "worst_day_pnl": -315,
+              "ret_to_dd": 6.416,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 346,
+              "win_rate": 23.41,
+              "net_pnl": 4209,
+              "roi_50k_pct": 8.42,
+              "pf": 1.083,
+              "max_dd": 8291,
+              "worst_day_pnl": -1738,
+              "ret_to_dd": 0.508,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 346,
+              "win_rate": 77.46,
+              "net_pnl": 8191,
+              "roi_50k_pct": 16.38,
+              "pf": 1.519,
+              "max_dd": 1225,
+              "worst_day_pnl": -545,
+              "ret_to_dd": 6.687,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 1,
+          "total_buy_signals": 116,
+          "total_sell_signals": 115,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 63,
+              "win_rate": 33.33,
+              "net_pnl": 2332,
+              "roi_50k_pct": 4.66,
+              "pf": 1.304,
+              "max_dd": 1833,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.272,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 63,
+              "win_rate": 76.19,
+              "net_pnl": 1973,
+              "roi_50k_pct": 3.95,
+              "pf": 1.785,
+              "max_dd": 831,
+              "worst_day_pnl": -421,
+              "ret_to_dd": 2.374,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 231,
+              "win_rate": 16.02,
+              "net_pnl": -11981,
+              "roi_50k_pct": -23.96,
+              "pf": 0.686,
+              "max_dd": 15098,
+              "worst_day_pnl": -1859,
+              "ret_to_dd": -0.794,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 231,
+              "win_rate": 77.06,
+              "net_pnl": 5175,
+              "roi_50k_pct": 10.35,
+              "pf": 1.476,
+              "max_dd": 1040,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 4.976,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 1.5,
+          "total_buy_signals": 93,
+          "total_sell_signals": 92,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 45,
+              "win_rate": 44.44,
+              "net_pnl": 3876,
+              "roi_50k_pct": 7.75,
+              "pf": 1.777,
+              "max_dd": 1603,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.418,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 45,
+              "win_rate": 80,
+              "net_pnl": 2025,
+              "roi_50k_pct": 4.05,
+              "pf": 2.098,
+              "max_dd": 695,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.914,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 185,
+              "win_rate": 18.38,
+              "net_pnl": 4128,
+              "roi_50k_pct": 8.26,
+              "pf": 1.137,
+              "max_dd": 4637,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": 0.89,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 185,
+              "win_rate": 79.46,
+              "net_pnl": 9325,
+              "roi_50k_pct": 18.65,
+              "pf": 2.197,
+              "max_dd": 960,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 9.714,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 2,
+          "total_buy_signals": 80,
+          "total_sell_signals": 79,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 40,
+              "win_rate": 45,
+              "net_pnl": 2758,
+              "roi_50k_pct": 5.52,
+              "pf": 1.676,
+              "max_dd": 1282,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.151,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 40,
+              "win_rate": 72.5,
+              "net_pnl": 1534,
+              "roi_50k_pct": 3.07,
+              "pf": 1.794,
+              "max_dd": 702,
+              "worst_day_pnl": -390,
+              "ret_to_dd": 2.185,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 159,
+              "win_rate": 22.01,
+              "net_pnl": 17892,
+              "roi_50k_pct": 35.78,
+              "pf": 1.722,
+              "max_dd": 4243,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 4.217,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 159,
+              "win_rate": 75.47,
+              "net_pnl": 6015,
+              "roi_50k_pct": 12.03,
+              "pf": 1.752,
+              "max_dd": 955,
+              "worst_day_pnl": -340,
+              "ret_to_dd": 6.298,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 2.5,
+          "total_buy_signals": 68,
+          "total_sell_signals": 67,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 36,
+              "win_rate": 38.89,
+              "net_pnl": 587,
+              "roi_50k_pct": 1.17,
+              "pf": 1.143,
+              "max_dd": 1940,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.303,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 36,
+              "win_rate": 69.44,
+              "net_pnl": 1296,
+              "roi_50k_pct": 2.59,
+              "pf": 1.7,
+              "max_dd": 757,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 1.712,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 135,
+              "win_rate": 17.04,
+              "net_pnl": 9998,
+              "roi_50k_pct": 20,
+              "pf": 1.451,
+              "max_dd": 6241,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": 1.602,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 135,
+              "win_rate": 71.85,
+              "net_pnl": 2820,
+              "roi_50k_pct": 5.64,
+              "pf": 1.362,
+              "max_dd": 1520,
+              "worst_day_pnl": -820,
+              "ret_to_dd": 1.855,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "VAR",
+          "atr_mult": 3,
+          "total_buy_signals": 61,
+          "total_sell_signals": 60,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 27,
+              "win_rate": 44.44,
+              "net_pnl": 2636,
+              "roi_50k_pct": 5.27,
+              "pf": 1.974,
+              "max_dd": 820,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 3.215,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 27,
+              "win_rate": 66.67,
+              "net_pnl": 248,
+              "roi_50k_pct": 0.5,
+              "pf": 1.168,
+              "max_dd": 932,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 0.266,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 121,
+              "win_rate": 16.53,
+              "net_pnl": 3322,
+              "roi_50k_pct": 6.64,
+              "pf": 1.162,
+              "max_dd": 4569,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": 0.727,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 121,
+              "win_rate": 70.25,
+              "net_pnl": 2885,
+              "roi_50k_pct": 5.77,
+              "pf": 1.391,
+              "max_dd": 1040,
+              "worst_day_pnl": -490,
+              "ret_to_dd": 2.774,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 187,
+          "total_sell_signals": 187,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 91,
+              "win_rate": 41.76,
+              "net_pnl": 5685,
+              "roi_50k_pct": 11.37,
+              "pf": 1.61,
+              "max_dd": 1872,
+              "worst_day_pnl": -460,
+              "ret_to_dd": 3.037,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 91,
+              "win_rate": 80.22,
+              "net_pnl": 2552,
+              "roi_50k_pct": 5.1,
+              "pf": 1.823,
+              "max_dd": 595,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 4.289,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 374,
+              "win_rate": 24.33,
+              "net_pnl": -7387,
+              "roi_50k_pct": -14.77,
+              "pf": 0.862,
+              "max_dd": 11773,
+              "worst_day_pnl": -1800,
+              "ret_to_dd": -0.627,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 374,
+              "win_rate": 77.01,
+              "net_pnl": 7291,
+              "roi_50k_pct": 14.58,
+              "pf": 1.42,
+              "max_dd": 1960,
+              "worst_day_pnl": -730,
+              "ret_to_dd": 3.72,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 1,
+          "total_buy_signals": 126,
+          "total_sell_signals": 125,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 69,
+              "win_rate": 33.33,
+              "net_pnl": 1996,
+              "roi_50k_pct": 3.99,
+              "pf": 1.24,
+              "max_dd": 2209,
+              "worst_day_pnl": -438,
+              "ret_to_dd": 0.904,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 69,
+              "win_rate": 76.81,
+              "net_pnl": 2404,
+              "roi_50k_pct": 4.81,
+              "pf": 1.834,
+              "max_dd": 591,
+              "worst_day_pnl": -412,
+              "ret_to_dd": 4.068,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 251,
+              "win_rate": 18.73,
+              "net_pnl": -6848,
+              "roi_50k_pct": -13.7,
+              "pf": 0.832,
+              "max_dd": 13336,
+              "worst_day_pnl": -1775,
+              "ret_to_dd": -0.513,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 251,
+              "win_rate": 74.1,
+              "net_pnl": 4465,
+              "roi_50k_pct": 8.93,
+              "pf": 1.335,
+              "max_dd": 1450,
+              "worst_day_pnl": -665,
+              "ret_to_dd": 3.079,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 97,
+          "total_sell_signals": 96,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 48,
+              "win_rate": 43.75,
+              "net_pnl": 2921,
+              "roi_50k_pct": 5.84,
+              "pf": 1.565,
+              "max_dd": 1032,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.83,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 48,
+              "win_rate": 72.92,
+              "net_pnl": 581,
+              "roi_50k_pct": 1.16,
+              "pf": 1.233,
+              "max_dd": 615,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.945,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 193,
+              "win_rate": 18.13,
+              "net_pnl": 2024,
+              "roi_50k_pct": 4.05,
+              "pf": 1.064,
+              "max_dd": 5624,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": 0.36,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 193,
+              "win_rate": 79.27,
+              "net_pnl": 8960,
+              "roi_50k_pct": 17.92,
+              "pf": 2.093,
+              "max_dd": 725,
+              "worst_day_pnl": -315,
+              "ret_to_dd": 12.359,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 2,
+          "total_buy_signals": 86,
+          "total_sell_signals": 85,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 38,
+              "win_rate": 44.74,
+              "net_pnl": 126,
+              "roi_50k_pct": 0.25,
+              "pf": 1.03,
+              "max_dd": 1262,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.1,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 38,
+              "win_rate": 73.68,
+              "net_pnl": 1375,
+              "roi_50k_pct": 2.75,
+              "pf": 1.724,
+              "max_dd": 930,
+              "worst_day_pnl": -260,
+              "ret_to_dd": 1.478,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 171,
+              "win_rate": 16.96,
+              "net_pnl": -108,
+              "roi_50k_pct": -0.22,
+              "pf": 0.996,
+              "max_dd": 7908,
+              "worst_day_pnl": -1640,
+              "ret_to_dd": -0.014,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 171,
+              "win_rate": 73.68,
+              "net_pnl": 5370,
+              "roi_50k_pct": 10.74,
+              "pf": 1.582,
+              "max_dd": 1285,
+              "worst_day_pnl": -595,
+              "ret_to_dd": 4.179,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 71,
+          "total_sell_signals": 70,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 32,
+              "win_rate": 34.38,
+              "net_pnl": -67,
+              "roi_50k_pct": -0.13,
+              "pf": 0.983,
+              "max_dd": 1774,
+              "worst_day_pnl": -410,
+              "ret_to_dd": -0.038,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 32,
+              "win_rate": 71.88,
+              "net_pnl": 419,
+              "roi_50k_pct": 0.84,
+              "pf": 1.288,
+              "max_dd": 580,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 0.722,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 141,
+              "win_rate": 16.31,
+              "net_pnl": 7043,
+              "roi_50k_pct": 14.09,
+              "pf": 1.3,
+              "max_dd": 5626,
+              "worst_day_pnl": -1435,
+              "ret_to_dd": 1.252,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 141,
+              "win_rate": 71.63,
+              "net_pnl": 3630,
+              "roi_50k_pct": 7.26,
+              "pf": 1.443,
+              "max_dd": 1025,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 3.541,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "WWMA",
+          "atr_mult": 3,
+          "total_buy_signals": 61,
+          "total_sell_signals": 60,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 27,
+              "win_rate": 40.74,
+              "net_pnl": 532,
+              "roi_50k_pct": 1.06,
+              "pf": 1.162,
+              "max_dd": 1640,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 0.324,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 27,
+              "win_rate": 85.19,
+              "net_pnl": 1320,
+              "roi_50k_pct": 2.64,
+              "pf": 2.61,
+              "max_dd": 290,
+              "worst_day_pnl": -205,
+              "ret_to_dd": 4.552,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 121,
+              "win_rate": 19.83,
+              "net_pnl": 14819,
+              "roi_50k_pct": 29.64,
+              "pf": 1.763,
+              "max_dd": 4706,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": 3.149,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 121,
+              "win_rate": 74.38,
+              "net_pnl": 3755,
+              "roi_50k_pct": 7.51,
+              "pf": 1.591,
+              "max_dd": 1080,
+              "worst_day_pnl": -490,
+              "ret_to_dd": 3.477,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 0.5,
+          "total_buy_signals": 609,
+          "total_sell_signals": 608,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 341,
+              "win_rate": 38.71,
+              "net_pnl": 1580,
+              "roi_50k_pct": 3.16,
+              "pf": 1.052,
+              "max_dd": 4538,
+              "worst_day_pnl": -1122,
+              "ret_to_dd": 0.348,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 341,
+              "win_rate": 73.31,
+              "net_pnl": 3461,
+              "roi_50k_pct": 6.92,
+              "pf": 1.243,
+              "max_dd": 1731,
+              "worst_day_pnl": -710,
+              "ret_to_dd": 1.999,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 1217,
+              "win_rate": 32.13,
+              "net_pnl": -9014,
+              "roi_50k_pct": -18.03,
+              "pf": 0.93,
+              "max_dd": 14913,
+              "worst_day_pnl": -3998,
+              "ret_to_dd": -0.604,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 1217,
+              "win_rate": 74.77,
+              "net_pnl": 26912,
+              "roi_50k_pct": 53.82,
+              "pf": 1.476,
+              "max_dd": 1797,
+              "worst_day_pnl": -834,
+              "ret_to_dd": 14.976,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 1,
+          "total_buy_signals": 422,
+          "total_sell_signals": 422,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 211,
+              "win_rate": 38.86,
+              "net_pnl": 5224,
+              "roi_50k_pct": 10.45,
+              "pf": 1.267,
+              "max_dd": 2083,
+              "worst_day_pnl": -720,
+              "ret_to_dd": 2.508,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 211,
+              "win_rate": 73.46,
+              "net_pnl": 2662,
+              "roi_50k_pct": 5.32,
+              "pf": 1.294,
+              "max_dd": 1181,
+              "worst_day_pnl": -730,
+              "ret_to_dd": 2.254,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 844,
+              "win_rate": 28.79,
+              "net_pnl": -2762,
+              "roi_50k_pct": -5.52,
+              "pf": 0.973,
+              "max_dd": 13538,
+              "worst_day_pnl": -2831,
+              "ret_to_dd": -0.204,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 844,
+              "win_rate": 75.36,
+              "net_pnl": 18736,
+              "roi_50k_pct": 37.47,
+              "pf": 1.467,
+              "max_dd": 2210,
+              "worst_day_pnl": -1565,
+              "ret_to_dd": 8.478,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 1.5,
+          "total_buy_signals": 311,
+          "total_sell_signals": 311,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 156,
+              "win_rate": 38.46,
+              "net_pnl": 7182,
+              "roi_50k_pct": 14.36,
+              "pf": 1.458,
+              "max_dd": 2435,
+              "worst_day_pnl": -813,
+              "ret_to_dd": 2.949,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 156,
+              "win_rate": 78.21,
+              "net_pnl": 3776,
+              "roi_50k_pct": 7.55,
+              "pf": 1.642,
+              "max_dd": 610,
+              "worst_day_pnl": -280,
+              "ret_to_dd": 6.19,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 622,
+              "win_rate": 29.26,
+              "net_pnl": 9996,
+              "roi_50k_pct": 19.99,
+              "pf": 1.125,
+              "max_dd": 10095,
+              "worst_day_pnl": -1840,
+              "ret_to_dd": 0.99,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 622,
+              "win_rate": 76.21,
+              "net_pnl": 14041,
+              "roi_50k_pct": 28.08,
+              "pf": 1.468,
+              "max_dd": 1230,
+              "worst_day_pnl": -550,
+              "ret_to_dd": 11.415,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 2,
+          "total_buy_signals": 245,
+          "total_sell_signals": 245,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 124,
+              "win_rate": 44.35,
+              "net_pnl": 10495,
+              "roi_50k_pct": 20.99,
+              "pf": 1.912,
+              "max_dd": 1981,
+              "worst_day_pnl": -855,
+              "ret_to_dd": 5.298,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 124,
+              "win_rate": 80.65,
+              "net_pnl": 3770,
+              "roi_50k_pct": 7.54,
+              "pf": 1.845,
+              "max_dd": 729,
+              "worst_day_pnl": -529,
+              "ret_to_dd": 5.171,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 490,
+              "win_rate": 27.76,
+              "net_pnl": 10713,
+              "roi_50k_pct": 21.43,
+              "pf": 1.165,
+              "max_dd": 10285,
+              "worst_day_pnl": -1732,
+              "ret_to_dd": 1.042,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 490,
+              "win_rate": 77.14,
+              "net_pnl": 13697,
+              "roi_50k_pct": 27.39,
+              "pf": 1.601,
+              "max_dd": 2094,
+              "worst_day_pnl": -1024,
+              "ret_to_dd": 6.541,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 2.5,
+          "total_buy_signals": 193,
+          "total_sell_signals": 193,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 97,
+              "win_rate": 35.05,
+              "net_pnl": 3515,
+              "roi_50k_pct": 7.03,
+              "pf": 1.333,
+              "max_dd": 1423,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 2.47,
+              "prop_safe": true
+            },
+            "TSL_50_25_15": {
+              "trades": 97,
+              "win_rate": 74.23,
+              "net_pnl": 1326,
+              "roi_50k_pct": 2.65,
+              "pf": 1.301,
+              "max_dd": 1210,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.096,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 386,
+              "win_rate": 21.24,
+              "net_pnl": 3390,
+              "roi_50k_pct": 6.78,
+              "pf": 1.06,
+              "max_dd": 10613,
+              "worst_day_pnl": -2050,
+              "ret_to_dd": 0.319,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 386,
+              "win_rate": 79.27,
+              "net_pnl": 11740,
+              "roi_50k_pct": 23.48,
+              "pf": 1.721,
+              "max_dd": 1940,
+              "worst_day_pnl": -795,
+              "ret_to_dd": 6.052,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "ZLEMA",
+          "atr_mult": 3,
+          "total_buy_signals": 151,
+          "total_sell_signals": 150,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 84,
+              "win_rate": 33.33,
+              "net_pnl": 3834,
+              "roi_50k_pct": 7.67,
+              "pf": 1.392,
+              "max_dd": 2059,
+              "worst_day_pnl": -615,
+              "ret_to_dd": 1.862,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 84,
+              "win_rate": 72.62,
+              "net_pnl": 1605,
+              "roi_50k_pct": 3.21,
+              "pf": 1.422,
+              "max_dd": 765,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.098,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 301,
+              "win_rate": 22.92,
+              "net_pnl": 2122,
+              "roi_50k_pct": 4.24,
+              "pf": 1.046,
+              "max_dd": 6163,
+              "worst_day_pnl": -1813,
+              "ret_to_dd": 0.344,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 301,
+              "win_rate": 78.07,
+              "net_pnl": 8946,
+              "roi_50k_pct": 17.89,
+              "pf": 1.663,
+              "max_dd": 1155,
+              "worst_day_pnl": -515,
+              "ret_to_dd": 7.745,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 0.5,
+          "total_buy_signals": 694,
+          "total_sell_signals": 695,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 379,
+              "win_rate": 39.05,
+              "net_pnl": -3117,
+              "roi_50k_pct": -6.23,
+              "pf": 0.905,
+              "max_dd": 4951,
+              "worst_day_pnl": -1305,
+              "ret_to_dd": -0.63,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 379,
+              "win_rate": 75.73,
+              "net_pnl": 6469,
+              "roi_50k_pct": 12.94,
+              "pf": 1.462,
+              "max_dd": 1060,
+              "worst_day_pnl": -442,
+              "ret_to_dd": 6.103,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 1389,
+              "win_rate": 33.77,
+              "net_pnl": -14080,
+              "roi_50k_pct": -28.16,
+              "pf": 0.901,
+              "max_dd": 16249,
+              "worst_day_pnl": -3910,
+              "ret_to_dd": -0.867,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 1389,
+              "win_rate": 76.46,
+              "net_pnl": 35310,
+              "roi_50k_pct": 70.62,
+              "pf": 1.592,
+              "max_dd": 1717,
+              "worst_day_pnl": -900,
+              "ret_to_dd": 20.565,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 1,
+          "total_buy_signals": 476,
+          "total_sell_signals": 476,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 240,
+              "win_rate": 37.92,
+              "net_pnl": 5097,
+              "roi_50k_pct": 10.19,
+              "pf": 1.229,
+              "max_dd": 3873,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": 1.316,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 240,
+              "win_rate": 75.83,
+              "net_pnl": 4044,
+              "roi_50k_pct": 8.09,
+              "pf": 1.421,
+              "max_dd": 1056,
+              "worst_day_pnl": -700,
+              "ret_to_dd": 3.83,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 952,
+              "win_rate": 31.3,
+              "net_pnl": -7390,
+              "roi_50k_pct": -14.78,
+              "pf": 0.932,
+              "max_dd": 14898,
+              "worst_day_pnl": -2848,
+              "ret_to_dd": -0.496,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 952,
+              "win_rate": 76.26,
+              "net_pnl": 26206,
+              "roi_50k_pct": 52.41,
+              "pf": 1.598,
+              "max_dd": 1264,
+              "worst_day_pnl": -1020,
+              "ret_to_dd": 20.733,
+              "prop_safe": false
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 1.5,
+          "total_buy_signals": 350,
+          "total_sell_signals": 350,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 178,
+              "win_rate": 40.45,
+              "net_pnl": 6453,
+              "roi_50k_pct": 12.91,
+              "pf": 1.359,
+              "max_dd": 2367,
+              "worst_day_pnl": -865,
+              "ret_to_dd": 2.726,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 178,
+              "win_rate": 75.84,
+              "net_pnl": 2681,
+              "roi_50k_pct": 5.36,
+              "pf": 1.332,
+              "max_dd": 640,
+              "worst_day_pnl": -375,
+              "ret_to_dd": 4.189,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 700,
+              "win_rate": 28.86,
+              "net_pnl": 4399,
+              "roi_50k_pct": 8.8,
+              "pf": 1.05,
+              "max_dd": 11117,
+              "worst_day_pnl": -2132,
+              "ret_to_dd": 0.396,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 700,
+              "win_rate": 75.71,
+              "net_pnl": 17556,
+              "roi_50k_pct": 35.11,
+              "pf": 1.521,
+              "max_dd": 1841,
+              "worst_day_pnl": -791,
+              "ret_to_dd": 9.536,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 2,
+          "total_buy_signals": 267,
+          "total_sell_signals": 267,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 131,
+              "win_rate": 40.46,
+              "net_pnl": 1240,
+              "roi_50k_pct": 2.48,
+              "pf": 1.089,
+              "max_dd": 2666,
+              "worst_day_pnl": -1057,
+              "ret_to_dd": 0.465,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 131,
+              "win_rate": 81.68,
+              "net_pnl": 3131,
+              "roi_50k_pct": 6.26,
+              "pf": 1.674,
+              "max_dd": 595,
+              "worst_day_pnl": -345,
+              "ret_to_dd": 5.262,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 534,
+              "win_rate": 27.15,
+              "net_pnl": -1640,
+              "roi_50k_pct": -3.28,
+              "pf": 0.977,
+              "max_dd": 12396,
+              "worst_day_pnl": -2050,
+              "ret_to_dd": -0.132,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 534,
+              "win_rate": 78.46,
+              "net_pnl": 17094,
+              "roi_50k_pct": 34.19,
+              "pf": 1.737,
+              "max_dd": 1115,
+              "worst_day_pnl": -865,
+              "ret_to_dd": 15.331,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 2.5,
+          "total_buy_signals": 220,
+          "total_sell_signals": 220,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 116,
+              "win_rate": 42.24,
+              "net_pnl": 6593,
+              "roi_50k_pct": 13.19,
+              "pf": 1.547,
+              "max_dd": 2006,
+              "worst_day_pnl": -959,
+              "ret_to_dd": 3.287,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 116,
+              "win_rate": 85.34,
+              "net_pnl": 5006,
+              "roi_50k_pct": 10.01,
+              "pf": 2.584,
+              "max_dd": 820,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 6.105,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 440,
+              "win_rate": 24.09,
+              "net_pnl": -3432,
+              "roi_50k_pct": -6.86,
+              "pf": 0.945,
+              "max_dd": 12544,
+              "worst_day_pnl": -1780,
+              "ret_to_dd": -0.274,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 440,
+              "win_rate": 75.91,
+              "net_pnl": 11895,
+              "roi_50k_pct": 23.79,
+              "pf": 1.553,
+              "max_dd": 1557,
+              "worst_day_pnl": -720,
+              "ret_to_dd": 7.64,
+              "prop_safe": true
+            }
+          }
+        },
+        {
+          "ma_type": "TSF",
+          "atr_mult": 3,
+          "total_buy_signals": 179,
+          "total_sell_signals": 179,
+          "asian": {
+            "NoTSL_SL200": {
+              "trades": 103,
+              "win_rate": 32.04,
+              "net_pnl": 3373,
+              "roi_50k_pct": 6.75,
+              "pf": 1.269,
+              "max_dd": 2270,
+              "worst_day_pnl": -1080,
+              "ret_to_dd": 1.486,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 103,
+              "win_rate": 71.84,
+              "net_pnl": 1784,
+              "roi_50k_pct": 3.57,
+              "pf": 1.341,
+              "max_dd": 600,
+              "worst_day_pnl": -410,
+              "ret_to_dd": 2.973,
+              "prop_safe": true
+            }
+          },
+          "24h": {
+            "NoTSL_SL200": {
+              "trades": 358,
+              "win_rate": 23.74,
+              "net_pnl": 6776,
+              "roi_50k_pct": 13.55,
+              "pf": 1.129,
+              "max_dd": 7850,
+              "worst_day_pnl": -1845,
+              "ret_to_dd": 0.863,
+              "prop_safe": false
+            },
+            "TSL_50_25_15": {
+              "trades": 358,
+              "win_rate": 75.7,
+              "net_pnl": 9812,
+              "roi_50k_pct": 19.62,
+              "pf": 1.554,
+              "max_dd": 2535,
+              "worst_day_pnl": -1025,
+              "ret_to_dd": 3.871,
+              "prop_safe": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}
