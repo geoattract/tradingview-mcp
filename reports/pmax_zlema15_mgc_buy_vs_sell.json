@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "instrument": "MGC1!",
+    "timeframe": "5m",
+    "bars": 15123,
+    "start_sgt": "2026-10-05 06:00 SGT",
+    "end_sgt": "2026-12-19 05:55 SGT",
+    "settings": "ZLEMA(10), ATR(10), Mult=1.5, hl2, 3/4 Body Clearance",
+    "contracts": 2,
+    "hard_sl_usd": 200.0,
+    "tsl": "50/25/15",
+    "fee_rt_usd": 5.0,
+    "total_buy_signals": 330,
+    "total_sell_signals": 329
+  },
+  "sessions": {
+    "24h": {
+      "buy": {
+        "trades": 329,
+        "wins": 200,
+        "losses": 129,
+        "win_rate": 60.8,
+        "net_pnl": -4919.0,
+        "roi_50k_pct": -9.84,
+        "pf": 0.72,
+        "avg_trade": -14.95,
+        "avg_win": 64.14,
+        "avg_loss": -137.57,
+        "best_trade": 309.0,
+        "worst_trade": -377.0,
+        "max_dd": 5114.0,
+        "worst_day_pnl": -885.0,
+        "best_day_pnl": 366.0,
+        "ret_to_dd": -0.96,
+        "prop_safe": false,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 66,
+            "pnl": -13702.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 21,
+            "pnl": -2479.0
+          },
+          "TSL_LOCK": {
+            "count": 242,
+            "pnl": 11262.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 133,
+            "pnl": -1763.0
+          },
+          "2026-11": {
+            "trades": 120,
+            "pnl": -2254.0
+          },
+          "2026-12": {
+            "trades": 76,
+            "pnl": -902.0
+          }
+        }
+      },
+      "sell": {
+        "trades": 329,
+        "wins": 233,
+        "losses": 96,
+        "win_rate": 70.8,
+        "net_pnl": 2696.0,
+        "roi_50k_pct": 5.39,
+        "pf": 1.23,
+        "avg_trade": 8.19,
+        "avg_win": 61.12,
+        "avg_loss": -120.25,
+        "best_trade": 325.0,
+        "worst_trade": -205.0,
+        "max_dd": 1218.0,
+        "worst_day_pnl": -748.0,
+        "best_day_pnl": 615.0,
+        "ret_to_dd": 2.21,
+        "prop_safe": true,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 37,
+            "pnl": -7585.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 20,
+            "pnl": -2522.0
+          },
+          "TSL_LOCK": {
+            "count": 272,
+            "pnl": 12803.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 132,
+            "pnl": 2048.0
+          },
+          "2026-11": {
+            "trades": 120,
+            "pnl": -244.0
+          },
+          "2026-12": {
+            "trades": 77,
+            "pnl": 892.0
+          }
+        }
+      },
+      "both": {
+        "trades": 658,
+        "wins": 433,
+        "losses": 225,
+        "win_rate": 65.8,
+        "net_pnl": -2223.0,
+        "roi_50k_pct": -4.45,
+        "pf": 0.92,
+        "avg_trade": -3.38,
+        "avg_win": 62.51,
+        "avg_loss": -130.18,
+        "best_trade": 325.0,
+        "worst_trade": -377.0,
+        "max_dd": 3367.0,
+        "worst_day_pnl": -840.0,
+        "best_day_pnl": 824.0,
+        "ret_to_dd": -0.66,
+        "prop_safe": false,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 103,
+            "pnl": -21287.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 41,
+            "pnl": -5001.0
+          },
+          "TSL_LOCK": {
+            "count": 514,
+            "pnl": 24065.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 265,
+            "pnl": 285.0
+          },
+          "2026-11": {
+            "trades": 240,
+            "pnl": -2498.0
+          },
+          "2026-12": {
+            "trades": 153,
+            "pnl": -10.0
+          }
+        }
+      }
+    },
+    "asian": {
+      "buy": {
+        "trades": 97,
+        "wins": 47,
+        "losses": 50,
+        "win_rate": 48.5,
+        "net_pnl": -3333.0,
+        "roi_50k_pct": -6.67,
+        "pf": 0.49,
+        "avg_trade": -34.36,
+        "avg_win": 68.32,
+        "avg_loss": -130.88,
+        "best_trade": 249.0,
+        "worst_trade": -205.0,
+        "max_dd": 3333.0,
+        "worst_day_pnl": -615.0,
+        "best_day_pnl": 235.0,
+        "ret_to_dd": -1.0,
+        "prop_safe": false,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 23,
+            "pnl": -4715.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 5,
+            "pnl": -619.0
+          },
+          "SESSION_END": {
+            "count": 5,
+            "pnl": -431.0
+          },
+          "TSL_LOCK": {
+            "count": 64,
+            "pnl": 2432.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 39,
+            "pnl": -1079.0
+          },
+          "2026-11": {
+            "trades": 34,
+            "pnl": -1431.0
+          },
+          "2026-12": {
+            "trades": 24,
+            "pnl": -823.0
+          }
+        }
+      },
+      "sell": {
+        "trades": 98,
+        "wins": 70,
+        "losses": 28,
+        "win_rate": 71.4,
+        "net_pnl": 1519.0,
+        "roi_50k_pct": 3.04,
+        "pf": 1.51,
+        "avg_trade": 15.5,
+        "avg_win": 64.44,
+        "avg_loss": -106.86,
+        "best_trade": 245.0,
+        "worst_trade": -205.0,
+        "max_dd": 552.0,
+        "worst_day_pnl": -375.0,
+        "best_day_pnl": 414.0,
+        "ret_to_dd": 2.75,
+        "prop_safe": true,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 10,
+            "pnl": -2050.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 4,
+            "pnl": -608.0
+          },
+          "SESSION_END": {
+            "count": 1,
+            "pnl": 37.0
+          },
+          "TSL_LOCK": {
+            "count": 83,
+            "pnl": 4140.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 41,
+            "pnl": 863.0
+          },
+          "2026-11": {
+            "trades": 37,
+            "pnl": -238.0
+          },
+          "2026-12": {
+            "trades": 20,
+            "pnl": 894.0
+          }
+        }
+      },
+      "both": {
+        "trades": 195,
+        "wins": 117,
+        "losses": 78,
+        "win_rate": 60.0,
+        "net_pnl": -1814.0,
+        "roi_50k_pct": -3.63,
+        "pf": 0.81,
+        "avg_trade": -9.3,
+        "avg_win": 66.0,
+        "avg_loss": -122.26,
+        "best_trade": 249.0,
+        "worst_trade": -205.0,
+        "max_dd": 2305.0,
+        "worst_day_pnl": -612.0,
+        "best_day_pnl": 649.0,
+        "ret_to_dd": -0.79,
+        "prop_safe": false,
+        "exit_reasons": {
+          "HARD_SL": {
+            "count": 33,
+            "pnl": -6765.0
+          },
+          "OPPOSITE_SIGNAL": {
+            "count": 9,
+            "pnl": -1227.0
+          },
+          "SESSION_END": {
+            "count": 6,
+            "pnl": -394.0
+          },
+          "TSL_LOCK": {
+            "count": 147,
+            "pnl": 6572.0
+          }
+        },
+        "monthly": {
+          "2026-10": {
+            "trades": 80,
+            "pnl": -216.0
+          },
+          "2026-11": {
+            "trades": 71,
+            "pnl": -1669.0
+          },
+          "2026-12": {
+            "trades": 44,
+            "pnl": 71.0
+          }
+        }
+      }
+    }
+  }
+}
