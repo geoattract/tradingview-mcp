@@ -12,6 +12,7 @@ import {
   calculateInitialSlPrice,
   computeQuantizedTslStop,
   evaluateTslAndManualSlTick,
+  evaluateRepriceSlOrder,
   buildPositionKey,
   loadRuntimeConfigFromDisk,
   updateRuntimeConfig,
@@ -662,6 +663,72 @@ test('TSL watermark disk persistence: atomic save and reload round-trip', () => 
   } finally {
     try { fs.unlinkSync(tmpTsl); } catch { /* ignore */ }
   }
+});
+
+test('SL Auto-Move: moves working SL when slValue changes ($100 -> $150) for LONG and SHORT', () => {
+  // LONG 2x MGC @ 3600.0, current SL @ 3595.0 ($100), new SL = $150 -> 3592.5
+  const rLong = evaluateRepriceSlOrder({
+    pos: { symbol: 'COMEX_MINI:MGC1!', side: 1, qty: 2, avgPrice: 3600.0, markPrice: 3599.0 },
+    slOrder: { id: 'sl1', stopPrice: 3595.0 },
+    slMode: 'usd',
+    slValue: 150,
+    watermarks: new Map()
+  });
+  assert.equal(rLong.action, 'move');
+  assert.equal(rLong.oldStop, 3595.0);
+  assert.equal(rLong.newStop, 3592.5);
+
+  // SHORT 2x MGC @ 3600.0, current SL @ 3605.0 ($100), new SL = $150 -> 3607.5
+  const rShort = evaluateRepriceSlOrder({
+    pos: { symbol: 'COMEX_MINI:MGC1!', side: -1, qty: 2, avgPrice: 3600.0, markPrice: 3601.0 },
+    slOrder: { id: 'sl2', stopPrice: 3605.0 },
+    slMode: 'usd',
+    slValue: 150,
+    watermarks: new Map()
+  });
+  assert.equal(rShort.action, 'move');
+  assert.equal(rShort.oldStop, 3605.0);
+  assert.equal(rShort.newStop, 3607.5);
+});
+
+test('SL Auto-Move Guard 1: never overwrites a TSL-armed or already-in-profit SL', () => {
+  const wm = new Map();
+  const key = buildPositionKey({ symbolRoot: 'MGC', symbol: 'COMEX_MINI:MGC1!', side: 1, qty: 2, avgPrice: 3600.0 });
+  wm.set(key, { armed: true, peakPnlUsd: 80 });
+
+  const rTsl = evaluateRepriceSlOrder({
+    pos: { symbol: 'COMEX_MINI:MGC1!', side: 1, qty: 2, avgPrice: 3600.0, markPrice: 3604.0 },
+    slOrder: { id: 'sl1', stopPrice: 3601.3 },
+    slMode: 'usd',
+    slValue: 150,
+    watermarks: wm
+  });
+  assert.equal(rTsl.action, 'skip');
+  assert.equal(rTsl.reason, 'tsl_armed_profit_locked');
+
+  // Even without TSL watermark, if user manually dragged SL into profit, do not pull it back into a loss
+  const rProfit = evaluateRepriceSlOrder({
+    pos: { symbol: 'COMEX_MINI:MGC1!', side: -1, qty: 2, avgPrice: 3600.0, markPrice: 3595.0 },
+    slOrder: { id: 'sl2', stopPrice: 3598.0 },
+    slMode: 'usd',
+    slValue: 150,
+    watermarks: new Map()
+  });
+  assert.equal(rProfit.action, 'skip');
+  assert.equal(rProfit.reason, 'sl_already_in_profit');
+});
+
+test('SL Auto-Move Guard 2: skips if tightened SL would cross live markPrice', () => {
+  // LONG 2x MGC @ 3600.0, currently down -$70 (markPrice = 3596.5). User tightens SL to $50 (3597.5 > 3596.5) -> skip!
+  const rUnsafe = evaluateRepriceSlOrder({
+    pos: { symbol: 'COMEX_MINI:MGC1!', side: 1, qty: 2, avgPrice: 3600.0, markPrice: 3596.5 },
+    slOrder: { id: 'sl1', stopPrice: 3592.5 },
+    slMode: 'usd',
+    slValue: 50,
+    watermarks: new Map()
+  });
+  assert.equal(rUnsafe.action, 'skip');
+  assert.equal(rUnsafe.reason, 'unsafe_market_price');
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed`);

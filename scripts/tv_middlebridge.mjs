@@ -1113,6 +1113,86 @@ export function evaluateOrphanExitOrderCleanup({
   return { cancelOrders, closedSymbols };
 }
 
+export function evaluateRepriceSlOrder({
+  pos,
+  slOrder,
+  slMode = 'usd',
+  slValue = 0,
+  watermarks = null,
+  specs = INSTRUMENT_SPECS
+} = {}) {
+  const mode = String(slMode || 'off').trim().toLowerCase();
+  const val = Number(slValue);
+  if (!pos || !slOrder || mode === 'off' || !(val > 0)) {
+    return { action: 'skip', reason: 'disabled_or_missing' };
+  }
+  const posSide = Number(pos.side) === -1 ? -1 : 1;
+  const absQty = Math.abs(Number(pos.qty) || 0);
+  const avgPrice = Number(pos.avgPrice);
+  if (!(absQty > 0) || !Number.isFinite(avgPrice) || avgPrice <= 0) {
+    return { action: 'skip', reason: 'invalid_position' };
+  }
+  const spec = getInstrumentSpec(pos.symbol, specs);
+  const tick = Number(spec.tick) || 0.01;
+  const newStop = calculateInitialSlPrice({
+    side: posSide,
+    basePrice: avgPrice,
+    qty: absQty,
+    slMode: mode,
+    slValue: val,
+    spec
+  });
+  if (newStop === null || !(newStop > 0)) {
+    return { action: 'skip', reason: 'invalid_new_stop' };
+  }
+
+  const curStop = Number(slOrder.stopPrice);
+  const symRoot = extractSymbolRootHost(pos.symbol);
+  const posKey = buildPositionKey({
+    symbolRoot: symRoot,
+    symbol: pos.symbol,
+    side: posSide,
+    qty: absQty,
+    avgPrice
+  });
+
+  // Safety Guard 1: Never overwrite a profit-locked TSL (or manually profit-locked SL)
+  const wm = watermarks && typeof watermarks.get === 'function' ? watermarks.get(posKey) : null;
+  const isTslArmed = Boolean(wm && wm.armed);
+  const isAlreadyInProfit = Number.isFinite(curStop) && curStop > 0 && (
+    posSide === 1 ? curStop >= avgPrice : curStop <= avgPrice
+  );
+  if (isTslArmed || isAlreadyInProfit) {
+    return {
+      action: 'skip',
+      reason: isTslArmed ? 'tsl_armed_profit_locked' : 'sl_already_in_profit',
+      oldStop: curStop,
+      newStop
+    };
+  }
+
+  // Safety Guard 2: Market-price safety (never push SL across live mark price)
+  const rawMark = Number(pos.markPrice ?? pos.last ?? pos.lastPrice);
+  if (Number.isFinite(rawMark) && rawMark > 0) {
+    const unsafe = posSide === 1 ? (newStop >= rawMark - tick * 0.5) : (newStop <= rawMark + tick * 0.5);
+    if (unsafe) {
+      return {
+        action: 'skip',
+        reason: 'unsafe_market_price',
+        oldStop: curStop,
+        newStop,
+        markPrice: rawMark
+      };
+    }
+  }
+
+  if (Number.isFinite(curStop) && Math.abs(curStop - newStop) < 1e-6) {
+    return { action: 'unchanged', oldStop: curStop, newStop, tick };
+  }
+
+  return { action: 'move', oldStop: curStop, newStop, tick, posKey };
+}
+
 export function resolveOnlyIfInProfit({ action = '', payloadOnlyIfInProfit = undefined, config = runtimeConfig } = {}) {
   const act = String(action || '').trim().toLowerCase();
   if (act !== 'exit_long' && act !== 'exit_short') return false;
@@ -3046,9 +3126,16 @@ async function executeCheckAlertSync() {
 
   for (const a of activeAlerts) {
     let msgJson = null;
-    try { msgJson = JSON.parse(a.message); } catch { /* plain text message */ }
-    const comment = (msgJson && typeof msgJson.comment === 'string') ? msgJson.comment : '';
-    const webhookAction = (msgJson && typeof msgJson.action === 'string') ? msgJson.action.trim().toLowerCase() : '';
+    try { msgJson = JSON.parse(a.message); } catch { /* TradingView templates like {{close}} are unquoted */ }
+    const rawMsg = String(a.message || '');
+    const commentMatch = rawMsg.match(/"comment"\s*:\s*"([^"]+)"/i);
+    const actionMatch = rawMsg.match(/"action"\s*:\s*"([^"]+)"/i);
+    const comment = (msgJson && typeof msgJson.comment === 'string')
+      ? msgJson.comment
+      : (commentMatch ? commentMatch[1] : '');
+    const webhookAction = (msgJson && typeof msgJson.action === 'string')
+      ? msgJson.action.trim().toLowerCase()
+      : (actionMatch ? actionMatch[1].trim().toLowerCase() : '');
     const hasUtPresetInputs = Boolean(
       (a.inputs && typeof a.inputs.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_0))
       || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1))
@@ -4365,6 +4452,290 @@ async function repriceWorkingTpOrders(targetTpUsd) {
   }
 }
 
+async function repriceWorkingSlOrders(targetSlMode, targetSlValue) {
+  const mode = String(targetSlMode || 'off').trim().toLowerCase();
+  const val = Number(targetSlValue);
+  if (mode === 'off' || !(val > 0)) return { repriced: [] };
+  let client = null;
+  try {
+    const conn = await getTradingViewClient();
+    client = conn.client;
+
+    const armedKeys = Array.from(tslWatermarks.entries())
+      .filter(([, wm]) => wm && wm.armed)
+      .map(([k]) => k);
+
+    const expr = `(async () => {
+      const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+      if (!t) return { repriced: [], error: "Trading service unavailable" };
+      const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+      const broker = bc ? bc._activeBroker : null;
+      if (!broker) return { repriced: [], error: "Broker unavailable" };
+
+      if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') t.noConfirmEnabled.setValue(true);
+      if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') bc._noConfirmEnabled.setValue(true);
+
+      const brokerTitle = broker.metainfo ? broker.metainfo().title : "Broker";
+      const isIbkr = String(brokerTitle || '').toLowerCase().includes('interactive brokers');
+      const INSTRUMENT_SPECS = ${JSON.stringify(INSTRUMENT_SPECS)};
+      const reqSlMode = ${JSON.stringify(mode)};
+      const reqSlVal = ${val};
+      const armedSet = new Set(${JSON.stringify(armedKeys)});
+
+      function extractRoot(s) {
+        if (!s) return "";
+        let str = String(s).toUpperCase().trim();
+        if (str.includes(":")) str = str.split(":")[1];
+        str = str.replace(/[0-9]?!+$/, "");
+        str = str.replace(/[FGHJKMNQUVXZ]\\d{1,4}$/, "");
+        return str;
+      }
+
+      function roundToTickLocal(valNum, tick) {
+        const p = Number(valNum);
+        const tk = Number(tick) || 0.01;
+        if (!Number.isFinite(p) || tk <= 0) return null;
+        const decimals = (String(tk).split('.')[1] || '').length;
+        return Number((Math.round(p / tk) * tk).toFixed(decimals));
+      }
+
+      function buildKeyLocal(symRoot, sym, side, qty, avgPrice) {
+        return [symRoot || String(sym || '').toUpperCase(), Number(side) === -1 ? -1 : 1, Math.abs(Number(qty) || 0), Number(avgPrice).toFixed(4)].join('|');
+      }
+
+      async function verifyStopMoved(posSym, posRoot, oppSide, targetStop, tk) {
+        await new Promise(r => setTimeout(r, 250));
+        try {
+          const postOrders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+          const posSymUp = String(posSym || '').toUpperCase().trim();
+          const matching = postOrders.filter(o => {
+            if (!o || typeof o !== 'object') return false;
+            const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+            const isStop = Number(o.type) === 3 || Number(o.type) === 4;
+            const isOppSide = Number(o.side) === oppSide;
+            const oSym = String(o.symbol || '').toUpperCase().trim();
+            const isSameSym = oSym === posSymUp || (posRoot && extractRoot(o.symbol) === posRoot);
+            return isWorking && isStop && isOppSide && isSameSym;
+          });
+          for (const m of matching) {
+            const actual = Number(m.stopPrice);
+            if (Number.isFinite(actual) && Math.abs(actual - targetStop) <= tk * 0.55) {
+              return { ok: true, actualStopPrice: actual, orderId: m.id ?? null };
+            }
+          }
+          const firstActual = matching.length > 0 && Number.isFinite(Number(matching[0].stopPrice)) ? Number(matching[0].stopPrice) : null;
+          return { ok: false, actualStopPrice: firstActual, orderId: matching.length > 0 ? (matching[0].id ?? null) : null };
+        } catch (e) {
+          return { ok: false, actualStopPrice: null, orderId: null };
+        }
+      }
+
+      const positions = typeof broker.positions === 'function' ? ((await broker.positions()) || []) : [];
+      const orders = typeof broker.orders === 'function' ? ((await broker.orders()) || []) : [];
+      const activePositions = positions.filter(p => p && Math.abs(Number(p.qty) || 0) > 0);
+      const repriced = [];
+
+      for (const pos of activePositions) {
+        const posSide = Number(pos.side) === -1 ? -1 : 1;
+        const absQty = Math.abs(Number(pos.qty) || 0);
+        const avgPrice = Number(pos.avgPrice);
+        const root = extractRoot(pos.symbol);
+        const spec = INSTRUMENT_SPECS[root] || { pointValue: 1, tick: 0.01 };
+        if (!(spec.pointValue > 0) || !Number.isFinite(avgPrice) || avgPrice <= 0) continue;
+
+        const slOrder = orders.find(o => {
+          const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
+          const isStop = Number(o.type) === 3 || Number(o.type) === 4;
+          const isOppSide = Number(o.side) === -posSide;
+          const isSameSym = String(o.symbol || '').toUpperCase() === String(pos.symbol || '').toUpperCase()
+            || (root && extractRoot(o.symbol) === root);
+          return isWorking && isStop && isOppSide && isSameSym;
+        });
+        if (!slOrder) continue;
+
+        const orderTick = spec.tick || 0.01;
+        const slPts = reqSlMode === 'points' ? reqSlVal : (reqSlVal / (absQty * spec.pointValue));
+        const rawStop = posSide === 1 ? (avgPrice - slPts) : (avgPrice + slPts);
+        const newStop = rawStop > 0 ? roundToTickLocal(rawStop, orderTick) : null;
+        if (newStop === null || newStop <= 0) continue;
+
+        const oldStop = Number(slOrder.stopPrice);
+        const posKey = buildKeyLocal(root, pos.symbol, posSide, absQty, avgPrice);
+
+        // Guard 1: Never overwrite TSL-armed or already-in-profit SL
+        const alreadyInProfit = Number.isFinite(oldStop) && oldStop > 0 && (posSide === 1 ? oldStop >= avgPrice : oldStop <= avgPrice);
+        if (armedSet.has(posKey) || alreadyInProfit) {
+          repriced.push({
+            symbol: pos.symbol, posSide, qty: absQty, avgPrice, orderId: slOrder.id,
+            oldPrice: oldStop, newPrice: oldStop, moved: false,
+            method: armedSet.has(posKey) ? 'skipped_tsl_armed' : 'skipped_in_profit'
+          });
+          continue;
+        }
+
+        // Guard 2: Market-price safety
+        const rawMark = Number(pos.lastPrice ?? pos.last ?? pos.marketPrice ?? pos.currentPrice ?? pos.bid ?? pos.ask);
+        if (Number.isFinite(rawMark) && rawMark > 0) {
+          const unsafe = posSide === 1 ? (newStop >= rawMark - orderTick * 0.5) : (newStop <= rawMark + orderTick * 0.5);
+          if (unsafe) {
+            repriced.push({
+              symbol: pos.symbol, posSide, qty: absQty, avgPrice, orderId: slOrder.id,
+              oldPrice: oldStop, newPrice: oldStop, moved: false,
+              method: 'skipped_unsafe_market_price', markPrice: rawMark, requestedStop: newStop
+            });
+            continue;
+          }
+        }
+
+        if (Number.isFinite(oldStop) && Math.abs(oldStop - newStop) < 1e-6) {
+          repriced.push({ symbol: pos.symbol, posSide, qty: absQty, avgPrice, orderId: slOrder.id, oldPrice: oldStop, newPrice: newStop, moved: false, method: 'unchanged' });
+          continue;
+        }
+
+        const modifiedSl = { ...slOrder, stopPrice: newStop };
+        let movedMethod = null;
+        let actualStopPrice = null;
+        let verifiedOrderId = slOrder.id ?? null;
+        let moveErr = null;
+        const attempts = [];
+
+        // Tier 1: editPositionBrackets (for native bracket SL with parentType === 2 && parentId)
+        if (!movedMethod && Number(slOrder.parentType) === 2 && slOrder.parentId && typeof broker.editPositionBrackets === 'function') {
+          try {
+            const siblingTp = orders.find(o => o && Number(o.type) === 1 && Number(o.side) === -posSide && String(o.parentId || '') === String(slOrder.parentId));
+            const brackets = { stopLoss: newStop };
+            if (siblingTp && Number.isFinite(Number(siblingTp.limitPrice))) {
+              brackets.takeProfit = Number(siblingTp.limitPrice);
+            }
+            await broker.editPositionBrackets(slOrder.parentId, brackets);
+            const v = await verifyStopMoved(pos.symbol, root, -posSide, newStop, orderTick);
+            if (v.ok) {
+              movedMethod = 'editPositionBrackets';
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("editPositionBrackets(unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("editPositionBrackets(err:" + moveErr + ")");
+          }
+        }
+
+        // Tier 2: broker.modifyOrder
+        if (!movedMethod && typeof broker.modifyOrder === 'function') {
+          try {
+            await broker.modifyOrder(modifiedSl);
+            const v = await verifyStopMoved(pos.symbol, root, -posSide, newStop, orderTick);
+            if (v.ok) {
+              movedMethod = 'modifyOrder';
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("modifyOrder(unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("modifyOrder(err:" + moveErr + ")");
+          }
+        }
+
+        // Tier 3: broker.createEditOrderContext
+        if (!movedMethod && typeof broker.createEditOrderContext === 'function') {
+          try {
+            const ctx = await broker.createEditOrderContext(slOrder);
+            if (ctx) {
+              if (typeof ctx.setStopPrice === 'function') ctx.setStopPrice(newStop);
+              else if (ctx.stopPrice && typeof ctx.stopPrice.setValue === 'function') ctx.stopPrice.setValue(newStop);
+              if (typeof ctx.send === 'function') await ctx.send();
+              else if (typeof ctx.modify === 'function') await ctx.modify();
+              const v = await verifyStopMoved(pos.symbol, root, -posSide, newStop, orderTick);
+              if (v.ok) {
+                movedMethod = 'createEditOrderContext';
+                actualStopPrice = v.actualStopPrice;
+                verifiedOrderId = v.orderId ?? verifiedOrderId;
+              } else {
+                attempts.push("createEditOrderContext(unverified:" + v.actualStopPrice + ")");
+              }
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("createEditOrderContext(err:" + moveErr + ")");
+          }
+        }
+
+        // Tier 4: Standalone-only cancel & replace (ONLY when !slOrder.parentId so bracket OCO is never broken)
+        if (!movedMethod && !slOrder.parentId && typeof broker.cancelOrder === 'function' && typeof broker.placeOrder === 'function') {
+          try {
+            await broker.cancelOrder(slOrder.id);
+            await new Promise(r => setTimeout(r, 250));
+            const stopPayload = {
+              symbol: slOrder.symbol || pos.symbol,
+              side: -posSide,
+              type: 3,
+              qty: absQty,
+              stopPrice: newStop,
+              ...(isIbkr ? { duration: { type: 'DAY' }, customFields: { outsideRTH: true } } : {})
+            };
+            await broker.placeOrder(stopPayload);
+            const v = await verifyStopMoved(pos.symbol, root, -posSide, newStop, orderTick);
+            if (v.ok) {
+              movedMethod = 'cancel_and_placeOrder';
+              actualStopPrice = v.actualStopPrice;
+              verifiedOrderId = v.orderId ?? verifiedOrderId;
+            } else {
+              attempts.push("cancel_and_placeOrder(unverified:" + v.actualStopPrice + ")");
+            }
+          } catch (e) {
+            moveErr = e && e.message ? e.message : String(e);
+            attempts.push("cancel_and_placeOrder(err:" + moveErr + ")");
+          }
+        }
+
+        const detail = attempts.length > 0 ? (" [" + attempts.join(", ") + "]") : "";
+        repriced.push({
+          symbol: pos.symbol,
+          posSide,
+          qty: absQty,
+          avgPrice,
+          orderId: verifiedOrderId,
+          oldPrice: oldStop,
+          newPrice: actualStopPrice ?? newStop,
+          moved: Boolean(movedMethod),
+          verified: Boolean(movedMethod),
+          method: movedMethod || 'failed',
+          error: movedMethod ? null : ((moveErr || ("Stop Loss modify could not be verified at " + newStop)) + detail)
+        });
+      }
+
+      return { repriced };
+    })()`;
+
+    const res = await client.Runtime.evaluate({
+      expression: expr,
+      returnByValue: true,
+      awaitPromise: true
+    });
+    const out = res && res.result ? res.result.value : { repriced: [] };
+    if (out && Array.isArray(out.repriced)) {
+      for (const r of out.repriced) {
+        if (r.moved) {
+          console.log(`🛡️ [SL Auto-Move] Moved Stop Loss on ${r.symbol}: ${r.oldPrice} → ${r.newPrice} (${mode === 'points' ? val + ' pts' : '$' + val}) via ${r.method}`);
+        } else if (r.method && r.method.startsWith('skipped_')) {
+          console.log(`🛡️ [SL Auto-Move] Skipped ${r.symbol}: ${r.method}`);
+        }
+      }
+    }
+    return out;
+  } catch (err) {
+    return { repriced: [], error: err && err.message ? err.message : String(err) };
+  } finally {
+    if (client) {
+      try { await client.close(); } catch { /* ignore */ }
+    }
+  }
+}
+
 // -------------------------------------------------------------
 // HTTP Server
 // -------------------------------------------------------------
@@ -4516,6 +4887,8 @@ const server = http.createServer(async (req, res) => {
       } else if (action === 'sync_config') {
         const prevTpEnabled = runtimeConfig.tpEnabled;
         const prevTpUsd = runtimeConfig.tpUsd;
+        const prevSlMode = String(runtimeConfig.slMode || 'off').trim().toLowerCase();
+        const prevSlValue = Number(runtimeConfig.slValue) || 0;
         const updated = updateRuntimeConfig({
           tpEnabled: payload.tpEnabled ?? payload.tp_enabled ?? url.searchParams.get('tpEnabled') ?? url.searchParams.get('tp_enabled'),
           tpUsd: payload.tpUsd ?? payload.tp_usd ?? url.searchParams.get('tpUsd') ?? url.searchParams.get('tp_usd'),
@@ -4533,13 +4906,20 @@ const server = http.createServer(async (req, res) => {
         if (updated.tpEnabled && updated.tpUsd > 0 && (!prevTpEnabled || updated.tpUsd !== prevTpUsd)) {
           repriceResult = await repriceWorkingTpOrders(updated.tpUsd);
         }
+        let slRepriceResult = null;
+        const nextSlMode = String(updated.slMode || 'off').trim().toLowerCase();
+        const nextSlValue = Number(updated.slValue) || 0;
+        if (nextSlMode !== 'off' && nextSlValue > 0 && (nextSlMode !== prevSlMode || nextSlValue !== prevSlValue)) {
+          slRepriceResult = await repriceWorkingSlOrders(nextSlMode, nextSlValue);
+        }
         console.log('⚙️ Runtime config synced:', JSON.stringify(updated));
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
           success: true,
           actionTaken: 'config_synced',
           runtimeConfig: updated,
-          ...(repriceResult ? { repriceResult } : {})
+          ...(repriceResult ? { repriceResult } : {}),
+          ...(slRepriceResult ? { slRepriceResult } : {})
         }));
       } else if (action === 'enter_long' || action === 'buy' || action === 'enter_short' || action === 'sell') {
         try {
