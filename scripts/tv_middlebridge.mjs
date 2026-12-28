@@ -1043,6 +1043,76 @@ export function evaluateManualTpWatcherTick({
   return { active: true, actions, flattenActions, prunedKeys, skippedKeys };
 }
 
+export function evaluateOrphanExitOrderCleanup({
+  positions = [],
+  orders = [],
+  trackedOpenPositions = new Map(),
+  entryInFlightCount = 0
+} = {}) {
+  if (entryInFlightCount > 0) {
+    return { cancelOrders: [], closedSymbols: [] };
+  }
+
+  const activeBySym = new Map();
+  for (const p of (Array.isArray(positions) ? positions : [])) {
+    const qty = Math.abs(Number(p && p.qty) || 0);
+    if (qty <= 0) continue;
+    const sym = String(p.symbol || '').toUpperCase().trim();
+    if (!sym) continue;
+    const sRaw = String(p.side ?? '').toLowerCase();
+    const side = (Number(p.side) === 1 || sRaw === 'buy' || sRaw === 'long') ? 1 : -1;
+    activeBySym.set(sym, { side, qty });
+  }
+
+  const cancelOrders = [];
+  const closedSymbols = [];
+
+  for (const [sym, prev] of Array.from(trackedOpenPositions.entries())) {
+    if (activeBySym.has(sym)) continue;
+    closedSymbols.push(sym);
+    const expectedExitSide = -prev.side;
+    for (const o of (Array.isArray(orders) ? orders : [])) {
+      if (!o || !o.id) continue;
+      if (String(o.symbol || '').toUpperCase().trim() !== sym) continue;
+      const st = o.status;
+      const isWorking =
+        st === 6 ||
+        st === 'working' ||
+        st === 'Working' ||
+        st === 'active' ||
+        st === 'placing' ||
+        st === undefined ||
+        st === null;
+      if (!isWorking) continue;
+      const oRaw = String(o.side ?? '').toLowerCase();
+      const oSide = (Number(o.side) === 1 || oRaw === 'buy') ? 1 : -1;
+      if (oSide !== expectedExitSide) continue;
+      const isStopOrLimit =
+        Number(o.type) === 1 ||
+        Number(o.type) === 3 ||
+        Number(o.type) === 4 ||
+        Number(o.stopPrice) > 0 ||
+        Number(o.limitPrice) > 0;
+      if (!isStopOrLimit) continue;
+      cancelOrders.push({
+        id: o.id,
+        symbol: o.symbol,
+        side: oSide,
+        type: o.type,
+        stopPrice: o.stopPrice ?? null,
+        limitPrice: o.limitPrice ?? null
+      });
+    }
+    trackedOpenPositions.delete(sym);
+  }
+
+  for (const [sym, info] of activeBySym.entries()) {
+    trackedOpenPositions.set(sym, info);
+  }
+
+  return { cancelOrders, closedSymbols };
+}
+
 export function resolveOnlyIfInProfit({ action = '', payloadOnlyIfInProfit = undefined, config = runtimeConfig } = {}) {
   const act = String(action || '').trim().toLowerCase();
   if (act !== 'exit_long' && act !== 'exit_short') return false;
@@ -3220,12 +3290,15 @@ async function executeCheckAlertSync() {
 // -------------------------------------------------------------
 // Unified 2-Second Watcher: Manual Hard TP, Manual Initial SL & Auto-TSL
 // -------------------------------------------------------------
+const orphanTrackedPositions = new Map();
+
 async function runManualTpWatcherTick() {
   if (tpWatcherBusy) return;
   const tpWatchActive = Boolean(runtimeConfig.tpEnabled && runtimeConfig.tpUsd > 0 && runtimeConfig.tpApplyManual);
   const manualSlWatchActive = Boolean(runtimeConfig.slApplyManual && String(runtimeConfig.slMode || 'off').trim().toLowerCase() !== 'off' && runtimeConfig.slValue > 0);
   const tslWatchActive = Boolean(runtimeConfig.tslEnabled && runtimeConfig.tslTriggerUsd > 0 && runtimeConfig.tslTrailUsd > 0);
-  if ((!tpWatchActive && !manualSlWatchActive && !tslWatchActive) || entryInFlight > 0) {
+  const orphanWatchActive = orphanTrackedPositions.size > 0;
+  if ((!tpWatchActive && !manualSlWatchActive && !tslWatchActive && !orphanWatchActive) || entryInFlight > 0) {
     return;
   }
 
@@ -3357,6 +3430,41 @@ async function runManualTpWatcherTick() {
     }
     for (const pk of (tslTickResult.prunedKeys || [])) {
       tslModifyFailCooldown.delete(pk);
+    }
+
+    // 0. Orphan SL/TP Auto-Cleanup: when a previously open position goes flat, cancel leftover opposite-side working Stop/Limit exit orders
+    const orphanResult = evaluateOrphanExitOrderCleanup({
+      positions: snap.positions,
+      orders: snap.orders,
+      trackedOpenPositions: orphanTrackedPositions,
+      entryInFlightCount: entryInFlight
+    });
+    if (orphanResult.cancelOrders.length > 0) {
+      const idsToCancel = orphanResult.cancelOrders.map(o => o.id);
+      const cancelExpr = `(async () => {
+        const t = window.TradingViewApi && window.TradingViewApi._tradingService && window.TradingViewApi._tradingService.trading();
+        if (!t) return { cancelled: [] };
+        const bc = typeof t.brokerCommandsUI === 'function' ? t.brokerCommandsUI() : t._brokerCommandsUI;
+        const broker = bc ? bc._activeBroker : null;
+        if (!broker || typeof broker.cancelOrder !== 'function') return { cancelled: [] };
+        if (t.noConfirmEnabled && typeof t.noConfirmEnabled.setValue === 'function') t.noConfirmEnabled.setValue(true);
+        if (bc && bc._noConfirmEnabled && typeof bc._noConfirmEnabled.setValue === 'function') bc._noConfirmEnabled.setValue(true);
+        const cancelled = [];
+        for (const oid of ${JSON.stringify(idsToCancel)}) {
+          try { await broker.cancelOrder(oid); cancelled.push(oid); } catch (e) {}
+        }
+        return { cancelled };
+      })()`;
+      try {
+        const cRes = await client.Runtime.evaluate({ expression: cancelExpr, returnByValue: true, awaitPromise: true });
+        const cOut = cRes && cRes.result ? cRes.result.value : null;
+        const nCancelled = (cOut && Array.isArray(cOut.cancelled)) ? cOut.cancelled.length : 0;
+        if (nCancelled > 0) {
+          console.log(`🧹 [Orphan Cleanup] Cancelled ${nCancelled} leftover exit order(s) on ${orphanResult.closedSymbols.join(', ')} after position closed`);
+        }
+      } catch (e) {
+        console.error('⚠️ [Orphan Cleanup] Error cancelling leftover exit order:', e.message);
+      }
     }
 
     // 1. Live P&L Hard TP Flatten (fires immediately whenever live unrealizedPl >= tpUsd)

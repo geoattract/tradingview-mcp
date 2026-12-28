@@ -12,6 +12,7 @@ import {
   calculateTpPrice,
   buildPositionKey,
   evaluateManualTpWatcherTick,
+  evaluateOrphanExitOrderCleanup,
   resolveOnlyIfInProfit,
   resolvePositionUnrealizedPlUsd,
   evaluateInProfitGuard,
@@ -358,6 +359,55 @@ test('Runtime config: atomic save and reload from disk', () => {
     try { fs.unlinkSync(tmpFile); } catch { /* ignore */ }
     try { fs.unlinkSync(path.join(os.tmpdir(), `tv_bridge_cfg_other_${process.pid}.json`)); } catch { /* ignore */ }
   }
+});
+
+test('Orphan exit cleanup: cancels leftover opposite-side SL/TP when position goes flat and preserves same-side resting entry', () => {
+  const tracked = new Map();
+
+  // Tick 1: LONG MGC1! is open with both a SELL Stop (SL) and a separate BUY Limit (entry)
+  const r1 = evaluateOrphanExitOrderCleanup({
+    positions: [{ id: 'p1', symbol: 'COMEX_MINI:MGC1!', side: 1, qty: 2 }],
+    orders: [
+      { id: 'sl1', symbol: 'COMEX_MINI:MGC1!', side: -1, type: 3, stopPrice: 3600, status: 6 },
+      { id: 'entry2', symbol: 'COMEX_MINI:MGC1!', side: 1, type: 1, limitPrice: 3590, status: 6 }
+    ],
+    trackedOpenPositions: tracked
+  });
+  assert.equal(r1.cancelOrders.length, 0);
+  assert.equal(tracked.size, 1);
+
+  // Tick 2: Position closed (e.g. TP filled or manual close) -> sl1 cancelled, entry2 untouched
+  const r2 = evaluateOrphanExitOrderCleanup({
+    positions: [],
+    orders: [
+      { id: 'sl1', symbol: 'COMEX_MINI:MGC1!', side: -1, type: 3, stopPrice: 3600, status: 6 },
+      { id: 'entry2', symbol: 'COMEX_MINI:MGC1!', side: 1, type: 1, limitPrice: 3590, status: 6 }
+    ],
+    trackedOpenPositions: tracked
+  });
+  assert.deepEqual(r2.closedSymbols, ['COMEX_MINI:MGC1!']);
+  assert.deepEqual(r2.cancelOrders.map(o => o.id), ['sl1']);
+  assert.equal(tracked.size, 0);
+
+  // Tick 3: Still flat -> does not re-trigger
+  const r3 = evaluateOrphanExitOrderCleanup({
+    positions: [],
+    orders: [{ id: 'sl1', symbol: 'COMEX_MINI:MGC1!', side: -1, type: 3, stopPrice: 3600, status: 6 }],
+    trackedOpenPositions: tracked
+  });
+  assert.equal(r3.cancelOrders.length, 0);
+});
+
+test('Orphan exit cleanup: skips during entryInFlightCount > 0', () => {
+  const tracked = new Map([['COMEX_MINI:MGC1!', { side: -1, qty: 2 }]]);
+  const res = evaluateOrphanExitOrderCleanup({
+    positions: [],
+    orders: [{ id: 'sl2', symbol: 'COMEX_MINI:MGC1!', side: 1, type: 3, stopPrice: 3650, status: 6 }],
+    trackedOpenPositions: tracked,
+    entryInFlightCount: 1
+  });
+  assert.equal(res.cancelOrders.length, 0);
+  assert.equal(tracked.size, 1);
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed`);
