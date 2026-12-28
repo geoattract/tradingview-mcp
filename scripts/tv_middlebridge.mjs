@@ -2931,6 +2931,7 @@ async function executeCheckAlertSync() {
                   try { sym = JSON.parse(String(a.symbol || '').replace(/^=/, '')).symbol || a.symbol; } catch { sym = a.symbol; }
                   const cond = a.condition || {};
                   const series0 = Array.isArray(cond.series) ? cond.series[0] : null;
+                  const series1 = Array.isArray(cond.series) ? cond.series[1] : null;
                   const cleanInputs = {};
                   if (series0 && series0.inputs && typeof series0.inputs === 'object') {
                     for (const [k, v] of Object.entries(series0.inputs)) {
@@ -2938,6 +2939,9 @@ async function executeCheckAlertSync() {
                       cleanInputs[k] = v;
                     }
                   }
+                  const priceValue = series1 && series1.type === 'value' && Number.isFinite(Number(series1.value))
+                    ? Number(series1.value)
+                    : null;
                   return {
                     alertId: a.alert_id,
                     name: a.name || '',
@@ -2946,7 +2950,9 @@ async function executeCheckAlertSync() {
                     active: Boolean(a.active),
                     resolution: String(a.resolution || cond.resolution || ''),
                     frequency: String(cond.frequency || ''),
+                    condType: String(cond.type || ''),
                     condId: String(cond.alert_cond_id || ''),
+                    priceValue,
                     pineId: series0 ? (series0.pine_id || null) : null,
                     seriesType: series0 ? (series0.type || null) : null,
                     inputs: cleanInputs,
@@ -3030,10 +3036,19 @@ async function executeCheckAlertSync() {
   let mismatchCount = 0;
   let noChartCount = 0;
 
+  const AUTO_WEBHOOK_ACTIONS = new Set(['enter_long', 'enter_short', 'exit_long', 'exit_short', 'buy', 'sell', 'close', 'flatten', 'flatten_all']);
+  const FREQ_LABELS = {
+    on_first_fire: 'Only Once',
+    on_bar_close: 'Once Per Bar Close',
+    on_bar: 'Once Per Bar',
+    every_time: 'Every Time',
+  };
+
   for (const a of activeAlerts) {
     let msgJson = null;
     try { msgJson = JSON.parse(a.message); } catch { /* plain text message */ }
     const comment = (msgJson && typeof msgJson.comment === 'string') ? msgJson.comment : '';
+    const webhookAction = (msgJson && typeof msgJson.action === 'string') ? msgJson.action.trim().toLowerCase() : '';
     const hasUtPresetInputs = Boolean(
       (a.inputs && typeof a.inputs.in_0 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_0))
       || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1))
@@ -3049,10 +3064,39 @@ async function executeCheckAlertSync() {
       || hasUtPresetInputs
       || (Boolean(a.pineId) && hasUtText)
     );
-    if (!isUt && !isPmax) continue;
+    const isPriceLine = !isUt && !isPmax && !a.pineId && AUTO_WEBHOOK_ACTIONS.has(webhookAction);
+    if (!isUt && !isPmax && !isPriceLine) continue;
 
     const aRoot = extractSymbolRootHost(a.symbol);
     const shortSym = String(a.symbol || '').includes(':') ? String(a.symbol).split(':')[1] : String(a.symbol || '');
+
+    if (isPriceLine) {
+      const issues = [];
+      if (FUTURES_ROOTS.has(aRoot) && !shortSym.endsWith('!')) {
+        issues.push(`Locked to fixed contract ${shortSym} — recreate on ${aRoot}1! so it rolls automatically.`);
+      }
+      const freqLabel = FREQ_LABELS[a.frequency] || a.frequency || 'Active';
+      const levelPart = Number.isFinite(a.priceValue) ? `Price Line @ ${a.priceValue}` : (a.type === 'drawing' ? 'Drawing Line' : 'Price Line');
+      const alertSummary = `${levelPart} · ${webhookAction} · ${freqLabel}`;
+      const status = issues.length > 0 ? 'mismatch' : 'synced';
+      if (status === 'mismatch') mismatchCount += 1;
+      else syncedCount += 1;
+      items.push({
+        alertId: a.alertId,
+        indicator: 'PriceLine',
+        label: a.name || comment || levelPart,
+        condLabel: comment || levelPart,
+        symbol: shortSym,
+        resolution: a.resolution || '—',
+        frequency: a.frequency,
+        alertSummary,
+        chartSummary: null,
+        chartResolution: null,
+        status,
+        issues,
+      });
+      continue;
+    }
 
     if (isPmax) {
       const aPmax = parsePmaxEffectiveSettings(a.inputs);
