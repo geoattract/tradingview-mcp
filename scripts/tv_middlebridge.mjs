@@ -2737,6 +2737,59 @@ function parseUtBotEffectiveSettings(inp) {
   };
 }
 
+const PMAX_MA_TYPES = new Set(['SMA', 'EMA', 'WMA', 'TMA', 'VAR', 'WWMA', 'ZLEMA', 'TSF']);
+
+function isPmaxV1Inputs(inputs) {
+  if (!inputs || typeof inputs !== 'object') return false;
+  return (
+    typeof inputs.in_2 === 'string' &&
+    PMAX_MA_TYPES.has(inputs.in_2) &&
+    Number.isFinite(Number(inputs.in_3)) &&
+    Number.isFinite(Number(inputs.in_4)) &&
+    Number.isFinite(Number(inputs.in_5)) &&
+    typeof inputs.in_7 === 'string' &&
+    /Body Clearance|Classic PMax/i.test(inputs.in_7)
+  );
+}
+
+function parsePmaxEffectiveSettings(inputs) {
+  const inp = inputs || {};
+  const src = typeof inp.in_0 === 'string' ? inp.in_0 : 'hl2';
+  const confirmOnClose = inp.in_1 !== false;
+  const mav = typeof inp.in_2 === 'string' ? inp.in_2 : '?';
+  const maLen = Number(inp.in_3);
+  const atrLen = Number(inp.in_4);
+  const atrMult = Number(inp.in_5);
+  const useWilderAtr = inp.in_6 !== false;
+  const bodyClearMode = typeof inp.in_7 === 'string' ? inp.in_7 : '';
+
+  let bodyShort = '3/4 Body';
+  if (/Full Body/i.test(bodyClearMode)) bodyShort = 'Full Body';
+  else if (/Classic/i.test(bodyClearMode)) bodyShort = 'Classic';
+
+  const parts = [
+    `${mav}(${Number.isFinite(maLen) ? maLen : '?'})`,
+    `ATR(${Number.isFinite(atrLen) ? atrLen : '?'})×${Number.isFinite(atrMult) ? atrMult : '?'}`,
+    bodyShort,
+  ];
+  if (src && src !== 'hl2') parts.push(src);
+  if (!useWilderAtr) parts.push('SMA-ATR');
+  const summary = `PMax ${parts.join(', ')}`;
+
+  return {
+    src,
+    confirmOnClose,
+    mav,
+    maLen,
+    atrLen,
+    atrMult,
+    useWilderAtr,
+    bodyClearMode,
+    bodyShort,
+    summary,
+  };
+}
+
 async function executeCheckAlertSync() {
   const listResp = await fetch(`http://${CDP_HOST}:${CDP_PORT}/json/list`);
   const targets = await listResp.json();
@@ -2766,8 +2819,10 @@ async function executeCheckAlertSync() {
           const resolution = typeof chart.resolution === 'function' ? String(chart.resolution()) : '';
           const allStudies = typeof chart.getAllStudies === 'function' ? chart.getAllStudies() : [];
           let utStudy = null;
+          let pmaxStudy = null;
           for (const st of allStudies) {
-            if (/ut\\s*bot/i.test(String(st.name || ''))) {
+            const stName = String(st.name || '');
+            if (!utStudy && /ut\\s*bot/i.test(stName)) {
               const obj = typeof chart.getStudyById === 'function' ? chart.getStudyById(st.id) : null;
               const vals = obj && typeof obj.getInputValues === 'function' ? obj.getInputValues() : [];
               const inp = {};
@@ -2778,10 +2833,20 @@ async function executeCheckAlertSync() {
                 inp[item.id] = item.value;
               }
               utStudy = { id: st.id, name: st.name, pineId, inputs: inp };
-              break;
+            } else if (!pmaxStudy && /pmax/i.test(stName)) {
+              const obj = typeof chart.getStudyById === 'function' ? chart.getStudyById(st.id) : null;
+              const vals = obj && typeof obj.getInputValues === 'function' ? obj.getInputValues() : [];
+              const inp = {};
+              let pineId = null;
+              for (const item of vals) {
+                if (item.id === 'text') continue;
+                if (item.id === 'pineId') pineId = item.value;
+                inp[item.id] = item.value;
+              }
+              pmaxStudy = { id: st.id, name: st.name, pineId, inputs: inp };
             }
           }
-          chartInfo = { symbol, resolution, utStudy };
+          chartInfo = { symbol, resolution, utStudy, pmaxStudy };
         }
         let alertsResp = null;
         if (${shouldFetchAlerts ? 'true' : 'false'}) {
@@ -2843,6 +2908,9 @@ async function executeCheckAlertSync() {
       }
       if (val && val.chartInfo && val.chartInfo.symbol) {
         const eff = val.chartInfo.utStudy ? parseUtBotEffectiveSettings(val.chartInfo.utStudy.inputs) : null;
+        const pmaxEff = val.chartInfo.pmaxStudy && isPmaxV1Inputs(val.chartInfo.pmaxStudy.inputs)
+          ? parsePmaxEffectiveSettings(val.chartInfo.pmaxStudy.inputs)
+          : null;
         charts.push({
           title: target.title || '',
           symbol: val.chartInfo.symbol,
@@ -2852,6 +2920,10 @@ async function executeCheckAlertSync() {
           studyName: val.chartInfo.utStudy ? val.chartInfo.utStudy.name : null,
           ut: eff,
           utSummary: eff ? eff.summary : null,
+          pmaxPineId: val.chartInfo.pmaxStudy ? val.chartInfo.pmaxStudy.pineId : null,
+          pmaxStudyName: val.chartInfo.pmaxStudy ? val.chartInfo.pmaxStudy.name : null,
+          pmax: pmaxEff,
+          pmaxSummary: pmaxEff ? pmaxEff.summary : null,
         });
       }
     } catch {
@@ -2868,6 +2940,7 @@ async function executeCheckAlertSync() {
   }
 
   const knownPineIds = new Set(charts.map(c => c.pineId).filter(Boolean));
+  const knownPmaxPineIds = new Set(charts.map(c => c.pmaxPineId).filter(Boolean));
   const FUTURES_ROOTS = new Set(['MGC', 'GC', 'MNQ', 'NQ', 'MES', 'ES', 'MYM', 'YM', 'M2K', 'MCL', 'CL', 'SI', 'RTY']);
   const COND_LABELS = {
     plot_8: 'Any Buy',
@@ -2896,13 +2969,106 @@ async function executeCheckAlertSync() {
       || (a.inputs && typeof a.inputs.in_1 === 'string' && /^(Preset [1234]|Custom)/i.test(a.inputs.in_1))
     );
     const hasUtText = /ut\s*bot/i.test(comment) || /ut\s*bot/i.test(a.message);
-    const isUt = (a.pineId && knownPineIds.has(a.pineId))
+    const hasPmaxInputs = isPmaxV1Inputs(a.inputs);
+    const hasPmaxText = /pmax/i.test(comment) || /pmax/i.test(a.message);
+    const isPmax = (a.pineId && knownPmaxPineIds.has(a.pineId))
+      || hasPmaxInputs
+      || (Boolean(a.pineId) && hasPmaxText);
+    const isUt = !isPmax && (
+      (a.pineId && knownPineIds.has(a.pineId))
       || hasUtPresetInputs
-      || (Boolean(a.pineId) && hasUtText);
-    if (!isUt) continue;
+      || (Boolean(a.pineId) && hasUtText)
+    );
+    if (!isUt && !isPmax) continue;
 
     const aRoot = extractSymbolRootHost(a.symbol);
     const shortSym = String(a.symbol || '').includes(':') ? String(a.symbol).split(':')[1] : String(a.symbol || '');
+
+    if (isPmax) {
+      const aPmax = parsePmaxEffectiveSettings(a.inputs);
+      const condLabel = comment || a.name || a.condId || 'PMax Alert';
+      const issues = [];
+
+      if (aPmax.confirmOnClose && a.frequency && a.frequency !== 'on_bar_close') {
+        issues.push(`Trigger is "${a.frequency}" — recommended "Once Per Bar Close" for zero-repaint.`);
+      }
+      if (FUTURES_ROOTS.has(aRoot) && !shortSym.endsWith('!')) {
+        issues.push(`Locked to fixed contract ${shortSym} — recreate on ${aRoot}1! so it rolls automatically.`);
+      }
+
+      const chartMatch = charts.find(c => c.symbol === a.symbol && c.pmax)
+        || charts.find(c => c.root === aRoot && c.pmax)
+        || null;
+
+      if (!chartMatch) {
+        noChartCount += 1;
+        items.push({
+          alertId: a.alertId,
+          indicator: 'PMax',
+          label: a.name || comment || condLabel,
+          condLabel,
+          symbol: shortSym,
+          resolution: a.resolution,
+          frequency: a.frequency,
+          alertSummary: aPmax.summary,
+          chartSummary: null,
+          chartResolution: null,
+          status: issues.length > 0 ? 'mismatch' : 'no_chart',
+          issues: issues.length > 0 ? issues : [`No open ${shortSym} chart tab with PMax Trend [V1] found to compare.`],
+        });
+        if (issues.length > 0) mismatchCount += 1;
+        continue;
+      }
+
+      const cPmax = chartMatch.pmax;
+      if (a.resolution && chartMatch.resolution && String(a.resolution) !== String(chartMatch.resolution)) {
+        issues.push(`Timeframe: alert is ${a.resolution}m, chart is ${chartMatch.resolution}m.`);
+      }
+      if (aPmax.src !== cPmax.src) {
+        issues.push(`Price Source: alert=${aPmax.src}, chart=${cPmax.src}.`);
+      }
+      if (aPmax.mav !== cPmax.mav) {
+        issues.push(`Moving Average Type: alert=${aPmax.mav}, chart=${cPmax.mav}.`);
+      }
+      if (Number.isFinite(aPmax.maLen) && Number.isFinite(cPmax.maLen) && aPmax.maLen !== cPmax.maLen) {
+        issues.push(`MA Length: alert=${aPmax.maLen}, chart=${cPmax.maLen}.`);
+      }
+      if (Number.isFinite(aPmax.atrLen) && Number.isFinite(cPmax.atrLen) && aPmax.atrLen !== cPmax.atrLen) {
+        issues.push(`ATR Period: alert=${aPmax.atrLen}, chart=${cPmax.atrLen}.`);
+      }
+      if (Number.isFinite(aPmax.atrMult) && Number.isFinite(cPmax.atrMult) && aPmax.atrMult !== cPmax.atrMult) {
+        issues.push(`ATR Multiplier: alert=${aPmax.atrMult}, chart=${cPmax.atrMult}.`);
+      }
+      if (aPmax.useWilderAtr !== cPmax.useWilderAtr) {
+        issues.push(`Use Wilder ATR: alert=${aPmax.useWilderAtr ? 'ON' : 'OFF'}, chart=${cPmax.useWilderAtr ? 'ON' : 'OFF'}.`);
+      }
+      if (aPmax.bodyShort !== cPmax.bodyShort) {
+        issues.push(`Body Clearance: alert=${aPmax.bodyShort}, chart=${cPmax.bodyShort}.`);
+      }
+      if (aPmax.confirmOnClose !== cPmax.confirmOnClose) {
+        issues.push(`Confirm on Close: alert=${aPmax.confirmOnClose ? 'ON' : 'OFF'}, chart=${cPmax.confirmOnClose ? 'ON' : 'OFF'}.`);
+      }
+
+      const status = issues.length > 0 ? 'mismatch' : 'synced';
+      if (status === 'mismatch') mismatchCount += 1;
+      else syncedCount += 1;
+
+      items.push({
+        alertId: a.alertId,
+        indicator: 'PMax',
+        label: a.name || comment || condLabel,
+        condLabel,
+        symbol: shortSym,
+        resolution: a.resolution,
+        frequency: a.frequency,
+        alertSummary: aPmax.summary,
+        chartSummary: cPmax.summary,
+        chartResolution: chartMatch.resolution,
+        status,
+        issues,
+      });
+      continue;
+    }
     const aUt = parseUtBotEffectiveSettings(a.inputs);
     const condLabel = comment || a.name || COND_LABELS[a.condId] || a.condId || 'Alert';
     const isHollowTp = /hollow|fibo\s*tp|short\s*tp|long\s*tp/i.test(comment) || /hollow|fibo\s*tp/i.test(a.name || '');
@@ -3044,6 +3210,8 @@ async function executeCheckAlertSync() {
       resolution: c.resolution,
       hasUtBot: Boolean(c.utSummary),
       utSummary: c.utSummary,
+      hasPmax: Boolean(c.pmaxSummary),
+      pmaxSummary: c.pmaxSummary,
     })),
     items,
   };
