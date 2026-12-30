@@ -4736,6 +4736,68 @@ async function repriceWorkingSlOrders(targetSlMode, targetSlValue) {
   }
 }
 
+export function parsePmsetBatteryOutput(raw) {
+  const txt = String(raw || '');
+  const powerMatch = txt.match(/Now drawing from '([^']+)'/i);
+  const powerSource = powerMatch ? powerMatch[1].trim() : 'AC Power';
+  const pctMatch = txt.match(/(\d{1,3})%/);
+  if (!pctMatch) {
+    return {
+      hasBattery: false,
+      percent: null,
+      charging: false,
+      acConnected: /AC Power/i.test(powerSource),
+      powerSource,
+      state: 'ac_only'
+    };
+  }
+  const percent = Math.max(0, Math.min(100, Number(pctMatch[1])));
+  const acConnected = /AC Power/i.test(powerSource);
+  const isDischarging = /\bdischarging\b/i.test(txt);
+  const isCharged = /\bcharged\b/i.test(txt);
+  const isCharging = /\bcharging\b/i.test(txt) && !isDischarging;
+  const state = isCharged ? 'charged' : (isCharging ? 'charging' : (isDischarging ? 'discharging' : (acConnected ? 'ac_attached' : 'battery')));
+  return {
+    hasBattery: true,
+    percent,
+    charging: isCharging || (acConnected && !isDischarging),
+    acConnected,
+    powerSource,
+    state
+  };
+}
+
+let cachedBatteryStatus = null;
+let lastBatteryFetchMs = 0;
+let batteryFetchInFlight = false;
+
+function refreshBatteryStatusAsync() {
+  if (batteryFetchInFlight) return;
+  const now = Date.now();
+  if (cachedBatteryStatus && (now - lastBatteryFetchMs) < 30000) return;
+  if (process.platform !== 'darwin') {
+    cachedBatteryStatus = { hasBattery: false, percent: null, charging: false, acConnected: true, powerSource: 'AC Power', state: 'ac_only' };
+    lastBatteryFetchMs = now;
+    return;
+  }
+  batteryFetchInFlight = true;
+  exec('pmset -g batt', { timeout: 2500 }, (err, stdout) => {
+    batteryFetchInFlight = false;
+    lastBatteryFetchMs = Date.now();
+    if (!err && stdout) {
+      cachedBatteryStatus = parsePmsetBatteryOutput(stdout);
+    }
+  });
+}
+
+function getCachedBatteryStatus() {
+  refreshBatteryStatusAsync();
+  return cachedBatteryStatus;
+}
+
+// Prime battery cache at startup (non-blocking)
+refreshBatteryStatusAsync();
+
 // -------------------------------------------------------------
 // HTTP Server
 // -------------------------------------------------------------
@@ -4767,6 +4829,7 @@ const server = http.createServer(async (req, res) => {
       uptime: `${hrs}h ${mins}m ${secs}s`,
       bridgePort: PORT,
       secretConfigured: Boolean(AUTH_SECRET),
+      battery: getCachedBatteryStatus(),
       runtimeConfig: { ...runtimeConfig },
       tpWatcher: {
         active: Boolean(runtimeConfig.tpEnabled && runtimeConfig.tpUsd > 0 && runtimeConfig.tpApplyManual),
