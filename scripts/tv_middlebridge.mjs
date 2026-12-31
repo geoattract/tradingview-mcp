@@ -492,6 +492,25 @@ export function isWorkingStopOrder(order, { posSide, symbol = '', symbolRoot = '
   return !targetSym && !targetRoot;
 }
 
+export function shouldAllowStandaloneEntryProtection({
+  filledPosition = null,
+  slAttached = false,
+  tpAttached = false
+} = {}) {
+  const hasConfirmedPosition = Boolean(
+    filledPosition &&
+    typeof filledPosition === 'object' &&
+    Math.abs(Number(filledPosition.qty) || 0) > 0
+  );
+  return {
+    hasConfirmedPosition,
+    allowStandaloneSl: hasConfirmedPosition && !slAttached,
+    allowStandaloneTp: hasConfirmedPosition && !tpAttached,
+    slSkippedReason: !slAttached && !hasConfirmedPosition ? 'no_confirmed_position' : null,
+    tpSkippedReason: !tpAttached && !hasConfirmedPosition ? 'no_confirmed_position' : null
+  };
+}
+
 export function calculateInitialSlPrice({
   side,
   basePrice,
@@ -1327,6 +1346,7 @@ function setCachedFrontContract(root, resolvedSymbol) {
 // Mac Notifications & Audio Alerts
 // -------------------------------------------------------------
 function sendMacNotification(title, subtitle, message) {
+  if (process.platform !== 'darwin') return;
   const cleanTitle = String(title || '').replace(/"/g, '\\"');
   const cleanSub = String(subtitle || '').replace(/"/g, '\\"');
   const cleanMsg = String(message || '').replace(/"/g, '\\"');
@@ -1337,6 +1357,7 @@ function sendMacNotification(title, subtitle, message) {
 }
 
 function playSound(sound = 'Glass') {
+  if (process.platform !== 'darwin') return;
   exec(`afplay /System/Library/Sounds/${sound}.aiff`, () => {});
 }
 
@@ -1794,12 +1815,16 @@ async function executeEnterPosition({
         }
       } catch (e) {}
 
+      const hasConfirmedPosition = Boolean(actualPos && Math.abs(Number(actualPos.qty) || 0) > 0);
+
       let slAttached = false;
       let slMethod = "none";
+      let slSkippedReason = null;
       if (stopPrice !== null) {
         const foundStopOrder = workingOrdersPost.find(o => {
           const isWorking = o.status === 6 || o.status === 3 || String(o.status || '').toLowerCase() === 'working';
-          const isStop = o.type === 3 || o.type === 4 || (o.stopPrice !== undefined && o.stopPrice !== null && Number(o.stopPrice) > 0);
+          const oType = Number(o.type);
+          const isStop = oType === 3 || oType === 4 || (oType !== 1 && Number(o.stopPrice) > 0);
           const isOppSide = Number(o.side) === -side;
           const isSameRoot = !execRoot || extractRoot(o.symbol) === execRoot;
           return isWorking && isStop && isOppSide && isSameRoot;
@@ -1808,12 +1833,16 @@ async function executeEnterPosition({
         if (foundStopOrder) {
           slAttached = true;
           slMethod = "bracket";
+        } else if (!hasConfirmedPosition) {
+          slAttached = false;
+          slMethod = "skipped_no_position";
+          slSkippedReason = "no_confirmed_position";
         } else {
           const slOrderSpec = {
-            symbol: (actualPos && actualPos.symbol) ? actualPos.symbol : execSymbol,
+            symbol: actualPos.symbol || execSymbol,
             type: 3, // 3 = Stop
             side: -side,
-            qty: (actualPos && Math.abs(Number(actualPos.qty) || 0) > 0) ? Math.abs(Number(actualPos.qty)) : qty,
+            qty: Math.abs(Number(actualPos.qty)) || qty,
             stopPrice: stopPrice,
             ...(isIbkr ? { customFields: { outsideRTH: true } } : {})
           };
@@ -1831,6 +1860,7 @@ async function executeEnterPosition({
 
       let tpAttached = false;
       let tpLayer = "none";
+      let tpSkippedReason = null;
       if (reqTpUsd > 0) {
         const posSide = actualPos ? (Number(actualPos.side) === -1 ? -1 : 1) : side;
         const actualSymbol = (actualPos && actualPos.symbol) ? actualPos.symbol : execSymbol;
@@ -1854,6 +1884,10 @@ async function executeEnterPosition({
           if (Number.isFinite(Number(foundLimitOrder.limitPrice)) && Number(foundLimitOrder.limitPrice) > 0) {
             tpPrice = Number(foundLimitOrder.limitPrice);
           }
+        } else if (!hasConfirmedPosition) {
+          tpAttached = false;
+          tpLayer = "skipped_no_position";
+          tpSkippedReason = "no_confirmed_position";
         } else {
           const baseForTp = (fillPrice !== null && fillPrice > 0) ? fillPrice : refPrice;
           if (baseForTp > 0 && actualSpec && actualSpec.pointValue > 0) {
@@ -1923,10 +1957,12 @@ async function executeEnterPosition({
         orderMethod: entryRes.method,
         slAttached: slAttached,
         slMethod: slMethod,
+        slSkippedReason: slSkippedReason,
         slPrice: stopPrice,
         tpPrice: tpPrice,
         tpAttached: tpAttached,
         tpLayer: tpLayer,
+        tpSkippedReason: tpSkippedReason,
         filledPosition: actualPos ? {
           symbol: actualPos.symbol,
           side: Number(actualPos.side),
@@ -1952,13 +1988,8 @@ async function executeEnterPosition({
       const resolvedRoot = extractSymbolRootHost(out.symbol) || hostTargetRoot;
       setCachedFrontContract(resolvedRoot, out.symbol);
     }
-    if (out && out.success && !out.skipped) {
-      const posInfo = out.filledPosition || {
-        symbol: out.symbol,
-        side: out.side,
-        qty: out.qty,
-        avgPrice: out.fillPrice ?? out.refPrice ?? 0
-      };
+    if (out && out.success && !out.skipped && out.filledPosition) {
+      const posInfo = out.filledPosition;
       const posKey = buildPositionKey({
         symbolRoot: extractSymbolRootHost(posInfo.symbol),
         symbol: posInfo.symbol,
@@ -1966,7 +1997,13 @@ async function executeEnterPosition({
         qty: posInfo.qty,
         avgPrice: posInfo.avgPrice
       });
-      processedTpPositions.add(posKey);
+      if (out.tpAttached || !out.tpSkippedReason) {
+        processedTpPositions.add(posKey);
+      }
+      if (out.tpAttached) {
+        verifiedTpPositions.add(posKey);
+        userCancelledTpPositions.delete(posKey);
+      }
       if (out.slAttached) {
         processedSlPositions.add(posKey);
         verifiedSlPositions.add(posKey);
@@ -5022,8 +5059,12 @@ const server = http.createServer(async (req, res) => {
             sendMacNotification('Antigravity Trading Bridge', 'Entry Skipped', result.message || `Skipped ${dirLabel} entry.`);
             playSound('Ping');
           } else if (result.success) {
-            const slInfo = result.slPrice ? ` | SL @ ${result.slPrice} (${result.slMethod})` : '';
-            const tpInfo = result.tpPrice && result.tpAttached ? ` | TP @ ${result.tpPrice} (${result.tpLayer})` : '';
+            const slInfo = result.slPrice && result.slAttached
+              ? ` | SL @ ${result.slPrice} (${result.slMethod})`
+              : (result.slSkippedReason ? ` | SL skipped (${result.slSkippedReason})` : '');
+            const tpInfo = result.tpPrice && result.tpAttached
+              ? ` | TP @ ${result.tpPrice} (${result.tpLayer})`
+              : (result.tpSkippedReason ? ` | TP skipped (${result.tpSkippedReason})` : '');
             sendMacNotification('Antigravity Trading Bridge', `Entered ${dirLabel}`, `${dirLabel} ${result.qty}x ${result.symbol}${slInfo}${tpInfo}`);
             playSound('Glass');
           } else {

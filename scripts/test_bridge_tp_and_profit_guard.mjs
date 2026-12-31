@@ -16,6 +16,7 @@ import {
   resolveOnlyIfInProfit,
   resolvePositionUnrealizedPlUsd,
   evaluateInProfitGuard,
+  shouldAllowStandaloneEntryProtection,
   loadRuntimeConfigFromDisk,
   updateRuntimeConfig
 } from './tv_middlebridge.mjs';
@@ -408,6 +409,81 @@ test('Orphan exit cleanup: skips during entryInFlightCount > 0', () => {
   });
   assert.equal(res.cancelOrders.length, 0);
   assert.equal(tracked.size, 1);
+});
+
+// -------------------------------------------------------------
+// 5. Layer-2 Standalone Entry Protection Guard (filledPosition)
+// -------------------------------------------------------------
+test('Standalone entry protection guard: blocks standalone SL and TP when filledPosition is null or zero qty', () => {
+  const nullRes = shouldAllowStandaloneEntryProtection({
+    filledPosition: null,
+    slAttached: false,
+    tpAttached: false
+  });
+  assert.equal(nullRes.hasConfirmedPosition, false);
+  assert.equal(nullRes.allowStandaloneSl, false);
+  assert.equal(nullRes.allowStandaloneTp, false);
+  assert.equal(nullRes.slSkippedReason, 'no_confirmed_position');
+  assert.equal(nullRes.tpSkippedReason, 'no_confirmed_position');
+
+  const zeroQtyRes = shouldAllowStandaloneEntryProtection({
+    filledPosition: { symbol: 'COMEX_MINI:MGCJ2027', side: 1, qty: 0, avgPrice: 3000 },
+    slAttached: false,
+    tpAttached: false
+  });
+  assert.equal(zeroQtyRes.hasConfirmedPosition, false);
+  assert.equal(zeroQtyRes.allowStandaloneSl, false);
+  assert.equal(zeroQtyRes.allowStandaloneTp, false);
+  assert.equal(zeroQtyRes.slSkippedReason, 'no_confirmed_position');
+  assert.equal(zeroQtyRes.tpSkippedReason, 'no_confirmed_position');
+
+  // If bracket SL was already attached, only TP reports no_confirmed_position
+  const partialRes = shouldAllowStandaloneEntryProtection({
+    filledPosition: null,
+    slAttached: true,
+    tpAttached: false
+  });
+  assert.equal(partialRes.allowStandaloneSl, false);
+  assert.equal(partialRes.allowStandaloneTp, false);
+  assert.equal(partialRes.slSkippedReason, null);
+  assert.equal(partialRes.tpSkippedReason, 'no_confirmed_position');
+});
+
+test('Standalone entry protection guard: allows standalone SL and TP when filledPosition is confirmed', () => {
+  const confirmedPos = { symbol: 'COMEX_MINI:MGCJ2027', side: 1, qty: 2, avgPrice: 3012.5 };
+
+  const bothNeeded = shouldAllowStandaloneEntryProtection({
+    filledPosition: confirmedPos,
+    slAttached: false,
+    tpAttached: false
+  });
+  assert.equal(bothNeeded.hasConfirmedPosition, true);
+  assert.equal(bothNeeded.allowStandaloneSl, true);
+  assert.equal(bothNeeded.allowStandaloneTp, true);
+  assert.equal(bothNeeded.slSkippedReason, null);
+  assert.equal(bothNeeded.tpSkippedReason, null);
+
+  const bracketSlOnly = shouldAllowStandaloneEntryProtection({
+    filledPosition: confirmedPos,
+    slAttached: true,
+    tpAttached: false
+  });
+  assert.equal(bracketSlOnly.hasConfirmedPosition, true);
+  assert.equal(bracketSlOnly.allowStandaloneSl, false);
+  assert.equal(bracketSlOnly.allowStandaloneTp, true);
+  assert.equal(bracketSlOnly.slSkippedReason, null);
+  assert.equal(bracketSlOnly.tpSkippedReason, null);
+
+  const bothAttached = shouldAllowStandaloneEntryProtection({
+    filledPosition: confirmedPos,
+    slAttached: true,
+    tpAttached: true
+  });
+  assert.equal(bothAttached.hasConfirmedPosition, true);
+  assert.equal(bothAttached.allowStandaloneSl, false);
+  assert.equal(bothAttached.allowStandaloneTp, false);
+  assert.equal(bothAttached.slSkippedReason, null);
+  assert.equal(bothAttached.tpSkippedReason, null);
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed`);
